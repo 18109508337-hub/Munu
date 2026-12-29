@@ -102,27 +102,27 @@
 
       /* ---------- 品牌行 + 头部 ---------- */
       .brand{
-        display:flex; align-items:center; gap:8px;
-        margin:0 0 64px; font-size:14px; font-weight:500; color:var(--ink-2);
+        display:flex; align-items:center; gap:7px;
+        margin:0 0 56px; font-size:13px; font-weight:400; color:var(--muted);
         letter-spacing:-.01em;
       }
       .brand .dot{
-        width:9px; height:9px; border-radius:50%; flex:none;
+        width:7px; height:7px; border-radius:50%; flex:none;
         background:var(--accent);
         box-shadow:0 0 0 3px var(--accent-tint);
       }
       .brand .spacer{flex:1}
       .brand .tag{
-        font-size:11px; font-weight:500; color:var(--muted);
-        padding:5px 14px; border:1px solid var(--line-strong); border-radius:999px;
-        background:transparent; color:var(--ink-2); line-height:1.5;
+        font-size:11px; font-weight:400; color:var(--muted);
+        padding:4px 12px; border:1px solid var(--line); border-radius:999px;
+        background:transparent; line-height:1.5;
       }
-      header{margin:0 0 40px}
+      header{margin:0 0 44px; text-align:center}
       h1{
-        font-size:42px; font-weight:400; letter-spacing:-.032em; line-height:1.12;
-        margin:0 0 14px; color:var(--ink);
+        font-size:64px; font-weight:300; letter-spacing:-.04em; line-height:1.08;
+        margin:0 0 18px; color:var(--ink); text-align:center;
       }
-      .sub{color:var(--muted); font-size:15px; margin:0; line-height:1.65; max-width:34em; text-wrap:balance}
+      .sub{color:var(--muted); font-size:15px; margin:0 auto; line-height:1.65; max-width:30em; text-align:center; text-wrap:balance}
       .sub b{color:var(--ink-2); font-weight:500; white-space:nowrap}
 
       /* 区块小标签 */
@@ -537,9 +537,10 @@
       body.standalone main{padding-top:calc(72px + env(safe-area-inset-top,0px))}
       @media (max-width:480px){
         main{padding:44px 20px 60px}
-        .brand{margin-bottom:48px}
-        header{margin-bottom:36px}
-        h1{font-size:36px}
+        .brand{margin-bottom:44px}
+        header{margin-bottom:38px}
+        h1{font-size:52px; margin-bottom:16px}
+        .sub{font-size:14.5px; max-width:26em}
         .card{padding:20px}
         .result{padding:28px 20px 20px}
         .sanquan{padding:20px}
