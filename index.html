@@ -399,6 +399,71 @@
         .tab{font-size:14.5px}
       }
 
+      /* ---------- 三全检测 ---------- */
+      .sanquan{margin-top:20px; padding:26px 26px 24px}
+      .sanquan[hidden]{display:none}
+      .sq-head{display:flex; align-items:center; gap:10px; margin-bottom:16px}
+      .sq-head h2{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:.14em; margin:0}
+      .verdict{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+      .verdict .vcell{
+        border:1px solid var(--line); border-radius:14px; padding:12px 8px 10px; text-align:center;
+        background:rgba(7,15,29,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+      }
+      .verdict .vk{font-size:12.5px; color:var(--muted); letter-spacing:.06em}
+      .verdict .vv{font-family:var(--serif); font-size:19px; font-weight:700; margin-top:3px}
+      .verdict .vv.yes{color:var(--ok)}
+      .verdict .vv.no{color:var(--bad)}
+      .verdict .vv.unknown{color:var(--faint); font-size:15px; padding-top:3px}
+      .verdict .vd{font-size:11.5px; color:var(--faint); margin-top:2px; line-height:1.5}
+      .assets{
+        display:grid; grid-template-columns:repeat(3,1fr); margin-top:18px;
+        padding:14px 0 4px; border-top:1px solid var(--line); text-align:center;
+      }
+      .assets .cell + .cell{border-left:1px solid var(--line)}
+      .assets .k{font-size:12.5px; color:var(--muted); letter-spacing:.08em}
+      .assets .v{font-family:var(--serif); font-size:21px; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums}
+      .sq-h{
+        font-size:15px; font-weight:600; letter-spacing:.1em; margin:24px 0 10px;
+        display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+      }
+      .sq-h span{font-size:13px; color:var(--gold); font-weight:600; letter-spacing:.02em}
+      .bar{height:6px; border-radius:3px; background:rgba(186,208,238,.14); box-shadow:inset 0 1px 2px rgba(0,0,0,.45); margin-bottom:14px}
+      .bar-fill{height:100%; border-radius:3px; width:0; background:linear-gradient(90deg,#7fb6e8,#c3b3e8); box-shadow:0 0 12px rgba(147,198,239,.35)}
+      .bar-fill.gift{background:linear-gradient(90deg,#d9a54e,#f2d491); box-shadow:0 0 12px rgba(238,194,122,.35)}
+      .sq-line{margin:0 0 9px; font-size:14px; color:var(--muted); line-height:1.85}
+      .tag{
+        display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:999px;
+        margin-right:9px; vertical-align:1px; letter-spacing:.06em; white-space:nowrap;
+      }
+      .ok-tag{border:1px solid rgba(168,223,184,.45); color:var(--ok); background:rgba(168,223,184,.07)}
+      .miss-tag{border:1px solid rgba(255,171,158,.45); color:var(--bad); background:rgba(255,171,158,.06)}
+      details.fold{
+        margin-top:10px; padding:0 16px; border-radius:14px;
+        background:rgba(7,15,29,.5); backdrop-filter:none; -webkit-backdrop-filter:none;
+      }
+      details.fold summary{padding:13px 2px; font-size:14px; color:var(--ink)}
+      .chips{display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 16px}
+      .chip{
+        font-size:12.5px; color:var(--muted); padding:3px 10px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(186,208,238,.05); line-height:1.6;
+      }
+      .chip.miss{color:#f0c9c2; border-color:rgba(255,171,158,.3); background:rgba(255,171,158,.05)}
+      .sq-note{font-size:12.5px; color:var(--faint); line-height:1.75; margin:16px 0 0}
+      .sq-actions{margin-top:20px}
+      .sq-actions .primary{letter-spacing:.1em; text-indent:.1em}
+      #sqPreviewWrap{margin-top:18px; text-align:center}
+      #sqPreviewWrap[hidden]{display:none}
+      #sqPreview{
+        max-width:100%; border-radius:14px; border:1px solid var(--line-strong);
+        box-shadow:0 18px 44px rgba(0,0,0,.5);
+      }
+      @media (max-width:440px){
+        .sanquan{padding:22px 19px 20px}
+        .verdict{gap:7px}
+        .verdict .vv{font-size:17px}
+        .assets .v{font-size:18px}
+      }
+
       /* ---------- 帮助 ---------- */
       details{
         margin-top:20px; border:1px solid var(--line); border-radius:var(--radius);
@@ -581,12 +646,12 @@
           </svg>
         </div>
         <h1>查光崽身高</h1>
-        <p class="sub">国服可用 · 上传外观二维码截图，或粘贴藏宝阁商品链接<br />不消耗好友码，不用账号密码</p>
+        <p class="sub">国服可用 · 上传外观二维码截图，或粘贴藏宝阁链接<br />藏宝阁链接可一次测<b>身高 + 三全</b>，还能保存长图</p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="查询方式">
         <button class="tab active" id="tabQr" type="button" role="tab" aria-selected="true" aria-controls="panelQr">外观二维码</button>
-        <button class="tab" id="tabCbg" type="button" role="tab" aria-selected="false" aria-controls="panelCbg">藏宝阁链接</button>
+        <button class="tab" id="tabCbg" type="button" role="tab" aria-selected="false" aria-controls="panelCbg">藏宝阁三全</button>
       </div>
 
       <section class="card" id="panelQr" role="tabpanel" aria-labelledby="tabQr" aria-label="外观二维码查询">
@@ -634,19 +699,19 @@
       <section class="card" id="panelCbg" role="tabpanel" aria-labelledby="tabCbg" aria-label="藏宝阁查询" hidden>
         <ol class="steps">
           <li><span class="n">1</span><span>在<b>藏宝阁</b>打开光遇商品页，点分享<b>复制商品链接</b></span></li>
-          <li><span class="n">2</span><span>把链接粘贴到下面，<b>一行一个</b>，可以一次查多个号对比</span></li>
-          <li><span class="n">3</span><span>点<b>查询身高</b>，就能看到这个号的当前 / 最高 / 最矮身高</span></li>
+          <li><span class="n">2</span><span>粘贴<b>一个</b>链接，点检测，一次出<b>身高 + 季节毕业 + 礼包已有/缺少 + 资产</b>，还能保存长图</span></li>
+          <li><span class="n">3</span><span>粘贴<b>多个</b>链接（一行一个）则是批量查身高对比，不做三全检测</span></li>
         </ol>
 
         <label class="link-label" for="cbgLink">藏宝阁商品链接</label>
         <textarea id="cbgLink" rows="3" spellcheck="false" autocomplete="off"
           placeholder="https://sky.cbg.163.com/cgi/mweb/equip/1/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&#10;一行一个，可批量粘贴"></textarea>
         <div class="row">
-          <button class="primary" id="cbgGo" type="button">查询身高</button>
+          <button class="primary" id="cbgGo" type="button">检测身高 + 三全</button>
           <button class="ghost" id="cbgClear" type="button">清空</button>
         </div>
 
-        <p class="privacy">读的是藏宝阁公开的商品数据，查的是挂售账号的身高；不需要登录，也不需要任何账号信息。</p>
+        <p class="privacy">读的是藏宝阁公开的商品数据；不需要登录，也不需要任何账号信息。只能查挂在藏宝阁上的号。</p>
         <p class="status" id="cbgStatus" aria-live="polite"></p>
         <div id="cbgList" class="cbg-list" hidden></div>
         <div class="copy-row" id="cbgCopyRow" hidden>
@@ -683,6 +748,42 @@
         </div>
       </section>
 
+      <section class="card sanquan" id="sanquan" hidden aria-label="三全检测结果">
+        <div class="sq-head">
+          <h2>三全检测</h2>
+          <span class="badge" id="sqWing" hidden></span>
+        </div>
+        <div class="verdict" id="sqVerdict"></div>
+        <div class="assets" id="sqAssets"></div>
+
+        <h3 class="sq-h">季节毕业 <span id="sqSeasonCount"></span></h3>
+        <div class="bar" aria-hidden="true"><div class="bar-fill" id="sqSeasonBar"></div></div>
+        <p class="sq-line"><span class="tag ok-tag">已毕业</span><span id="sqSeasonOwned"></span></p>
+        <p class="sq-line"><span class="tag miss-tag">缺少</span><span id="sqSeasonMissing"></span></p>
+
+        <h3 class="sq-h">礼包 <span id="sqGiftCount"></span></h3>
+        <div class="bar" aria-hidden="true"><div class="bar-fill gift" id="sqGiftBar"></div></div>
+        <details class="fold" id="sqGiftOwnedFold">
+          <summary id="sqGiftOwnedSummary">已有礼包</summary>
+          <div class="chips" id="sqGiftOwned"></div>
+        </details>
+        <details class="fold" id="sqGiftMissingFold">
+          <summary id="sqGiftMissingSummary">缺少礼包</summary>
+          <div class="chips" id="sqGiftMissing"></div>
+        </details>
+        <p class="sq-note" id="sqNote"></p>
+
+        <div class="row sq-actions">
+          <button class="primary" id="sqSave" type="button">保存长图</button>
+          <button class="ghost" id="sqCopy" type="button">复制摘要</button>
+        </div>
+        <p class="status" id="sqStatus" aria-live="polite"></p>
+        <div id="sqPreviewWrap" hidden>
+          <img id="sqPreview" alt="三全检测长图预览" />
+          <p class="privacy">长按图片可以保存到相册；电脑上点「保存长图」会直接下载 PNG。</p>
+        </div>
+      </section>
+
       <details>
         <summary>查不到 / 数值不对，怎么办？</summary>
         <div class="body">
@@ -691,6 +792,7 @@
           <p><b>数值大得离谱：</b>多半是戴着矮人面具，或者身上有临时变高 / 变矮魔法。摘掉面具、等魔法过期后重新截图。</p>
           <p><b>原 ID / 好友码能查吗：</b>外观二维码是本地解析自带数据，藏宝阁是读公开商品数据，都不需要登录账号，所以原 ID、短 ID、好友码在这里用不了——好处是也不用把任何账号信息交给别人。</p>
           <p><b>藏宝阁查不到：</b>链接要从藏宝阁商品页分享复制，里面带 <code>/equip/数字/商品ID</code> 才行；只复制商品标题或短链识别不了。提示商品不存在，多半是已经下架或链接复制时少了一截。查出来的是挂售账号在藏宝阁公开数据里的身高，以商品页数据为准。</p>
+          <p><b>三全怎么测：</b>在「藏宝阁三全」里粘贴一个商品链接，身高、季节毕业、礼包已有/缺少、蜡烛爱心会一次测完，点「保存长图」能把全部结果存成一张长图。季节按毕业礼判断，当前进行中的季节不算缺；礼包按能对照内部 ID 的 200 个礼包统计（已排除网页商店 / 任天堂限定），国服图鉴口径是 222 个、部分礼包内部 ID 尚未核实，所以礼包结果仅供参考。常驻地图（全图）毕业在藏宝阁公开数据里没有字段，无法判断。</p>
           <p><b>怎么算的：</b>二维码数据里有体型值 S（建号时定下，不变）和身高值 H（重塑魔法会改）。当前身高 = 7.6 − 8.3×S − 3×H；H 取极限 ±2 就得到你的最高 / 最矮可达身高。这是玩家社区常用的近似公式。</p>
         </div>
       </details>
@@ -1091,6 +1193,7 @@
           $('panelCbg').hidden = isQr;
           /* 结果卡只属于查它的那个标签，切走时先收起，切回来再显示 */
           resultEl.hidden = !(lastResult && resultOwner === which);
+          $('sanquan').hidden = !(which === 'cbg' && lastSanquan);
         }
         $('tabQr').addEventListener('click', function () { switchTab('qr'); });
         $('tabCbg').addEventListener('click', function () { switchTab('cbg'); });
@@ -1150,7 +1253,16 @@
           if (typeof rc.season_graduation_count === 'number') grad = rc.season_graduation_count;
           else if (Array.isArray(rc.season_graduation)) grad = rc.season_graduation.length;
           var wingless = (typeof rc.is_wingless === 'boolean') ? rc.is_wingless : null;
-          return { s: eo.scale, h: eo.height, grad: grad, wingless: wingless };
+          var sc = (rc.season_candles && typeof rc.season_candles === 'object') ? rc.season_candles : null;
+          return {
+            s: eo.scale, h: eo.height, grad: grad, wingless: wingless,
+            seasonGraduation: Array.isArray(rc.season_graduation) ? rc.season_graduation : null,
+            iap: Array.isArray(rc.iap) ? rc.iap : null,
+            candles: (typeof rc.candles === 'number') ? rc.candles : null,
+            heart: (typeof rc.heart === 'number') ? rc.heart : null,
+            seasonCandles: (sc && typeof sc.count === 'number') ? sc.count : null,
+            seasonCandlesName: (sc && typeof sc.name === 'string') ? sc.name : null
+          };
         }
         function cbgErrorText(e) {
           if (e && e.code === 'gone') return '这个商品读不到数据，可能已经下架，或链接复制时少了一截。确认链接完整、商品还在售再试。';
@@ -1261,7 +1373,7 @@
           cbgGoEl.textContent = '查询中…';
           cbgResults = [];
           var single = items.length === 1;
-          if (!single) { resultEl.hidden = true; renderCbgList(); }
+          if (!single) { resultEl.hidden = true; lastSanquan = null; $('sanquan').hidden = true; renderCbgList(); }
           var okCount = 0;
           for (var i = 0; i < items.length; i++) {
             var it = items[i];
@@ -1276,7 +1388,7 @@
                 var d = await fetchCbgOne(it.id);
                 okCount++;
                 cbgResults.push({ id: it.id, s: d.s, h: d.h, grad: d.grad,
-                                  wingless: d.wingless, heights: heightsOf(d.s, d.h) });
+                                  wingless: d.wingless, heights: heightsOf(d.s, d.h), data: d });
               } catch (e) {
                 cbgResults.push({ id: it.id, error: cbgErrorText(e) });
               }
@@ -1285,7 +1397,7 @@
           }
           cbgBusy = false;
           cbgGoEl.disabled = false;
-          cbgGoEl.textContent = '查询身高';
+          cbgGoEl.textContent = '检测身高 + 三全';
           var note = truncated ? '（一次最多查 ' + MAX + ' 个，超出的没查）' : '';
           if (single) {
             var r = cbgResults[0];
@@ -1293,6 +1405,8 @@
             $('cbgCopyRow').hidden = true;
             if (r.error) {
               resultEl.hidden = true;
+              lastSanquan = null;
+              $('sanquan').hidden = true;
               setCbgStatus(r.error, 'err');
             } else {
               var meta = [];
@@ -1308,6 +1422,7 @@
                 rawExtra: meta.join(' · '),
                 copyExtra: copyMeta.length ? '，' + copyMeta.join('，') : ''
               });
+              renderSanquan(r);
             }
           } else {
             renderCbgList();
@@ -1328,6 +1443,8 @@
           cbgResults = [];
           renderCbgList();
           if (resultOwner === 'cbg') { resultEl.hidden = true; lastResult = null; }
+          lastSanquan = null;
+          $('sanquan').hidden = true;
           setCbgStatus('');
           cbgLinkEl.focus();
         });
@@ -1353,6 +1470,455 @@
             fallbackCopy(text); done();
           }
         });
+
+        /* ---------- 三全检测 ----------
+           季节：season_graduation 是毕业礼物品ID数组，ID含AP编号，
+           AP编号=季节序号+1，按AP分组判断每季是否毕业（筑巢季人偶
+           无AP前缀，单独比对）。礼包：iap 数组与对照表 item_ids 求交集；
+           对照表已排除网页商店(XSNC)/任天堂限定项。目录数据整理于
+           2026-12-30：31季（第31季珍珠季进行中）、礼包对照200个。 */
+        var lastSanquan = null;
+        var SEASONS=[[1,"感恩季","AP02","ended",[]],[2,"追光季","AP03","ended",[]],[3,"归属季","AP04","ended",[]],[4,"音韵季","AP05","ended",[]],[5,"魔法季","AP06","ended",[]],[6,"圣岛季","AP07","ended",[]],[7,"预言季","AP08","ended",[]],[8,"梦想季","AP09","ended",[]],[9,"集结季","AP10","ended",[]],[10,"小王子季","AP11","ended",[]],[11,"风行季","AP12","ended",[]],[12,"潜海季","AP13","ended",[]],[13,"表演季","AP14","ended",[]],[14,"破晓季","AP15","ended",[]],[15,"欧若拉季","AP16","ended",[]],[16,"追忆季","AP17","ended",[]],[17,"夜行季","AP18","ended",[]],[18,"拾光季","AP19","ended",[]],[19,"归巢季","AP20","ended",[]],[20,"九色鹿季","AP21","ended",[]],[21,"筑巢季","AP22","ended",["CharSkyKid_Prop_MannequinFigurine"]],[22,"二重奏季","AP23","ended",[]],[23,"姆明季","AP24","ended",[]],[24,"彩染季","AP25","ended",[]],[25,"青鸟季","AP26","ended",[]],[26,"双星季：暮星篇","AP27","ended",[]],[27,"迁徙季","AP28","ended",[]],[28,"织光季","AP29","ended",[]],[29,"狂欢季","AP30","ended",[]],[30,"致梵高季","AP31","ended",[]],[31,"珍珠季","AP32","current",[]]];
+        var IAP_REF=[["《花》+《浮游世界》礼包",["CharSkyKid_Horn_FlowerPS","CharSkyKid_Wing_Flow"]],["超凡《风之旅人》礼包",["CharSkyKid_Hair_Traveler_02","CharSkyKid_Wing_Traveler_02","CharSkyKid_Mask_Traveler_02"]],["《风之旅人》礼包",["CharSkyKid_Hair_Traveler_01","CharSkyKid_Wing_Traveler_01","CharSkyKid_Mask_Traveler_01"]],["小王子星球夹克",["CharSkyKid_Wing_AP11GreenCoat_01"]],["小王子围巾斗篷",["CharSkyKid_Wing_AP11Scarf_01"]],["狐狸背包",["CharSkyKid_Prop_AP11Fox_01"]],["AURORA之翼",["CharSkyKid_Wing_AP16ButterflyYellow"]],["AURORA的歌声",["CharSkyKid_Prop_AP16Microphone"]],["臣服斗篷",["CharSkyKid_Wing_AP16OrangeLove"]],["献给爱的裙装",["CharSkyKid_Body_AP16OrangeLove"]],["音乐之旅运动鞋",["CharSkyKid_Feet_AuroraSneakers"]],["我们可触摸的冠冕",["CharSkyKid_Horn_AP16MoonStar"]],["Runaway 套装",["CharSkyKid_Body_AP16SlateRunaway"]],["Runaway 发型",["CharSkyKid_Hair_AP16RunawayBob"]],["神鹿祝福头饰礼包礼",["CharSkyKid_Mask_AP21Crescent","CharSkyKid_Horn_AP21Deer"]],["异彩莲花斗篷礼包",["CharSkyKid_Wing_AP21Deer"]],["姆明妈妈的杰作",["CharSkyKid_Wing_AP24Bell"]],["姆明配饰套装",["CharSkyKid_Hat_AP24ClassicEars","CharSkyKid_Tail_AP24Classic"]],["飘泊史力奇长袍套装",["CharSkyKid_Neck_AP24TriangleScarf","CharSkyKid_Body_AP24Triangle"]],["尖角史力奇帽子",["CharSkyKid_Hat_AP24TriangleHat"]],["小精灵肩饰",["CharSkyKid_Neck_AP24Arms"]],["蝴蝶绽放头饰",["CharSkyKid_Hat_AP27MemoryFlowers"]],["黑暗披风",["CharSkyKid_Wing_AP27Darkness"]],["迷你海牛饰品",["CharSkyKid_Hat_AP27ManateeChibi"]],["海牛玩偶",["CharSkyKid_Prop_AP27ManateePlush"]],["活力海牛套装",["CharSkyKid_Tail_AP27ManateeTail","CharSkyKid_Horn_AP27ManateeFins"]],["冥龙尾迹套装",["CharSkyKid_Tail_AP27KrillTail","CharSkyKid_Horn_AP27KrillHorns"]],["记忆放映机",["CharSkyKid_Prop_AP27Projector"]],["星月夜面具",["CharSkyKid_Mask_AP31Starry"]],["星月夜耳环",["CharSkyKid_Horn_AP31StarryEarring"]],["麦田斗篷",["CharSkyKid_Wing_AP31Wheat"]],["星月夜斗篷",["CharSkyKid_Neck_AP31Starry","CharSkyKid_Wing_AP31Starry"]],["星月夜之伞",["CharSkyKid_Prop_AP31StarryUmbrella"]],["珍珠号",["CharSkyKid_Prop_AP32PearlBoat"]],["大耳狗快闪咖啡厅套组",["CharSkyKid_Hair_PastryShort","CharSkyKid_Horn_PastryEars"]],["大耳狗快闪咖啡厅－毛绒玩偶",["CharSkyKid_Prop_PastryPlush"]],["大耳狗快闪咖啡厅－迷你伙伴",["CharSkyKid_Horn_PastryMini"]],["大耳狗快闪咖啡厅－领结与云朵斗篷",["CharSkyKid_Neck_PastryBow","CharSkyKid_Wing_PastryCloud"]],["绊爱蛋糕裙礼服",["CharSkyKid_Wing_RibbonDressCape","CharSkyKid_Body_RibbonTieredDress"]],["爱哥缎带礼服",["CharSkyKid_Wing_RibbonBow","CharSkyKid_Body_RibbonSkirt"]],["爱哥大铁头玩偶",["CharSkyKid_Prop_KizunaAiTVPillow"]],["绊爱礼包",["CharSkyKid_Horn_KizunaAi","CharSkyKid_Wing_KizunaAi_Pink","CharSkyKid_Hair_KizunaAi_Pink"]],["捣蛋小鬼翅膀",["CharSkyKid_Wing_MischiefBatWing"]],["捣蛋魔法帽",["CharSkyKid_Hat_MischiefMagicHat"]],["捣蛋猫咪伙伴",["CharSkyKid_Neck_MischiefCat"]],["捣蛋节猫咪饰品套组",["CharSkyKid_Tail_MischiefCat","CharSkyKid_Hat_MischiefCatEars"]],["捣蛋节谜题师宽沿帽",["CharSkyKid_Hair_MischiefFeatherHat"]],["捣蛋节枯萎扫帚",["CharSkyKid_Prop_MischiefBroom"]],["捣蛋节渡鸦羽毛披风",["CharSkyKid_Wing_Raven"]],["万圣节枯萎鹿角",["CharSkyKid_Horn_Withered_01"]],["万圣节女巫服",["CharSkyKid_Feet_Witch","CharSkyKid_Body_Witch"]],["万圣节蜘蛛姑娘",["CharSkyKid_Hair_Spider_01"]],["万圣节南瓜道具",["CharSkyKid_Prop_MischiefPumpkin"]],["猫咪服装礼包",["CharSkyKid_Mask_MischiefCat","CharSkyKid_Wing_MischiefCat"]],["猫咪使魔道具",["CharSkyKid_Prop_MischiefCat"]],["捣蛋蟹古拉面具",["CharSkyKid_Mask_Crabula"]],["捣蛋蟹古拉斗篷",["CharSkyKid_Wing_Crabula"]],["顽皮蛛丝斗篷",["CharSkyKid_Wing_Cobweb"]],["魔法女巫帽",["CharSkyKid_Hair_WitchHat_01"]],["蜘蛛网斗篷",["CharSkyKid_Wing_SpiderWeb_01"]],["\"饥饿的南瓜”帽子",["CharSkyKid_Hair_AP04Pumpkin_01"]],["恐怖的蝙蝠斗篷",["CharSkyKid_Wing_Bat"]],["音乐游行制服",["CharSkyKid_Body_BandUniform"]],["新手直立式钢琴",["CharSkyKid_Prop_PianoUpright"]],["凯旋小提琴",["CharSkyKid_Prop_Violin"]],["雏鸟之琴",["CharSkyKid_Prop_Harp_02"]],["音韵吉他",["CharSkyKid_Prop_AP04Guitar_02"]],["胜利手碟",["CharSkyKid_Prop_AP07HandPan_02"]],["奇幻冬日饰品",["CharSkyKid_Horn_YetiEarMuffs","CharSkyKid_Wing_FeastFurShawl"]],["奇幻冬日雪花",["CharSkyKid_Hat_FeastSnowflake"]],["冬日围巾斗篷",["CharSkyKid_Wing_FeastScarf"]],["蓬松冬装",["CharSkyKid_Feet_FeastLegWarmers","CharSkyKid_Hat_FeastFurHat"]],["小雪人饰品",["CharSkyKid_Hat_FeastSnowman"]],["仙境咖啡厅走廊",["CharSkyKid_Prop_CrabbitPortal"]],["仙境报春花围裙套装",["CharSkyKid_Hat_BlueBow","CharSkyKid_Body_YellowPinafore"]],["暖洋洋雪怪靴子",["CharSkyKid_Feet_YetiBoots"]],["冬季绗缝夹云斗篷",["CharSkyKid_Wing_WinterPuffer"]],["光遇球赛套装",["CharSkyKid_Prop_SkyBallGoals"]],["暖洋洋雪怪斗篷",["CharSkyKid_Wing_YetiFur"]],["冬日盛宴雪景球",["CharSkyKid_Prop_SnowGlobe"]],["冬日先祖斗篷",["CharSkyKid_Wing_WinterElder_01"]],["雪花头饰",["CharSkyKid_Horn_Snowflake_01"]],["宴会节之角",["CharSkyKid_Horn_Elk"]],["雪花斗篷",["CharSkyKid_Wing_Snowflake"]],["宴会帽礼包",["CharSkyKid_Hair_Xmas"]],["蓝色束帽",["CharSkyKid_Hat_PersonalityNurseCap"]],["紫框眼镜",["CharSkyKid_Face_PersonalityPurpleGlasses"]],["毛茸绿色折耳",["CharSkyKid_Hat_PersonalityPuppyEars"]],["黄色画笔发带",["CharSkyKid_Hat_PersonalityPaintbrush"]],["幸运毛绒坐骑",["CharSkyKid_Prop_FortunePony"]],["幸运百褶裙",["CharSkyKid_Body_FortunePanelDress"]],["幸运缎带马尾辫",["CharSkyKid_Hair_FortunePonytail"]],["幸运铜钱眼镜",["CharSkyKid_Horn_FortuneGlasses"]],["幸运蛇形发饰和披风",["CharSkyKid_Hair_FortuneSnake","CharSkyKid_Wing_FortuneSnake"]],["幸运手扇",["CharSkyKid_Prop_FortuneFan"]],["幸运节龙礼服",["CharSkyKid_Body_FortuneDragonRobe"]],["幸运节龙斗篷",["CharSkyKid_Wing_FortuneDragon"]],["幸运节龙耳环",["CharSkyKid_Horn_DragonEarring"]],["幸运橘",["CharSkyKid_Horn_Orange"]],["幸运节礼包",["CharSkyKid_Mask_RedFace","CharSkyKid_Wing_Fortune","CharSkyKid_Hair_DoubleBun"]],["幸运绒线帽",["CharSkyKid_Hair_WoolHat"]],["幸运节鱼饰品",["CharSkyKid_Horn_Fish_01"]],["幸运节鱼礼包",["CharSkyKid_Hair_Fish_01","CharSkyKid_Wing_Fish_01"]],["幸运节魔法伞",["CharSkyKid_Prop_FortuneUmbrella"]],["幸运节壁画家罩衫",["CharSkyKid_Body_FortuneMuralist"]],["爱之庆典紫水晶尖端辫子",["CharSkyKid_Hair_MeteorPigtails"]],["爱之庆典紫水晶饰品",["CharSkyKid_Hat_CrystalHearts"]],["爱之庆典流星斗篷",["CharSkyKid_Wing_Meteor"]],["爱之跷跷板礼包",["CharSkyKid_Prop_Seesaw"]],["双人秋千礼包",["CharSkyKid_Prop_Swing"]],["爱之庆典贡多拉礼包",["CharSkyKid_Prop_LoveBoat"]],["爱之庆典节邂逅权杖",["CharSkyKid_Prop_HeartFirework"]],["爱之庆典节优雅领结",["CharSkyKid_Neck_Bow"]],["寻宝金币斗篷",["CharSkyKid_Wing_TreasureCoin"]],["寻宝者之帽",["CharSkyKid_Hat_TreasurePirate"]],["寻宝水手伙伴",["CharSkyKid_Neck_CrabBandana"]],["寻宝者的奖赏",["CharSkyKid_Body_TreasurePants","CharSkyKid_Mask_TreasureEyePatch"]],["花憩节向日葵背心裙",["CharSkyKid_Body_BloomSunflowerDress"]],["花憩节向日葵伞",["CharSkyKid_Prop_BloomSunflowerUmbrella"]],["花憩节向日葵耳钉",["CharSkyKid_Horn_BloomSunflowerEarring"]],["花憩玫瑰刺绣斗篷",["CharSkyKid_Wing_RosePattern"]],["花憩莲叶伞",["CharSkyKid_Prop_LilyUmbrella"]],["粉之绽放茶具",["CharSkyKid_Prop_TeaTable"]],["紫之绽放茶具",["CharSkyKid_Prop_WisteriaTeaTable"]],["花开野餐篮",["CharSkyKid_Prop_PicnicBlanket"]],["花开园艺束腰外衣",["CharSkyKid_Body_Gardener"]],["海浪面纱礼包",["CharSkyKid_Hat_NatureWaterVeil"]],["迷人小生灵礼包",["CharSkyKid_Horn_NatureFins","CharSkyKid_Body_NatureFlowyDress"]],["海浪面具",["CharSkyKid_Mask_OceanWaves"]],["海洋泡沫套装",["CharSkyKid_Feet_SeaFoam","CharSkyKid_Wing_SeaFoam"]],["自然波浪礼包",["CharSkyKid_Wing_WaterWave"]],["自然水漾发型",["CharSkyKid_Hair_NatureWater"]],["自然墨镜礼包",["CharSkyKid_Mask_BlueSunglasses"]],["自然回音贝壳",["CharSkyKid_Prop_MusicShell"]],["自然节海龟礼包",["CharSkyKid_Neck_SeaTurtle_01"]],["海龟斗篷",["CharSkyKid_Wing_SeaTurtle_01"]],["海洋项链",["CharSkyKid_Neck_Ocean_01"]],["海洋斗篷",["CharSkyKid_Wing_Ocean_01"]],["地球日斗篷",["CharSkyKid_Wing_ClassicOne_EarthDay"]],["彩虹贝雷帽",["CharSkyKid_Hat_ColorBeret"]],["彩虹系带连体服",["CharSkyKid_Body_ColorTiedJumpsuit"]],["彩虹面具",["CharSkyKid_Mask_ColorSleek"]],["彩虹脸部彩绘",["CharSkyKid_Mask_ColorFacepaint"]],["彩虹披肩",["CharSkyKid_Wing_ColorShawl"]],["炫黑虹底乐福鞋",["CharSkyKid_Feet_RainbowDarkLoafers"]],["彩色泡泡机",["CharSkyKid_Prop_JarBubbleMachine"]],["彩虹礼包",["CharSkyKid_Horn_RainbowPoppy_01"]],["彩虹帽",["CharSkyKid_Hair_RainbowHat_01"]],["彩虹耳环",["CharSkyKid_Horn_RainbowEarring_01"]],["双倍彩虹礼包",["CharSkyKid_Horn_RainbowPoppy_02"]],["彩虹耳机",["CharSkyKid_Horn_RainbowHeadphones_01"]],["黑绮彩虹礼包",["CharSkyKid_Horn_DarkRainbowEarring"]],["低调黑虹彩束腰外衣",["CharSkyKid_Body_DarkRainbow"]],["黑蓝潮流连帽卫衣",["CharSkyKid_Wing_TGCBlackHoodie"]],["奥利奥拖鞋",["CharSkyKid_Feet_OreoSlipper"]],["萌新玩偶",["CharSkyKid_Prop_SkykidPlushie"]],["周年庆礼服套装",["CharSkyKid_Feet_AnnivButterfly","CharSkyKid_Body_AnnivYellowGown"]],["周年庆燕尾服斗篷",["CharSkyKid_Wing_AnnivTuxedo"]],["周年庆 光遇影院组合",["CharSkyKid_Prop_AnniversaryPopcorn","CharSkyKid_Face_Anniversary3DGlasses"]],["周年庆 Oreo 头带",["CharSkyKid_Horn_OreoHeadband"]],["周年纪念毛绒玩具",["CharSkyKid_Prop_BirthdayOreo"]],["TGC 线框纹斗篷",["CharSkyKid_Wing_TGCWireframeEvergreen"]],["锦标赛晶透斗篷",["CharSkyKid_Wing_TriumphIce"]],["锦标赛修身滑冰套装",["CharSkyKid_Feet_TriumphIceSkates","CharSkyKid_Body_TriumphSkateOutfit"]],["比赛长袍",["CharSkyKid_Body_GreekRobe"]],["比赛金色花环",["CharSkyKid_Horn_Laurel"]],["阳光潜水套装",["CharSkyKid_Feet_SunlightDuckFlippers","CharSkyKid_Body_SunlightWetsuit"]],["阳光大螃蟹浮床",["CharSkyKid_Prop_CrabFloat"]],["阳光运动太阳镜",["CharSkyKid_Hat_SunlightSunglasses"]],["阳光软帽礼包",["CharSkyKid_Body_SunlightDress","CharSkyKid_Hat_SunlightJelly"]],["阳光编织披肩",["CharSkyKid_Wing_LinenCover"]],["阳光赫利俄斯圆环",["CharSkyKid_Horn_SunnyEarring"]],["阳光冲浪板",["CharSkyKid_Prop_Surfboard"]],["阳光厚底凉鞋",["CharSkyKid_Feet_SunlightSandals"]],["阳光篝火小吃套件",["CharSkyKid_Prop_MarshmallowSet"]],["阳光水母搭肩小伙伴",["CharSkyKid_Neck_Jellyfish_01"]],["夏日贝壳发夹",["CharSkyKid_Horn_Shell_01"]],["夏日阳伞礼包",["CharSkyKid_Prop_SummerUmbrella_01"]],["羽睫面具",["CharSkyKid_Mask_ChildrenWhiteEyelash"]],["月华鲁特琴",["CharSkyKid_Prop_MoonlightLute"]],["月华光环",["CharSkyKid_Hat_MoonlightHalo"]],["月华面纱",["CharSkyKid_Mask_MoonlightVeil"]],["月光花环斗篷",["CharSkyKid_Wing_Moonlight"]],["月华罩袍与高髻",["CharSkyKid_Hair_MoonlightUpdo","CharSkyKid_Body_MoonlightDress"]],["月华耳环",["CharSkyKid_Horn_MoonEarring"]],["月光灯笼",["CharSkyKid_Prop_Lantern"]],["月光兔兔头饰",["CharSkyKid_Horn_Bunny_01"]],["月光兔兔拖",["CharSkyKid_Feet_BunnySlippers"]],["时尚蓬松外套",["CharSkyKid_Wing_StyleFurCoat"]],["时尚蝴蝶发夹",["CharSkyKid_Hair_StyleButterflyClip"]],["风尚玲珑三件套",["CharSkyKid_Face_Monocle","CharSkyKid_Body_CrystalSuit","CharSkyKid_Neck_KrillTie"]],["时尚阔腿牛仔裤",["CharSkyKid_Body_FashionJeans"]],["时尚烈焰太阳镜",["CharSkyKid_Horn_FlameSunglasses"]],["时尚爱心太阳镜",["CharSkyKid_Horn_HeartSunglasses"]],["飞蛾赞赏包",["CharSkyKid_Horn_MothAntenna","CharSkyKid_Wing_Moth"]],["麻雀赞赏包",["CharSkyKid_Mask_SparrowCheeks","CharSkyKid_Wing_Sparrow"]],["超值礼包",["CharSkyKid_Wing_ClassicOne_Orange"]],["白衣祈福礼包",["CharSkyKid_Horn_FlowerPoppy_01"]],["云流花旅礼包",["CharSkyKid_Wing_ClassicOne_TGCBlue$"]],["TGC吉他礼包",["CharSkyKid_Prop_AP14Guitar_02"]]];
+
+        function analyzeSanquan(r) {
+          var d = r.data || {};
+          var gradIds = d.seasonGraduation || [];
+          var apSet = {}, idSet = {};
+          gradIds.forEach(function (id) {
+            idSet[id] = true;
+            var m = String(id).match(/AP(\d{2})/);
+            if (m) apSet['AP' + m[1]] = true;
+          });
+          var ownedSeasons = [], missingSeasons = [], currentSeason = null, endedTotal = 0;
+          SEASONS.forEach(function (s) {
+            var idx = s[0], name = s[1], ap = s[2], status = s[3], extra = s[4];
+            var got = !!apSet[ap] || extra.some(function (id) { return idSet[id]; });
+            if (status === 'current') {
+              currentSeason = { index: idx, name: name, got: got };
+            } else {
+              endedTotal++;
+              if (got) ownedSeasons.push(name); else missingSeasons.push(name);
+            }
+          });
+          var iapSet = {};
+          (d.iap || []).forEach(function (id) { iapSet[id] = true; });
+          var ownedGifts = [], missingGifts = [];
+          IAP_REF.forEach(function (p) {
+            var got = p[1].some(function (id) { return iapSet[id]; });
+            if (got) ownedGifts.push(p[0]); else missingGifts.push(p[0]);
+          });
+          return {
+            id: r.id, heights: r.heights, s: r.s, h: r.h, wingless: r.wingless,
+            gradCount: r.grad,
+            ownedSeasons: ownedSeasons, missingSeasons: missingSeasons,
+            currentSeason: currentSeason, endedTotal: endedTotal,
+            ownedGifts: ownedGifts, missingGifts: missingGifts,
+            giftTotal: IAP_REF.length,
+            iapItemCount: (d.iap || []).length,
+            candles: d.candles, heart: d.heart,
+            seasonCandles: d.seasonCandles, seasonCandlesName: d.seasonCandlesName,
+            hasSeasonData: !!d.seasonGraduation, hasIapData: !!d.iap
+          };
+        }
+
+        function chipList(el, names, miss) {
+          el.innerHTML = '';
+          if (!names.length) {
+            var none = document.createElement('span');
+            none.className = 'chip';
+            none.textContent = miss ? '无，全部都有' : '无';
+            el.appendChild(none);
+            return;
+          }
+          names.forEach(function (n) {
+            var c = document.createElement('span');
+            c.className = 'chip' + (miss ? ' miss' : '');
+            c.textContent = n;
+            el.appendChild(c);
+          });
+        }
+
+        function renderSanquan(r) {
+          var a = analyzeSanquan(r);
+          lastSanquan = a;
+          var box = $('sanquan');
+          var wt = wingText(a.wingless);
+          var wingBadge = $('sqWing');
+          wingBadge.hidden = !wt;
+          wingBadge.className = 'badge' + (a.wingless ? ' wingless' : '');
+          wingBadge.textContent = wt || '';
+
+          var seasonFull = a.missingSeasons.length === 0;
+          var giftFull = a.missingGifts.length === 0;
+          var verdict = [
+            ['全季毕业', seasonFull ? '✓ 达成' : '✗ 未达成', seasonFull ? 'yes' : 'no',
+             seasonFull ? '已结束 ' + a.endedTotal + ' 季全毕业' : '还差 ' + a.missingSeasons.length + ' 季'],
+            ['全礼包', giftFull ? '✓ 达成' : '✗ 未达成', giftFull ? 'yes' : 'no',
+             giftFull ? a.giftTotal + ' 个礼包全有' : '还差 ' + a.missingGifts.length + ' 个'],
+            ['全图毕业', '无法判断', 'unknown', '藏宝阁数据里没有这一项']
+          ];
+          var vEl = $('sqVerdict');
+          vEl.innerHTML = '';
+          verdict.forEach(function (v) {
+            var cell = document.createElement('div');
+            cell.className = 'vcell';
+            var k = document.createElement('div'); k.className = 'vk'; k.textContent = v[0];
+            var vv = document.createElement('div'); vv.className = 'vv ' + v[2]; vv.textContent = v[1];
+            var vd = document.createElement('div'); vd.className = 'vd'; vd.textContent = v[3];
+            cell.appendChild(k); cell.appendChild(vv); cell.appendChild(vd);
+            vEl.appendChild(cell);
+          });
+
+          var assets = [
+            ['蜡烛', a.candles], ['爱心', a.heart],
+            ['季蜡' + (a.seasonCandlesName ? '（' + a.seasonCandlesName + '）' : ''), a.seasonCandles]
+          ];
+          var aEl = $('sqAssets');
+          aEl.innerHTML = '';
+          assets.forEach(function (it) {
+            var cell = document.createElement('div');
+            cell.className = 'cell';
+            var k = document.createElement('div'); k.className = 'k'; k.textContent = it[0];
+            var v = document.createElement('div'); v.className = 'v';
+            v.textContent = (it[1] === null || it[1] === undefined) ? '—' : it[1].toLocaleString('zh-CN');
+            cell.appendChild(k); cell.appendChild(v);
+            aEl.appendChild(cell);
+          });
+
+          $('sqSeasonCount').textContent =
+            '已毕业 ' + a.ownedSeasons.length + ' / ' + a.endedTotal + ' 季（已结束）';
+          $('sqSeasonBar').style.width =
+            (a.endedTotal ? a.ownedSeasons.length / a.endedTotal * 100 : 0) + '%';
+          $('sqSeasonOwned').textContent =
+            a.ownedSeasons.length ? a.ownedSeasons.join('、') : '无';
+          var missText = a.missingSeasons.length ? a.missingSeasons.join('、') : '无，已结束的季节全毕业';
+          if (a.currentSeason) {
+            missText += '（第 ' + a.currentSeason.index + ' 季' + a.currentSeason.name + '进行中' +
+              (a.currentSeason.got ? '，已拿到毕业礼' : '，不计入缺少') + '）';
+          }
+          $('sqSeasonMissing').textContent = missText;
+
+          $('sqGiftCount').textContent =
+            '已有 ' + a.ownedGifts.length + ' / ' + a.giftTotal + ' 个 · 礼包物品 ' + a.iapItemCount + ' 件';
+          $('sqGiftBar').style.width =
+            (a.giftTotal ? a.ownedGifts.length / a.giftTotal * 100 : 0) + '%';
+          $('sqGiftOwnedSummary').textContent = '已有礼包（' + a.ownedGifts.length + ' 个）— 点开看名单';
+          $('sqGiftMissingSummary').textContent = '缺少礼包（' + a.missingGifts.length + ' 个）— 点开看名单';
+          chipList($('sqGiftOwned'), a.ownedGifts, false);
+          chipList($('sqGiftMissing'), a.missingGifts, true);
+
+          $('sqNote').textContent =
+            '口径说明：季节按毕业礼判断，进行中的季节不算缺；礼包按能对照内部 ID 的 ' + a.giftTotal +
+            ' 个礼包统计（已排除网页商店 / 任天堂限定），国服图鉴口径为 222 个、部分礼包内部 ID 尚未核实，礼包结果仅供参考。' +
+            '全图（常驻地图）毕业在藏宝阁公开数据里没有字段，无法判断。目录更新于 2026-12-30。';
+          $('sqStatus').textContent = '';
+          $('sqStatus').className = 'status';
+          $('sqPreviewWrap').hidden = true;
+          box.hidden = false;
+        }
+
+        function sanquanSummaryText(a) {
+          var lines = [];
+          lines.push('光遇三全检测');
+          lines.push('身高：当前 ' + fmt(a.heights.current) + '｜最高 ' + fmt(a.heights.tallest) +
+            '｜最矮 ' + fmt(a.heights.shortest) + '｜矮人面具 ' + fmt(a.heights.dwarf) +
+            (wingText(a.wingless) ? '｜' + wingText(a.wingless) : ''));
+          lines.push('季节：已毕业 ' + a.ownedSeasons.length + '/' + a.endedTotal + ' 季' +
+            (a.missingSeasons.length ? '，缺 ' + a.missingSeasons.join('、') : '，全季毕业 ✓'));
+          lines.push('礼包：已有 ' + a.ownedGifts.length + '/' + a.giftTotal + ' 个' +
+            (a.missingGifts.length ? '，缺 ' + a.missingGifts.length + ' 个' : '，全礼包 ✓'));
+          var assetParts = [];
+          if (a.candles !== null) assetParts.push('蜡烛 ' + a.candles);
+          if (a.heart !== null) assetParts.push('爱心 ' + a.heart);
+          if (a.seasonCandles !== null) assetParts.push('季蜡 ' + a.seasonCandles);
+          if (assetParts.length) lines.push('资产：' + assetParts.join('｜'));
+          lines.push('全图毕业：藏宝阁数据无法判断');
+          return lines.join('\n');
+        }
+
+        $('sqCopy').addEventListener('click', function () {
+          if (!lastSanquan) return;
+          var text = sanquanSummaryText(lastSanquan);
+          var done = function () {
+            var st = $('sqStatus');
+            st.textContent = '检测摘要已复制';
+            st.className = 'status ok';
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        });
+
+        /* ---------- 长图：canvas 竖版绘制，列表完整呈现 ---------- */
+        function buildLongImage(a) {
+          var W = 900, PAD = 56, INNER = W - PAD * 2;
+          var SERIF = '"Noto Serif SC","Songti SC","STSong",serif';
+          var SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+          var measure = document.createElement('canvas').getContext('2d');
+
+          function wrap(text, font, maxW) {
+            measure.font = font;
+            var lines = [], line = '';
+            String(text).split('').forEach(function (ch) {
+              if (ch === '\n') { lines.push(line); line = ''; return; }
+              if (line && measure.measureText(line + ch).width > maxW) {
+                lines.push(line); line = ch;
+              } else line += ch;
+            });
+            if (line || !lines.length) lines.push(line);
+            return lines;
+          }
+
+          /* 先排版算高度：blocks = [{type, ...}] */
+          var blocks = [];
+          var seasonFull = a.missingSeasons.length === 0;
+          var giftFull = a.missingGifts.length === 0;
+          blocks.push({ t: 'title' });
+          blocks.push({ t: 'verdict', rows: [
+            ['全季毕业', seasonFull ? '✓ 达成' : '✗ 还差 ' + a.missingSeasons.length + ' 季', seasonFull],
+            ['全礼包', giftFull ? '✓ 达成' : '✗ 还差 ' + a.missingGifts.length + ' 个', giftFull],
+            ['全图毕业', '无法判断', null]
+          ]});
+          blocks.push({ t: 'h', text: '身高' + (wingText(a.wingless) ? ' · ' + wingText(a.wingless) : '') });
+          blocks.push({ t: 'grid4', cells: [
+            ['当前', fmt(a.heights.current)], ['最高', fmt(a.heights.tallest)],
+            ['最矮', fmt(a.heights.shortest)], ['矮人面具', fmt(a.heights.dwarf)]
+          ]});
+          var assetCells = [];
+          if (a.candles !== null) assetCells.push(['蜡烛', String(a.candles)]);
+          if (a.heart !== null) assetCells.push(['爱心', String(a.heart)]);
+          if (a.seasonCandles !== null) assetCells.push(['季蜡', String(a.seasonCandles)]);
+          if (assetCells.length) {
+            blocks.push({ t: 'h', text: '资产' });
+            blocks.push({ t: 'gridN', cells: assetCells });
+          }
+          blocks.push({ t: 'h', text: '季节毕业 · 已毕业 ' + a.ownedSeasons.length + ' / ' + a.endedTotal + ' 季（已结束）' });
+          blocks.push({ t: 'p', label: '已毕业', text: a.ownedSeasons.length ? a.ownedSeasons.join('、') : '无' });
+          var missSeason = a.missingSeasons.length ? a.missingSeasons.join('、') : '无，已结束的季节全毕业';
+          if (a.currentSeason) {
+            missSeason += '（第 ' + a.currentSeason.index + ' 季' + a.currentSeason.name + '进行中' +
+              (a.currentSeason.got ? '，已拿到毕业礼' : '，不计入缺少') + '）';
+          }
+          blocks.push({ t: 'p', label: '缺少', miss: true, text: missSeason });
+          blocks.push({ t: 'h', text: '礼包 · 已有 ' + a.ownedGifts.length + ' / ' + a.giftTotal + ' 个（礼包物品 ' + a.iapItemCount + ' 件）' });
+          blocks.push({ t: 'p', label: '已有', text: a.ownedGifts.length ? a.ownedGifts.join('、') : '无' });
+          blocks.push({ t: 'p', label: '缺少', miss: true, text: a.missingGifts.length ? a.missingGifts.join('、') : '无，全部都有' });
+          blocks.push({ t: 'note', text: '口径：季节按毕业礼判断，进行中的季节不算缺；礼包按能对照内部 ID 的 ' +
+            a.giftTotal + ' 个统计（已排除网页商店/任天堂限定），国服图鉴口径 222 个、部分礼包内部 ID 未核实，仅供参考。' +
+            '全图毕业在藏宝阁公开数据里无字段，无法判断。数据为藏宝阁公开商品数据，目录更新于 2026-12-30。' });
+
+          var BODY_FONT = '27px ' + SANS, NOTE_FONT = '23px ' + SANS;
+          var height = PAD + 118; /* 标题区 */
+          blocks.forEach(function (b) {
+            if (b.t === 'title') return;
+            if (b.t === 'verdict') height += 132 + 26;
+            else if (b.t === 'h') height += 34 + 46;
+            else if (b.t === 'grid4' || b.t === 'gridN') height += 108 + 8;
+            else if (b.t === 'p') {
+              b.lines = wrap(b.text, BODY_FONT, INNER - 8);
+              height += 40 + b.lines.length * 42 + 14;
+            } else if (b.t === 'note') {
+              b.lines = wrap(b.text, NOTE_FONT, INNER);
+              height += 26 + b.lines.length * 36;
+            }
+          });
+          height += PAD + 30;
+
+          var canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = height;
+          var ctx = canvas.getContext('2d');
+
+          /* 夜空背景 */
+          var bg = ctx.createLinearGradient(0, 0, 0, height);
+          bg.addColorStop(0, '#040915'); bg.addColorStop(0.35, '#050b18');
+          bg.addColorStop(0.75, '#0a1729'); bg.addColorStop(1, '#081426');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, height);
+          var seed = 42;
+          var rand = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+          for (var i = 0; i < Math.round(height / 14); i++) {
+            var sx = rand() * W, sy = rand() * height, sr = rand() * 1.7 + 0.5;
+            ctx.globalAlpha = 0.18 + rand() * 0.6;
+            ctx.fillStyle = rand() > 0.82 ? '#ffe9bb' : '#ffffff';
+            ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          /* 月亮 */
+          var moonX = W - 128, moonY = 108;
+          var glow = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 120);
+          glow.addColorStop(0, 'rgba(247,234,208,.34)');
+          glow.addColorStop(0.4, 'rgba(233,223,196,.12)');
+          glow.addColorStop(1, 'rgba(233,223,196,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(moonX, moonY, 120, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f6ecd2';
+          ctx.beginPath(); ctx.arc(moonX, moonY, 30, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(214,195,155,.55)';
+          ctx.beginPath(); ctx.arc(moonX - 10, moonY - 8, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(moonX + 11, moonY + 11, 4, 0, Math.PI * 2); ctx.fill();
+
+          function roundRect(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+          }
+          function panel(x, y, w, h) {
+            roundRect(x, y, w, h, 20);
+            ctx.fillStyle = 'rgba(13,25,45,.78)'; ctx.fill();
+            ctx.strokeStyle = 'rgba(186,208,238,.18)'; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+
+          var y = PAD;
+          /* 蜡烛火苗 + 标题 */
+          ctx.save();
+          ctx.translate(PAD + 20, y + 6);
+          ctx.fillStyle = '#f2c46d';
+          ctx.beginPath();
+          ctx.moveTo(0, -22);
+          ctx.bezierCurveTo(7, -6, 17, 2, 17, 13);
+          ctx.bezierCurveTo(17, 26, 9, 34, 0, 34);
+          ctx.bezierCurveTo(-9, 34, -17, 26, -17, 13);
+          ctx.bezierCurveTo(-17, 2, -7, -6, 0, -22);
+          ctx.fill();
+          ctx.fillStyle = '#fff3d6';
+          ctx.beginPath();
+          ctx.moveTo(0, 4);
+          ctx.bezierCurveTo(4, 11, 8, 15, 8, 20);
+          ctx.bezierCurveTo(8, 27, 4, 31, 0, 31);
+          ctx.bezierCurveTo(-4, 31, -8, 27, -8, 20);
+          ctx.bezierCurveTo(-8, 15, -4, 11, 0, 4);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#f2f5fb';
+          ctx.font = '700 52px ' + SERIF;
+          ctx.fillText('光遇三全检测', PAD + 58, y + 44);
+          var now = new Date();
+          var dateText = now.getFullYear() + '-' +
+            String(now.getMonth() + 1).padStart(2, '0') + '-' +
+            String(now.getDate()).padStart(2, '0');
+          ctx.fillStyle = '#7f92ad';
+          ctx.font = '24px ' + SANS;
+          ctx.fillText('身高 + 季节 + 礼包 · ' + dateText +
+            (a.id ? ' · 商品 ' + a.id.slice(0, 8) + '…' : ''), PAD + 60, y + 88);
+          y += 118;
+
+          blocks.forEach(function (b) {
+            if (b.t === 'title') return;
+            if (b.t === 'verdict') {
+              var cw = (INNER - 20) / 3;
+              b.rows.forEach(function (row, i) {
+                var x = PAD + i * (cw + 10);
+                panel(x, y, cw, 132);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#aebdd2'; ctx.font = '25px ' + SANS;
+                ctx.fillText(row[0], x + cw / 2, y + 44);
+                ctx.fillStyle = row[2] === null ? '#7f92ad' : row[2] ? '#a8dfb8' : '#ffab9e';
+                ctx.font = '700 31px ' + SERIF;
+                ctx.fillText(row[1], x + cw / 2, y + 94);
+                ctx.textAlign = 'left';
+              });
+              y += 132 + 26;
+            } else if (b.t === 'h') {
+              y += 34;
+              ctx.fillStyle = '#eec27a';
+              ctx.save();
+              ctx.translate(PAD + 7, y - 9);
+              ctx.rotate(Math.PI / 4);
+              ctx.fillRect(-6, -6, 12, 12);
+              ctx.restore();
+              ctx.fillStyle = '#f2f5fb';
+              ctx.font = '600 31px ' + SANS;
+              ctx.fillText(b.text, PAD + 30, y);
+              y += 46;
+            } else if (b.t === 'grid4' || b.t === 'gridN') {
+              var n = b.cells.length, gw = INNER / n;
+              panel(PAD, y, INNER, 108);
+              b.cells.forEach(function (cell, i) {
+                var cx = PAD + gw * i + gw / 2;
+                if (i > 0) {
+                  ctx.strokeStyle = 'rgba(186,208,238,.14)'; ctx.lineWidth = 1.5;
+                  ctx.beginPath(); ctx.moveTo(PAD + gw * i, y + 18);
+                  ctx.lineTo(PAD + gw * i, y + 90); ctx.stroke();
+                }
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#aebdd2'; ctx.font = '24px ' + SANS;
+                ctx.fillText(cell[0], cx, y + 42);
+                ctx.fillStyle = i === 0 && b.t === 'grid4' ? '#eec27a' : '#f2f5fb';
+                ctx.font = '700 36px ' + SERIF;
+                ctx.fillText(cell[1], cx, y + 88);
+                ctx.textAlign = 'left';
+              });
+              y += 108 + 8;
+            } else if (b.t === 'p') {
+              ctx.fillStyle = b.miss ? '#ffab9e' : '#a8dfb8';
+              ctx.font = '600 25px ' + SANS;
+              ctx.fillText(b.label, PAD + 2, y + 28);
+              y += 40;
+              ctx.fillStyle = '#dbe4f2';
+              ctx.font = BODY_FONT;
+              b.lines.forEach(function (line) {
+                y += 42;
+                ctx.fillText(line, PAD + 2, y - 10);
+              });
+              y += 14;
+            } else if (b.t === 'note') {
+              y += 26;
+              ctx.strokeStyle = 'rgba(186,208,238,.16)'; ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.moveTo(PAD, y - 14); ctx.lineTo(PAD + INNER, y - 14); ctx.stroke();
+              ctx.fillStyle = '#7f92ad';
+              ctx.font = NOTE_FONT;
+              b.lines.forEach(function (line) {
+                y += 36;
+                ctx.fillText(line, PAD, y - 8);
+              });
+            }
+          });
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#5d708c';
+          ctx.font = '22px ' + SANS;
+          ctx.fillText('非官方小工具 · 数值仅供参考', W / 2, height - PAD + 6);
+          ctx.textAlign = 'left';
+          return canvas;
+        }
+
+        $('sqSave').addEventListener('click', function () {
+          if (!lastSanquan) return;
+          var st = $('sqStatus');
+          try {
+            var canvas = buildLongImage(lastSanquan);
+            var dataUrl = canvas.toDataURL('image/png');
+            var img = $('sqPreview');
+            img.src = dataUrl;
+            $('sqPreviewWrap').hidden = false;
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                if (!blob) return;
+                var url = URL.createObjectURL(blob);
+                var aEl = document.createElement('a');
+                aEl.href = url;
+                aEl.download = '光遇三全检测.png';
+                document.body.appendChild(aEl);
+                aEl.click();
+                document.body.removeChild(aEl);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+              }, 'image/png');
+            }
+            st.textContent = '长图已生成，长按下方图片可保存到相册';
+            st.className = 'status ok';
+            $('sqPreviewWrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (e) {
+            st.textContent = '长图生成失败，换个浏览器再试，或先复制摘要。';
+            st.className = 'status err';
+          }
+        });
+
       })();
     </script>
   </body>
