@@ -327,6 +327,77 @@
       .raw b{color:var(--muted); font-weight:600}
       .copy-row{margin-top:22px}
       .copy-row .ghost{width:100%; min-height:48px}
+      .copy-row[hidden]{display:none}
+
+      /* ---------- 查询方式标签 ---------- */
+      .tabs{
+        display:grid; grid-template-columns:1fr 1fr; gap:5px;
+        margin:0 0 18px; padding:5px;
+        border:1px solid var(--line); border-radius:17px;
+        background:rgba(7,15,29,.62);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.05), inset 0 2px 12px rgba(0,0,0,.35);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      }
+      .tab{
+        min-height:48px; padding:0 10px; border-radius:12px;
+        background:transparent; color:var(--muted);
+        font-size:15.5px; letter-spacing:.14em; text-indent:.14em;
+      }
+      .tab:hover{color:var(--ink)}
+      .tab.active{
+        background:linear-gradient(180deg, rgba(238,194,122,.24) 0%, rgba(238,194,122,.13) 100%);
+        border-color:rgba(238,194,122,.5); color:#ffe9bb; font-weight:600;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 22px rgba(0,0,0,.35);
+      }
+      section[hidden]{display:none}
+
+      /* ---------- 藏宝阁批量结果 ---------- */
+      .cbg-list{margin-top:20px; display:grid; gap:12px}
+      .cbg-list[hidden]{display:none}
+      .cbg-item{
+        border:1px solid var(--line); border-radius:16px;
+        background:rgba(7,15,29,.55);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+        padding:15px 17px 13px;
+      }
+      .cbg-item .top{
+        display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+        padding-bottom:11px; margin-bottom:12px;
+        border-bottom:1px solid var(--line);
+      }
+      .cbg-item .pid{
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:11.5px; color:var(--faint); word-break:break-all; margin-right:auto;
+      }
+      .badge{
+        flex:none; font-size:11.5px; letter-spacing:.06em;
+        padding:2px 9px; border-radius:999px;
+        border:1px solid var(--line-strong); color:var(--muted);
+      }
+      .badge.wingless{border-color:rgba(238,194,122,.55); color:#ffe9bb; background:rgba(238,194,122,.08)}
+      .cbg-nums{
+        display:grid; grid-template-columns:repeat(4,1fr); gap:8px 6px; text-align:center;
+      }
+      .cbg-nums .k{font-size:11.5px; color:var(--muted); letter-spacing:.08em}
+      .cbg-nums .v{
+        font-family:var(--serif); font-size:19px; font-weight:700; margin-top:2px;
+        font-variant-numeric:tabular-nums;
+      }
+      .cbg-nums .v.cur{color:var(--gold)}
+      .cbg-nums .v.tall{color:var(--sky)}
+      .cbg-nums .v.short{color:#cdbcf0}
+      .cbg-item .sh{
+        margin-top:11px; font-size:12px; color:var(--faint); text-align:center;
+        font-variant-numeric:tabular-nums; word-break:break-all;
+      }
+      .cbg-item .sh b{color:var(--muted); font-weight:600}
+      .cbg-item.err-item{border-color:rgba(255,171,158,.35)}
+      .cbg-item .err-msg{font-size:13.5px; color:#ffd9d2; line-height:1.7}
+      @media (max-width:440px){
+        .cbg-nums{grid-template-columns:repeat(2,1fr); gap:12px 6px}
+        .cbg-nums .v{font-size:20px}
+        .tab{font-size:14.5px}
+      }
 
       /* ---------- 帮助 ---------- */
       details{
@@ -510,10 +581,15 @@
           </svg>
         </div>
         <h1>查光崽身高</h1>
-        <p class="sub">国服可用 · 上传外观二维码截图，或粘贴扫码链接<br /><b>本地解析</b>，不消耗好友码，不用账号密码</p>
+        <p class="sub">国服可用 · 上传外观二维码截图，或粘贴藏宝阁商品链接<br />不消耗好友码，不用账号密码</p>
       </header>
 
-      <section class="card" aria-label="查询">
+      <div class="tabs" role="tablist" aria-label="查询方式">
+        <button class="tab active" id="tabQr" type="button" role="tab" aria-selected="true" aria-controls="panelQr">外观二维码</button>
+        <button class="tab" id="tabCbg" type="button" role="tab" aria-selected="false" aria-controls="panelCbg">藏宝阁链接</button>
+      </div>
+
+      <section class="card" id="panelQr" role="tabpanel" aria-labelledby="tabQr" aria-label="外观二维码查询">
         <ol class="steps">
           <li><span class="n">1</span><span>游戏里点右上角<b>齿轮</b>打开设置菜单，点右下角<b>「更多」</b>，再点最下面的<b>「线下活动外观二维码」</b></span></li>
           <li><span class="n">2</span><span>把二维码<b>截图</b>上传到下面；或者扫码后复制 <b>sky.thatg.co/o=…</b> 链接粘贴进来</span></li>
@@ -555,6 +631,29 @@
         <p class="status" id="status" aria-live="polite"></p>
       </section>
 
+      <section class="card" id="panelCbg" role="tabpanel" aria-labelledby="tabCbg" aria-label="藏宝阁查询" hidden>
+        <ol class="steps">
+          <li><span class="n">1</span><span>在<b>藏宝阁</b>打开光遇商品页，点分享<b>复制商品链接</b></span></li>
+          <li><span class="n">2</span><span>把链接粘贴到下面，<b>一行一个</b>，可以一次查多个号对比</span></li>
+          <li><span class="n">3</span><span>点<b>查询身高</b>，就能看到这个号的当前 / 最高 / 最矮身高</span></li>
+        </ol>
+
+        <label class="link-label" for="cbgLink">藏宝阁商品链接</label>
+        <textarea id="cbgLink" rows="3" spellcheck="false" autocomplete="off"
+          placeholder="https://sky.cbg.163.com/cgi/mweb/equip/1/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&#10;一行一个，可批量粘贴"></textarea>
+        <div class="row">
+          <button class="primary" id="cbgGo" type="button">查询身高</button>
+          <button class="ghost" id="cbgClear" type="button">清空</button>
+        </div>
+
+        <p class="privacy">读的是藏宝阁公开的商品数据，查的是挂售账号的身高；不需要登录，也不需要任何账号信息。</p>
+        <p class="status" id="cbgStatus" aria-live="polite"></p>
+        <div id="cbgList" class="cbg-list" hidden></div>
+        <div class="copy-row" id="cbgCopyRow" hidden>
+          <button class="ghost" id="cbgCopy" type="button">复制全部结果</button>
+        </div>
+      </section>
+
       <section class="card result" id="result" hidden aria-label="结果">
         <div class="label">当前身高</div>
         <div class="current" id="cur">—</div>
@@ -590,7 +689,8 @@
           <p><b>截图识别不到：</b>截图时把二维码完整拍进去，四周留一点白边，别裁太紧、别糊。也可以用微信或相机扫这个码，把扫出来的 <code>https://sky.thatg.co/o=…</code> 链接复制过来粘贴。</p>
           <p><b>提示没有身高数据：</b>换一套装扮、重开一次游戏再重新截图。新号如果地图还没开到霞谷 / 墓土，可能暂时测不了，先推一下进度。</p>
           <p><b>数值大得离谱：</b>多半是戴着矮人面具，或者身上有临时变高 / 变矮魔法。摘掉面具、等魔法过期后重新截图。</p>
-          <p><b>原 ID / 好友码能查吗：</b>这个页面只解析外观二维码里自带的数据，不联网查账号，所以原 ID、短 ID、好友码在这里用不了——好处是也不用把任何账号信息交给别人。</p>
+          <p><b>原 ID / 好友码能查吗：</b>外观二维码是本地解析自带数据，藏宝阁是读公开商品数据，都不需要登录账号，所以原 ID、短 ID、好友码在这里用不了——好处是也不用把任何账号信息交给别人。</p>
+          <p><b>藏宝阁查不到：</b>链接要从藏宝阁商品页分享复制，里面带 <code>/equip/数字/商品ID</code> 才行；只复制商品标题或短链识别不了。提示商品不存在，多半是已经下架或链接复制时少了一截。查出来的是挂售账号在藏宝阁公开数据里的身高，以商品页数据为准。</p>
           <p><b>怎么算的：</b>二维码数据里有体型值 S（建号时定下，不变）和身高值 H（重塑魔法会改）。当前身高 = 7.6 − 8.3×S − 3×H；H 取极限 ±2 就得到你的最高 / 最矮可达身高。这是玩家社区常用的近似公式。</p>
         </div>
       </details>
@@ -730,12 +830,16 @@
         }
 
         /* ---------- 计算与展示 ---------- */
-        function showResult(h, s) {
+        var resultOwner = 'qr';
+        function showResult(h, s, opts) {
+          opts = opts || {};
           var current = 7.6 - 8.3 * s - 3 * h;
           var tallest = 1.6 - 8.3 * s;    /* H = +2 */
           var shortest = 13.6 - 8.3 * s;  /* H = -2 */
           var dwarf = 16.6 - 8.3 * s;     /* 矮人面具 H = -3 */
-          lastResult = { current: current, tallest: tallest, shortest: shortest, dwarf: dwarf, h: h, s: s };
+          lastResult = { current: current, tallest: tallest, shortest: shortest, dwarf: dwarf, h: h, s: s,
+                         copyExtra: opts.copyExtra || '' };
+          resultOwner = opts.owner || 'qr';
 
           $('cur').textContent = fmt(current);
           var diff7 = 7 - current;
@@ -747,9 +851,13 @@
           var warn = $('warn');
           if (h < -2.05 || h > 2.05) {
             warn.hidden = false;
-            warn.textContent = h < -2.05
-              ? '这个数值像是戴着矮人面具（或用了变矮魔法）时测的，不是你的永久身高。摘掉面具后重新截图，才能看到当前身高；下面的最高 / 最矮范围不受影响。'
-              : '这个数值像是身上有临时变高魔法时测的，不是你的永久身高。等魔法过期后重新截图；下面的最高 / 最矮范围不受影响。';
+            if (opts.owner === 'cbg') {
+              warn.textContent = '这个号的身高值超出了永久身高范围（可能上架时戴着矮人面具或有临时魔法），当前身高仅供参考；下面的最高 / 最矮范围不受影响。';
+            } else {
+              warn.textContent = h < -2.05
+                ? '这个数值像是戴着矮人面具（或用了变矮魔法）时测的，不是你的永久身高。摘掉面具后重新截图，才能看到当前身高；下面的最高 / 最矮范围不受影响。'
+                : '这个数值像是身上有临时变高魔法时测的，不是你的永久身高。等魔法过期后重新截图；下面的最高 / 最矮范围不受影响。';
+            }
           } else {
             warn.hidden = true;
             warn.textContent = '';
@@ -783,10 +891,12 @@
             : toTall <= 0.01 ? '已经贴着你的最高极限了，再赌大概率变矮。'
             : toShort <= 0.01 ? '已经贴着你的最矮极限了，再赌大概率变高。'
             : '离你的最高还差 ' + fmt(toTall, 2) + '，离最矮还差 ' + fmt(toShort, 2) + '。';
-          $('raw').innerHTML = '体型值 S <b>' + trimNum(s) + '</b> · 身高值 H <b>' + trimNum(h) + '</b>';
+          $('raw').innerHTML = '体型值 S <b>' + trimNum(s) + '</b> · 身高值 H <b>' + trimNum(h) + '</b>' +
+            (opts.rawExtra ? '<br />' + opts.rawExtra : '');
 
           resultEl.hidden = false;
-          setStatus('解析成功', 'ok');
+          if (opts.owner === 'cbg') setCbgStatus('查询成功', 'ok');
+          else setStatus('解析成功', 'ok');
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
@@ -946,8 +1056,11 @@
             '｜最高可达 ' + fmt(r.tallest) +
             '｜最矮可达 ' + fmt(r.shortest) +
             '｜矮人面具 ' + fmt(r.dwarf) +
-            '（体型值 S ' + trimNum(r.s) + '，身高值 H ' + trimNum(r.h) + '）';
-          var done = function () { setStatus('结果已复制', 'ok'); };
+            '（体型值 S ' + trimNum(r.s) + '，身高值 H ' + trimNum(r.h) + (r.copyExtra || '') + '）';
+          var done = function () {
+            if (resultOwner === 'cbg') setCbgStatus('结果已复制', 'ok');
+            else setStatus('结果已复制', 'ok');
+          };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
           } else {
@@ -964,6 +1077,282 @@
           try { document.execCommand('copy'); } catch (e) { /* 忽略 */ }
           document.body.removeChild(ta);
         }
+
+        /* ---------- 查询方式标签 ---------- */
+        var activeTab = 'qr';
+        function switchTab(which) {
+          activeTab = which;
+          var isQr = which === 'qr';
+          $('tabQr').classList.toggle('active', isQr);
+          $('tabCbg').classList.toggle('active', !isQr);
+          $('tabQr').setAttribute('aria-selected', isQr ? 'true' : 'false');
+          $('tabCbg').setAttribute('aria-selected', isQr ? 'false' : 'true');
+          $('panelQr').hidden = !isQr;
+          $('panelCbg').hidden = isQr;
+          /* 结果卡只属于查它的那个标签，切走时先收起，切回来再显示 */
+          resultEl.hidden = !(lastResult && resultOwner === which);
+        }
+        $('tabQr').addEventListener('click', function () { switchTab('qr'); });
+        $('tabCbg').addEventListener('click', function () { switchTab('cbg'); });
+
+        /* ---------- 藏宝阁查身高 ----------
+           藏宝阁商品页会拉取一份公开的装备描述 JSON，里面有挂售账号的
+           体型值 / 身高值 / 毕业季 / 无翼标记。这里在浏览器里直读它，
+           不需要登录，也不需要任何账号信息。 */
+        var CBG_DESC_BASE = 'https://cbg-other-desc.res.netease.com/sky/static/equipdesc/';
+        var cbgLinkEl = $('cbgLink'), cbgStatusEl = $('cbgStatus');
+        var cbgListEl = $('cbgList'), cbgGoEl = $('cbgGo');
+        var cbgResults = [], cbgBusy = false;
+
+        function setCbgStatus(msg, cls) {
+          cbgStatusEl.textContent = msg || '';
+          cbgStatusEl.className = 'status' + (cls ? ' ' + cls : '');
+        }
+        /* 从粘贴内容里提取商品ID：完整链接含 /equip/<数字>/<商品ID>；
+           也容忍直接粘贴商品ID，或混在分享文案里的链接。一行一个，
+           提取不到的非空行保留下来报错，方便对照是哪一行不对。 */
+        function extractCbgIds(text) {
+          var items = [], seen = {};
+          String(text || '').split(/\r?\n/).forEach(function (line) {
+            var t = line.trim();
+            if (!t) return;
+            var found = [];
+            var re = /\/equip\/\d+\/([0-9a-fA-F][0-9a-fA-F-]{7,})/g, m;
+            while ((m = re.exec(t)) !== null) found.push(m[1]);
+            if (!found.length) {
+              var bare = t.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F-]{20,}$/);
+              if (bare) found.push(bare[0]);
+            }
+            if (!found.length) { items.push({ id: null, line: t }); return; }
+            found.forEach(function (id) {
+              id = id.toLowerCase();
+              if (!seen[id]) { seen[id] = true; items.push({ id: id, line: t }); }
+            });
+          });
+          return items;
+        }
+        /* equip_desc / raw_content 都可能是 JSON 字符串，逐层容错解析 */
+        function maybeParseJson(v) {
+          if (typeof v !== 'string') return v;
+          try { return JSON.parse(v); } catch (e) { return null; }
+        }
+        function extractCbgData(json) {
+          var ed = maybeParseJson(json && json.equip_desc);
+          if (!ed || typeof ed !== 'object') ed = json;
+          var rc = maybeParseJson(ed && ed.raw_content);
+          if (!rc || typeof rc !== 'object') rc = ed;
+          var eo = rc && rc.equipped_outfit;
+          if (!eo || typeof eo.scale !== 'number' || typeof eo.height !== 'number' ||
+              !isFinite(eo.scale) || !isFinite(eo.height)) {
+            var err = new Error('nodata'); err.code = 'nodata'; throw err;
+          }
+          var grad = null;
+          if (typeof rc.season_graduation_count === 'number') grad = rc.season_graduation_count;
+          else if (Array.isArray(rc.season_graduation)) grad = rc.season_graduation.length;
+          var wingless = (typeof rc.is_wingless === 'boolean') ? rc.is_wingless : null;
+          return { s: eo.scale, h: eo.height, grad: grad, wingless: wingless };
+        }
+        function cbgErrorText(e) {
+          if (e && e.code === 'gone') return '这个商品读不到数据，可能已经下架，或链接复制时少了一截。确认链接完整、商品还在售再试。';
+          if (e && e.code === 'nodata') return '这个商品的公开数据里没有身高信息，可能不是光遇角色商品。';
+          if (e && e.code === 'timeout') return '查询超时了，网络可能不太稳，稍等一下再点一次。';
+          return '网络请求失败，没能读到藏宝阁数据。检查一下网络；如果是在微信等 App 里打开的本页，换到浏览器里打开再试。';
+        }
+        async function fetchCbgOne(id) {
+          var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+          var res;
+          try {
+            res = await fetch(CBG_DESC_BASE + encodeURIComponent(id) + '.json',
+              ctrl ? { signal: ctrl.signal } : undefined);
+          } catch (e) {
+            var err = new Error('network');
+            err.code = (e && e.name === 'AbortError') ? 'timeout' : 'network';
+            throw err;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+          if (res.status === 403 || res.status === 404) {
+            var gone = new Error('gone'); gone.code = 'gone'; throw gone;
+          }
+          if (!res.ok) {
+            var httpErr = new Error('http ' + res.status); httpErr.code = 'network'; throw httpErr;
+          }
+          var json;
+          try { json = await res.json(); }
+          catch (e2) { var bad = new Error('nodata'); bad.code = 'nodata'; throw bad; }
+          return extractCbgData(json);
+        }
+        function heightsOf(s, h) {
+          return {
+            current: 7.6 - 8.3 * s - 3 * h,
+            tallest: 1.6 - 8.3 * s,
+            shortest: 13.6 - 8.3 * s,
+            dwarf: 16.6 - 8.3 * s
+          };
+        }
+        function wingText(w) { return w === true ? '无翼' : w === false ? '有翼' : null; }
+        function renderCbgList() {
+          cbgListEl.innerHTML = '';
+          cbgResults.forEach(function (r) {
+            var box = document.createElement('div');
+            box.className = 'cbg-item' + (r.error ? ' err-item' : '');
+            var top = document.createElement('div');
+            top.className = 'top';
+            var pid = document.createElement('span');
+            pid.className = 'pid';
+            pid.textContent = r.id || r.line;
+            top.appendChild(pid);
+            if (!r.error) {
+              if (r.grad !== null) {
+                var gb = document.createElement('span');
+                gb.className = 'badge';
+                gb.textContent = '毕业 ' + r.grad + ' 季';
+                top.appendChild(gb);
+              }
+              var wt = wingText(r.wingless);
+              if (wt) {
+                var wb = document.createElement('span');
+                wb.className = 'badge' + (r.wingless ? ' wingless' : '');
+                wb.textContent = wt;
+                top.appendChild(wb);
+              }
+            }
+            box.appendChild(top);
+            if (r.error) {
+              var em = document.createElement('div');
+              em.className = 'err-msg';
+              em.textContent = r.error;
+              box.appendChild(em);
+            } else {
+              var nums = document.createElement('div');
+              nums.className = 'cbg-nums';
+              [['当前', r.heights.current, 'cur'], ['最高', r.heights.tallest, 'tall'],
+               ['最矮', r.heights.shortest, 'short'], ['矮人面具', r.heights.dwarf, '']]
+                .forEach(function (col) {
+                  var cell = document.createElement('div');
+                  var k = document.createElement('div'); k.className = 'k'; k.textContent = col[0];
+                  var v = document.createElement('div'); v.className = 'v ' + col[2]; v.textContent = fmt(col[1]);
+                  cell.appendChild(k); cell.appendChild(v);
+                  nums.appendChild(cell);
+                });
+              box.appendChild(nums);
+              var sh = document.createElement('div');
+              sh.className = 'sh';
+              sh.innerHTML = '体型值 S <b>' + trimNum(r.s) + '</b> · 身高值 H <b>' + trimNum(r.h) + '</b>';
+              box.appendChild(sh);
+            }
+            cbgListEl.appendChild(box);
+          });
+          cbgListEl.hidden = cbgResults.length === 0;
+          $('cbgCopyRow').hidden = !cbgResults.some(function (r) { return !r.error; });
+        }
+        async function runCbg() {
+          if (cbgBusy) return;
+          var items = extractCbgIds(cbgLinkEl.value);
+          if (!items.length) {
+            setCbgStatus('先把藏宝阁商品链接粘贴进来，一行一个。', 'err');
+            return;
+          }
+          var MAX = 30, truncated = false;
+          if (items.length > MAX) { items = items.slice(0, MAX); truncated = true; }
+          cbgBusy = true;
+          cbgGoEl.disabled = true;
+          cbgGoEl.textContent = '查询中…';
+          cbgResults = [];
+          var single = items.length === 1;
+          if (!single) { resultEl.hidden = true; renderCbgList(); }
+          var okCount = 0;
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            setCbgStatus(items.length > 1
+              ? '正在查询 ' + (i + 1) + ' / ' + items.length + '…'
+              : '正在读取藏宝阁公开数据…');
+            if (!it.id) {
+              cbgResults.push({ id: null, line: it.line,
+                error: '这一行没识别出商品链接。链接要从藏宝阁商品页分享复制，里面带 /equip/数字/商品ID。' });
+            } else {
+              try {
+                var d = await fetchCbgOne(it.id);
+                okCount++;
+                cbgResults.push({ id: it.id, s: d.s, h: d.h, grad: d.grad,
+                                  wingless: d.wingless, heights: heightsOf(d.s, d.h) });
+              } catch (e) {
+                cbgResults.push({ id: it.id, error: cbgErrorText(e) });
+              }
+            }
+            if (!single) renderCbgList();
+          }
+          cbgBusy = false;
+          cbgGoEl.disabled = false;
+          cbgGoEl.textContent = '查询身高';
+          var note = truncated ? '（一次最多查 ' + MAX + ' 个，超出的没查）' : '';
+          if (single) {
+            var r = cbgResults[0];
+            cbgListEl.hidden = true;
+            $('cbgCopyRow').hidden = true;
+            if (r.error) {
+              resultEl.hidden = true;
+              setCbgStatus(r.error, 'err');
+            } else {
+              var meta = [];
+              if (r.grad !== null) meta.push('毕业 <b>' + r.grad + '</b> 季');
+              var wt2 = wingText(r.wingless);
+              if (wt2) meta.push('<b>' + wt2 + '</b>');
+              meta.push('商品ID <b>' + r.id + '</b>');
+              var copyMeta = [];
+              if (r.grad !== null) copyMeta.push('毕业 ' + r.grad + ' 季');
+              if (wt2) copyMeta.push(wt2);
+              showResult(r.h, r.s, {
+                owner: 'cbg',
+                rawExtra: meta.join(' · '),
+                copyExtra: copyMeta.length ? '，' + copyMeta.join('，') : ''
+              });
+            }
+          } else {
+            renderCbgList();
+            if (okCount === items.length) setCbgStatus('全部查询成功' + note, 'ok');
+            else if (okCount > 0) setCbgStatus('查到 ' + okCount + ' / ' + items.length + ' 个，没查到的原因写在各自卡片里' + note, 'err');
+            else setCbgStatus('都没查到，原因写在各自卡片里' + note, 'err');
+            cbgListEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+        cbgGoEl.addEventListener('click', runCbg);
+        cbgLinkEl.addEventListener('paste', function () {
+          setTimeout(function () {
+            if (extractCbgIds(cbgLinkEl.value).some(function (it) { return it.id; })) runCbg();
+          }, 30);
+        });
+        $('cbgClear').addEventListener('click', function () {
+          cbgLinkEl.value = '';
+          cbgResults = [];
+          renderCbgList();
+          if (resultOwner === 'cbg') { resultEl.hidden = true; lastResult = null; }
+          setCbgStatus('');
+          cbgLinkEl.focus();
+        });
+        $('cbgCopy').addEventListener('click', function () {
+          var lines = cbgResults.filter(function (r) { return !r.error; }).map(function (r) {
+            var extra = [];
+            if (r.grad !== null) extra.push('毕业 ' + r.grad + ' 季');
+            var wt = wingText(r.wingless);
+            if (wt) extra.push(wt);
+            return r.id + '：当前 ' + fmt(r.heights.current) +
+              '｜最高 ' + fmt(r.heights.tallest) +
+              '｜最矮 ' + fmt(r.heights.shortest) +
+              '｜矮人面具 ' + fmt(r.heights.dwarf) +
+              '（S ' + trimNum(r.s) + '，H ' + trimNum(r.h) +
+              (extra.length ? '，' + extra.join('，') : '') + '）';
+          });
+          if (!lines.length) return;
+          var text = lines.join('\n');
+          var done = function () { setCbgStatus('全部结果已复制', 'ok'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else {
+            fallbackCopy(text); done();
+          }
+        });
       })();
     </script>
   </body>
