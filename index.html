@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050810" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -41,32 +41,36 @@
     <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA4MDkwYSIsImRlc2NyaXB0aW9uIjoi5LiK5Lyg5YWJ6YGH5aSW6KeC5LqM57u056CB5oiq5Zu+5oiW57KY6LS05omr56CB6ZO+5o6l77yM5pys5Zyw6Kej5p6Q5YWJ5bS96Lqr6auY44CCIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJpZCI6Ii4uLyIsImxhbmciOiJ6aC1DTiIsIm5hbWUiOiLlhYnpgYfmn6Xouqvpq5giLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoi5p+l6Lqr6auYIiwic3RhcnRfdXJsIjoiLi4vIiwidGhlbWVfY29sb3IiOiIjMDgwOTBhIn0=" />
     <title>光遇查身高</title>
     <style>
-      /* Grok 官网式排版：纯黑底、白字、胶囊控件、极大留白，紫色克制点缀
+      /* 夜晚遇境：深蓝黑夜空、星点月亮、底部云层，紫为主、烛光金点缀；排版保持居中大标题与大留白
          字阶 30/15/14/13/12/11 · 间距 4/8pt · 边框 rgba(255,255,255,.07) */
       :root{
-        --bg:#000000;
-        --panel:#101010;
-        --panel-2:#161616;
-        --panel-3:#222222;
+        --bg:#050810;
+        --bg-2:#0b1026;
+        --panel:rgba(17,23,48,.72);
+        --panel-2:rgba(24,32,62,.82);
+        --panel-3:rgba(34,43,80,.9);
         --ink:#ffffff;
-        --ink-2:#e5e5e5;
-        --muted:#a3a3a3;
-        --faint:#737373;
-        --line:rgba(255,255,255,.1);
-        --line-strong:rgba(255,255,255,.18);
-        --fill:rgba(255,255,255,.06);
-        --fill-2:rgba(255,255,255,.03);
+        --ink-2:#e8ebf7;
+        --muted:#aab3cc;
+        --faint:#7e88a8;
+        --line:rgba(178,193,255,.13);
+        --line-strong:rgba(178,193,255,.24);
+        --fill:rgba(160,175,230,.08);
+        --fill-2:rgba(160,175,230,.04);
         --accent:#7c5cff;
         --accent-hover:#8a6cff;
-        --accent-text:#a78bfa;
-        --accent-tint:rgba(124,92,255,.14);
-        --ok:#4cb782;
+        --accent-text:#b7a6ff;
+        --accent-tint:rgba(124,92,255,.16);
+        --gold:#f5c66b;
+        --gold-soft:#ffe3ae;
+        --gold-tint:rgba(245,198,107,.13);
+        --ok:#5fc98f;
         --bad:#eb5757;
-        --warn:#e8c15a;
+        --warn:#f5c66b;
         --radius:20px;
-        --shadow:none;
-        --highlight:none;
-        --ring:0 0 0 2px var(--bg), 0 0 0 4px rgba(124,92,255,.8);
+        --shadow:0 24px 60px -28px rgba(0,0,10,.85);
+        --highlight:inset 0 1px 0 rgba(255,255,255,.06);
+        --ring:0 0 0 2px var(--bg), 0 0 0 4px rgba(245,198,107,.75);
       }
       *{box-sizing:border-box}
       html{
@@ -75,10 +79,11 @@
       }
       html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
       [hidden]{display:none !important}
-      ::selection{background:#fff; color:#000}
+      ::selection{background:var(--gold); color:#1a1206}
       body{
         margin:0; min-height:100vh;
-        background:var(--bg); color:var(--ink);
+        background:linear-gradient(180deg,#050810 0%,#0b1026 52%,#070b1a 100%) fixed, var(--bg);
+        color:var(--ink);
         font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
         font-size:14px; line-height:1.6; letter-spacing:-.008em;
         font-variant-numeric:tabular-nums;
@@ -87,10 +92,43 @@
         touch-action:manipulation; overscroll-behavior-y:none;
       }
       /* 顶部极淡辉光，只给一层空气感 */
+      /* 星点 + 顶部紫色夜幕微光与一抹烛光暖晕 */
       body::before{
         content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
         background:
-          radial-gradient(680px 340px at 50% -160px, rgba(255,255,255,.055), transparent 72%);
+          radial-gradient(1.5px 1.5px at 12% 9%, rgba(255,255,255,.9), transparent 100%),
+          radial-gradient(1px 1px at 24% 22%, rgba(255,255,255,.55), transparent 100%),
+          radial-gradient(1.5px 1.5px at 38% 6%, rgba(255,227,174,.8), transparent 100%),
+          radial-gradient(1px 1px at 52% 16%, rgba(255,255,255,.5), transparent 100%),
+          radial-gradient(2px 2px at 67% 8%, rgba(255,255,255,.85), transparent 100%),
+          radial-gradient(1px 1px at 79% 26%, rgba(183,166,255,.7), transparent 100%),
+          radial-gradient(1.5px 1.5px at 90% 14%, rgba(255,255,255,.75), transparent 100%),
+          radial-gradient(1px 1px at 6% 34%, rgba(255,255,255,.4), transparent 100%),
+          radial-gradient(1px 1px at 94% 42%, rgba(255,255,255,.45), transparent 100%),
+          radial-gradient(1.5px 1.5px at 18% 48%, rgba(255,227,174,.5), transparent 100%),
+          radial-gradient(1px 1px at 84% 58%, rgba(255,255,255,.38), transparent 100%),
+          radial-gradient(1px 1px at 44% 38%, rgba(255,255,255,.35), transparent 100%),
+          radial-gradient(720px 360px at 50% -170px, rgba(124,92,255,.16), transparent 72%),
+          radial-gradient(420px 220px at 82% -80px, rgba(245,198,107,.07), transparent 70%);
+      }
+      /* 底部云层雾气：柔和椭圆光晕层叠，像遇境夜里的云海 */
+      body::after{
+        content:""; position:fixed; left:0; right:0; bottom:0; height:42vh;
+        pointer-events:none; z-index:0;
+        background:
+          radial-gradient(ellipse 62% 46% at 18% 112%, rgba(150,168,224,.20), transparent 70%),
+          radial-gradient(ellipse 55% 42% at 52% 118%, rgba(124,92,255,.13), transparent 70%),
+          radial-gradient(ellipse 60% 44% at 86% 110%, rgba(170,188,238,.16), transparent 70%),
+          radial-gradient(ellipse 40% 30% at 34% 104%, rgba(245,198,107,.05), transparent 70%),
+          linear-gradient(180deg, transparent 30%, rgba(11,16,38,.55) 100%);
+      }
+      /* 小月亮：右上角一弯细月，带淡淡月晕 */
+      .sky-moon{
+        position:fixed; top:34px; right:max(28px, calc(50vw - 300px)); z-index:0;
+        width:26px; height:26px; border-radius:50%; pointer-events:none;
+        box-shadow:7px 3px 0 0 rgba(255,240,205,.92);
+        transform:rotate(-18deg);
+        filter:drop-shadow(0 0 14px rgba(245,198,107,.35));
       }
       main{
         position:relative; z-index:1;
@@ -108,19 +146,20 @@
       }
       .brand .dot{
         width:7px; height:7px; border-radius:50%; flex:none;
-        background:var(--accent);
-        box-shadow:0 0 0 3px var(--accent-tint);
+        background:var(--gold);
+        box-shadow:0 0 10px 2px rgba(245,198,107,.55), 0 0 0 3px var(--gold-tint);
       }
       .brand .spacer{flex:1}
       .brand .tag{
         font-size:11px; font-weight:400; color:var(--muted);
-        padding:4px 12px; border:1px solid var(--line); border-radius:999px;
-        background:transparent; line-height:1.5;
+        padding:4px 12px; border:1px solid rgba(245,198,107,.35); border-radius:999px;
+        background:var(--gold-tint); color:var(--gold-soft); line-height:1.5;
       }
       header{margin:0 0 44px; text-align:center}
       h1{
         font-size:64px; font-weight:300; letter-spacing:-.04em; line-height:1.08;
         margin:0 0 18px; color:var(--ink); text-align:center;
+        text-shadow:0 0 34px rgba(150,140,255,.35), 0 2px 22px rgba(245,198,107,.12);
       }
       .sub{color:var(--muted); font-size:15px; margin:0 auto; line-height:1.65; max-width:30em; text-align:center; text-wrap:balance}
       .sub b{color:var(--ink-2); font-weight:500; white-space:nowrap}
@@ -136,7 +175,8 @@
         display:grid; grid-template-columns:1fr 1fr; gap:2px;
         margin:0 0 16px; padding:4px;
         border:1px solid var(--line); border-radius:999px;
-        background:var(--panel); box-shadow:var(--highlight);
+        background:rgba(13,18,40,.66); box-shadow:var(--highlight), var(--shadow);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
       }
       .tab{
         min-height:40px; padding:0 12px; border:1px solid transparent; border-radius:999px;
@@ -146,15 +186,16 @@
       }
       .tab:hover{color:var(--ink-2)}
       .tab.active{
-        background:var(--accent); color:#fff;
-        border-color:var(--accent);
-        box-shadow:none;
+        background:linear-gradient(135deg,#8a6cff,#6543e8); color:#fff;
+        border-color:rgba(183,166,255,.5);
+        box-shadow:inset 0 -2px 0 var(--gold), 0 8px 22px -10px rgba(124,92,255,.8);
       }
       .tab:focus-visible{outline:none; box-shadow:var(--ring)}
 
       /* ---------- 卡片：一层，内部分割线分段 ---------- */
       .card{
-        background:var(--panel);
+        background:linear-gradient(180deg, rgba(26,34,68,.62), rgba(13,18,40,.72));
+        backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
         border:1px solid var(--line);
         border-radius:var(--radius);
         padding:24px;
@@ -170,8 +211,8 @@
       }
       .steps .n{
         flex:none; width:20px; height:20px; margin-top:1px;
-        border-radius:6px; background:var(--fill); border:1px solid var(--line);
-        color:var(--muted);
+        border-radius:6px; background:var(--gold-tint); border:1px solid rgba(245,198,107,.28);
+        color:var(--gold-soft);
         display:grid; place-items:center;
         font-size:11px; font-weight:500; font-variant-numeric:tabular-nums;
       }
@@ -187,7 +228,7 @@
         color:var(--ink); cursor:pointer; text-align:center; font:inherit;
         transition:border-color .16s ease, background-color .16s ease;
       }
-      .drop:hover,.drop:focus-within{border-color:rgba(167,139,250,.55); background:rgba(124,92,255,.04)}
+      .drop:hover,.drop:focus-within{border-color:rgba(245,198,107,.5); background:rgba(124,92,255,.06)}
       .drop.drag{border-color:var(--accent-text); background:var(--accent-tint)}
       .drop .qr-icon{display:block; margin:0 auto 14px; opacity:.85}
       .drop .big{font-size:14px; font-weight:500; letter-spacing:-.01em}
@@ -212,7 +253,7 @@
       }
       textarea{
         width:100%; min-height:52px; resize:vertical;
-        background:#0a0a0a; color:var(--ink);
+        background:rgba(7,11,26,.78); color:var(--ink);
         border:1px solid var(--line-strong); border-radius:20px;
         padding:14px 18px;
         font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -223,9 +264,9 @@
       textarea:hover{border-color:rgba(255,255,255,.2)}
       textarea::placeholder{color:var(--faint)}
       textarea:focus{
-        outline:none; border-color:var(--accent);
-        box-shadow:0 0 0 3px rgba(124,92,255,.28);
-        background:rgba(255,255,255,.025);
+        outline:none; border-color:rgba(245,198,107,.65);
+        box-shadow:0 0 0 3px rgba(245,198,107,.18), 0 0 24px -6px rgba(245,198,107,.35);
+        background:rgba(13,18,40,.85);
       }
       .row{display:flex; gap:8px; margin-top:12px}
       button{
@@ -241,14 +282,14 @@
         font-weight:500; font-size:14.5px;
         box-shadow:none;
       }
-      .primary:hover{background:var(--accent-hover)}
+      .primary:hover{background:linear-gradient(135deg,#fff6e0,var(--gold-soft)); box-shadow:0 10px 28px -12px rgba(245,198,107,.65)}
       .primary:disabled{opacity:.45; cursor:default; transform:none}
       .ghost{
         background:transparent; color:var(--ink);
         border-color:var(--line-strong); font-size:13.5px; font-weight:500;
         box-shadow:none;
       }
-      .ghost:hover{background:rgba(255,255,255,.07); color:var(--ink); border-color:rgba(255,255,255,.35)}
+      .ghost:hover{background:rgba(160,175,230,.1); color:var(--ink); border-color:rgba(245,198,107,.45)}
 
       .privacy{font-size:12px; color:var(--faint); text-align:center; margin:16px 0 0; line-height:1.65}
       .status{min-height:20px; font-size:13px; text-align:center; margin:8px 0 0; color:var(--muted); line-height:1.6}
@@ -266,6 +307,7 @@
         font-size:64px; line-height:1.12; font-weight:300;
         letter-spacing:-.03em; font-variant-numeric:tabular-nums;
         margin:6px 0 2px; color:var(--ink);
+        text-shadow:0 0 30px rgba(245,198,107,.38), 0 0 64px rgba(124,92,255,.35);
       }
       .current-note{color:var(--muted); font-size:13px; margin:0; line-height:1.6}
       .warn{
@@ -274,16 +316,16 @@
         background:rgba(235,87,87,.06); color:#efa8a8; font-size:13px; line-height:1.65;
       }
       .range{margin:32px 4px 0}
-      .track{position:relative; height:4px; border-radius:999px; background:rgba(255,255,255,.07)}
+      .track{position:relative; height:4px; border-radius:999px; background:rgba(160,175,230,.14)}
       .band{
         position:absolute; top:0; height:100%; border-radius:999px;
-        background:linear-gradient(90deg,var(--accent),var(--accent-text));
+        background:linear-gradient(90deg,var(--accent),var(--gold));
       }
       .marker{
         position:absolute; top:50%; width:14px; height:14px;
         transform:translate(-50%,-50%);
-        background:#fff; border:2px solid var(--accent); border-radius:50%;
-        box-shadow:0 1px 5px rgba(0,0,0,.55);
+        background:#fff8ea; border:2px solid var(--gold); border-radius:50%;
+        box-shadow:0 0 12px 2px rgba(245,198,107,.55);
       }
       .ticks{
         position:relative; height:18px; margin-top:10px;
@@ -327,8 +369,8 @@
         border:1px solid var(--line);
       }
       .badge::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--faint); flex:none}
-      .badge.wingless{background:var(--accent-tint); color:var(--accent-text); border-color:rgba(124,92,255,.45)}
-      .badge.wingless::before{background:var(--accent)}
+      .badge.wingless{background:var(--gold-tint); color:var(--gold-soft); border-color:rgba(245,198,107,.45)}
+      .badge.wingless::before{background:var(--gold); box-shadow:0 0 8px rgba(245,198,107,.8)}
       .cbg-nums{display:grid; grid-template-columns:repeat(4,1fr); text-align:center}
       .cbg-nums > div{padding:0 4px; min-width:0}
       .cbg-nums > div + div{border-left:1px solid var(--line)}
@@ -337,7 +379,7 @@
         font-size:19px; font-weight:500; letter-spacing:-.02em; line-height:1.35;
         margin-top:4px; font-variant-numeric:tabular-nums; color:var(--ink);
       }
-      .cbg-nums .v.cur{color:var(--accent-text)}
+      .cbg-nums .v.cur{color:var(--gold-soft); text-shadow:0 0 16px rgba(245,198,107,.4)}
       .cbg-item .sh{
         margin-top:12px; font-size:11.5px; color:var(--faint); text-align:center;
         font-variant-numeric:tabular-nums; word-break:break-all; line-height:1.6;
@@ -368,7 +410,7 @@
         font-size:15px; font-weight:600; letter-spacing:-.01em; line-height:1.4;
         margin-top:5px; font-variant-numeric:tabular-nums;
       }
-      .verdict .vv.yes{color:var(--ok)}
+      .verdict .vv.yes{color:var(--gold-soft); text-shadow:0 0 16px rgba(245,198,107,.35)}
       .verdict .vv.no{color:var(--ink-2)}
       .verdict .vv.unknown{color:var(--faint); font-size:13.5px; font-weight:500; padding-top:2px}
       .verdict .vd{font-size:11px; color:var(--faint); margin-top:3px; line-height:1.55}
@@ -391,11 +433,11 @@
       .sq-h span{
         flex:none; font-size:11.5px; color:var(--muted); font-weight:500;
         font-variant-numeric:tabular-nums; line-height:1.5;
-        padding:4px 12px; border:1px solid var(--line-strong); border-radius:999px;
-        background:transparent; white-space:nowrap;
+        padding:4px 12px; border:1px solid rgba(245,198,107,.35); border-radius:999px;
+        background:var(--gold-tint); color:var(--gold-soft); white-space:nowrap;
       }
-      .bar{height:4px; border-radius:999px; background:rgba(255,255,255,.07); margin:12px 0 14px; overflow:hidden}
-      .bar-fill{height:100%; border-radius:999px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-text)); transition:width .55s cubic-bezier(.22,.61,.36,1)}
+      .bar{height:4px; border-radius:999px; background:rgba(160,175,230,.14); margin:12px 0 14px; overflow:hidden}
+      .bar-fill{height:100%; border-radius:999px; width:0; background:linear-gradient(90deg,var(--accent),var(--gold)); box-shadow:0 0 12px rgba(245,198,107,.35); transition:width .55s cubic-bezier(.22,.61,.36,1)}
       .sq-legend{margin:0 0 16px; font-size:12px; color:var(--faint); line-height:1.65}
       .sq-legend b{color:var(--muted); font-weight:500}
       .icon-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(60px,1fr)); gap:16px 8px}
@@ -406,20 +448,17 @@
       .ig-item{text-align:center; min-width:0}
       .ig-icon{
         aspect-ratio:1/1; border-radius:10px; display:grid; place-items:center;
-        border:1px solid var(--line); background:var(--panel-2);
+        border:1px solid rgba(245,198,107,.2); background:linear-gradient(180deg, rgba(30,39,76,.9), rgba(17,23,48,.92));
         box-shadow:var(--highlight);
         overflow:hidden;
         transition:border-color .16s ease, background-color .16s ease;
       }
-      .ig-item:hover .ig-icon{border-color:var(--line-strong); background:var(--panel-3)}
+      .ig-item:hover .ig-icon{border-color:rgba(245,198,107,.5); background:var(--panel-3)}
       .ig-icon img{width:84%; height:84%; object-fit:contain; display:block}
-      .ig-item.missing .ig-icon{border-color:rgba(255,255,255,.045); background:rgba(255,255,255,.012); box-shadow:none}
+      .ig-item.missing .ig-icon{border-color:rgba(160,175,230,.08); background:rgba(9,13,30,.72); box-shadow:none}
       .ig-item.missing .ig-icon img{filter:grayscale(1); opacity:.28}
-      .ig-item.current .ig-icon{border-color:rgba(167,139,250,.55); background:rgba(124,92,255,.1)}
+      .ig-item.current .ig-icon{border-color:rgba(183,166,255,.6); background:rgba(124,92,255,.16); box-shadow:0 0 16px -4px rgba(124,92,255,.55)}
       .ig-item.current:not(.owned) .ig-icon img{filter:grayscale(.55); opacity:.6}
-      .ig-item.unreleased .ig-icon{border-style:dashed; border-color:rgba(232,193,90,.36); background:rgba(232,193,90,.035); box-shadow:none}
-      .ig-item.unreleased .ig-icon img{filter:grayscale(.7); opacity:.48}
-      .ig-item.unreleased .ig-name{color:var(--faint)}
       .ig-item.unknown .ig-icon{border-style:dashed; border-color:rgba(255,255,255,.15); background:var(--fill-2); box-shadow:none}
       .ig-placeholder{font-size:22px; color:var(--faint)}
       .ig-name{
@@ -429,13 +468,12 @@
       }
       .ig-item.missing .ig-name{color:var(--faint)}
       .ig-state{margin-top:2px; font-size:10px; line-height:1.4; color:var(--faint)}
-      .ig-state.ok{color:var(--ok)}
+      .ig-state.ok{color:var(--gold)}
       .ig-state.miss{color:var(--faint)}
       .ig-state.cur{color:var(--accent-text)}
-      .ig-state.unk{color:var(--warn)}
       .gift-filter{
         display:flex; gap:2px; margin:0 0 16px; padding:4px;
-        border:1px solid var(--line); border-radius:999px; background:transparent;
+        border:1px solid var(--line); border-radius:999px; background:rgba(13,18,40,.55);
       }
       .gift-filter button{
         flex:1; min-height:36px; border:1px solid transparent; border-radius:999px; cursor:pointer;
@@ -445,9 +483,9 @@
       }
       .gift-filter button:hover{color:var(--ink-2)}
       .gift-filter button.active{
-        background:var(--accent); color:#fff;
-        border-color:var(--accent);
-        box-shadow:none;
+        background:linear-gradient(135deg,#8a6cff,#6543e8); color:#fff;
+        border-color:rgba(183,166,255,.5);
+        box-shadow:inset 0 -2px 0 var(--gold);
       }
       .gift-filter button:focus-visible{outline:none; box-shadow:var(--ring)}
       .gift-empty{margin:4px 0 0; text-align:center; color:var(--faint); font-size:12.5px}
@@ -465,7 +503,9 @@
       /* ---------- 帮助 ---------- */
       details{
         border:1px solid var(--line); border-radius:var(--radius);
-        background:var(--panel); padding:2px 24px;
+        background:linear-gradient(180deg, rgba(26,34,68,.55), rgba(13,18,40,.68));
+        backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+        padding:2px 24px;
         box-shadow:var(--highlight), var(--shadow);
       }
       summary{
@@ -566,6 +606,7 @@
     </style>
   </head>
   <body>
+    <div class="sky-moon" aria-hidden="true"></div>
     <main>
       <div class="brand">
         <span class="dot" aria-hidden="true"></span>
@@ -594,13 +635,13 @@
         <label class="drop" id="drop">
           <input type="file" id="file" accept="image/*" aria-label="选择二维码截图" />
           <span id="dropInner">
-            <svg class="qr-icon" width="38" height="38" viewBox="0 0 42 42" fill="none" stroke="#a3a3a3" stroke-width="1.5" aria-hidden="true">
+            <svg class="qr-icon" width="38" height="38" viewBox="0 0 42 42" fill="none" stroke="#aab3cc" stroke-width="1.5" aria-hidden="true">
               <rect x="3" y="3" width="13" height="13" rx="2.5"/>
               <rect x="26" y="3" width="13" height="13" rx="2.5"/>
               <rect x="3" y="26" width="13" height="13" rx="2.5"/>
-              <rect x="7.5" y="7.5" width="4" height="4" rx="1" fill="#4a4e57" stroke="none"/>
-              <rect x="30.5" y="7.5" width="4" height="4" rx="1" fill="#4a4e57" stroke="none"/>
-              <rect x="7.5" y="30.5" width="4" height="4" rx="1" fill="#4a4e57" stroke="none"/>
+              <rect x="7.5" y="7.5" width="4" height="4" rx="1" fill="#f5c66b" stroke="none"/>
+              <rect x="30.5" y="7.5" width="4" height="4" rx="1" fill="#f5c66b" stroke="none"/>
+              <rect x="7.5" y="30.5" width="4" height="4" rx="1" fill="#f5c66b" stroke="none"/>
               <path d="M26 26h4v4h-4zM34 26h5M26 34h5M35 31v8M26 39h4" stroke-linecap="round"/>
             </svg>
             <span class="big">上传二维码截图</span><br />
@@ -688,13 +729,12 @@
         <div class="icon-grid" id="sqSeasonGrid"></div>
 
         <h3 class="sq-h">礼包 <span id="sqGiftCount"></span></h3>
-        <p class="sq-legend"><b>亮色</b>是已有，灰色是缺少；大耳狗云朵秋千、背带裤国服未发售，单独标注不算缺少。</p>
+        <p class="sq-legend"><b>亮色</b>是已有，灰色是缺少。</p>
         <div class="bar" aria-hidden="true"><div class="bar-fill gift" id="sqGiftBar"></div></div>
         <div class="gift-filter" role="group" aria-label="礼包筛选">
           <button type="button" data-gift-filter="all" class="active" aria-pressed="true">全部</button>
           <button type="button" data-gift-filter="owned" aria-pressed="false">已有</button>
           <button type="button" data-gift-filter="missing" aria-pressed="false">缺少</button>
-          <button type="button" data-gift-filter="unreleased" aria-pressed="false">未发售</button>
         </div>
         <div class="icon-grid gift-grid" id="sqGiftGrid"></div>
         <p class="gift-empty" id="sqGiftEmpty" hidden></p>
@@ -719,7 +759,7 @@
           <p><b>数值大得离谱：</b>多半是戴着矮人面具，或者身上有临时变高 / 变矮魔法。摘掉面具、等魔法过期后重新截图。</p>
           <p><b>原 ID / 好友码能查吗：</b>外观二维码是本地解析自带数据，藏宝阁是读公开商品数据，都不需要登录账号，所以原 ID、短 ID、好友码在这里用不了——好处是也不用把任何账号信息交给别人。</p>
           <p><b>藏宝阁查不到：</b>链接要从藏宝阁商品页分享复制，里面带 <code>/equip/数字/商品ID</code> 才行；只复制商品标题或短链识别不了。提示商品不存在，多半是已经下架或链接复制时少了一截。查出来的是挂售账号在藏宝阁公开数据里的身高，以商品页数据为准。</p>
-          <p><b>三全怎么测：</b>在「藏宝阁三全」里粘贴一个商品链接，身高、季节毕业、礼包已有/缺少、蜡烛爱心会一次测完，结果按图标网格排列（亮色已有、灰色缺少），点「保存长图」能把全部结果存成一张带图标的长图。季节按毕业礼判断，当前进行中的季节不算缺；礼包按国服图鉴 219 个统计（含小黄鸭、肯德基、必胜客等联动礼包），用礼包物品与衣柜数据一起判断已有/缺少；其中大耳狗云朵秋千、背带裤国服还没发售，会标「未发售」不算缺少。常驻地图（全图）毕业在藏宝阁公开数据里没有字段，无法判断。</p>
+          <p><b>三全怎么测：</b>在「藏宝阁三全」里粘贴一个商品链接，身高、季节毕业、礼包已有/缺少、蜡烛爱心会一次测完，结果按图标网格排列（亮色已有、灰色缺少），点「保存长图」能把全部结果存成一张带图标的长图。季节按毕业礼判断，当前进行中的季节不算缺；礼包只统计已在国服发售的 217 个（含小黄鸭、肯德基、必胜客等联动礼包），用礼包物品与衣柜数据一起判断已有/缺少。常驻地图（全图）毕业在藏宝阁公开数据里没有字段，无法判断。</p>
           <p><b>怎么算的：</b>二维码数据里有体型值 S（建号时定下，不变）和身高值 H（重塑魔法会改）。当前身高 = 7.6 − 8.3×S − 3×H；H 取极限 ±2 就得到你的最高 / 最矮可达身高。这是玩家社区常用的近似公式。</p>
         </div>
       </details>
@@ -1402,12 +1442,11 @@
         /* ---------- 三全检测 ----------
            季节：season_graduation 是毕业礼物品ID数组，ID含AP编号，
            AP编号=季节序号+1，按AP分组判断每季是否毕业（筑巢季人偶
-           无AP前缀，单独比对）。礼包：按国服图鉴 219 个统计（含联动
-           礼包），判定用 raw_content.iap 与 outfit 衣柜ID的并集与
-           对照表 item_ids 求交集（肯德基/必胜客等联动套装部件部分
-           只在 outfit）。219 个里 217 个有物品ID可直接检测；大耳狗云朵秋千、背带裤
-           国服未发售，标「未发售」不判缺少。目录数据整理于
-           2026-12-30：31季（第31季珍珠季进行中）、礼包219个。
+           无AP前缀，单独比对）。礼包：只统计已在国服发售的 217 个
+           （含联动礼包），判定用 raw_content.iap 与 outfit 衣柜ID的
+           并集与对照表 item_ids 求交集（肯德基/必胜客等联动套装部件
+           部分只在 outfit）。目录数据整理于 2026-12-30：31季
+           （第31季珍珠季进行中）、礼包217个。
            图标：与游戏内同一套图标（联动礼包用图鉴图标），藏宝阁
            自有图标URL由后端按商品下发、无公开规律拼不出来，故用
            社区图标库 HLY-0601/shiguang-box（MIT，美术权利归
@@ -1427,11 +1466,10 @@
         var SEASON_ICONS = ["https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/1_gratitude-e4b46d.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/2_lightseekers-1d1505.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/3_belonging-497c5c.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/4_rhythm-072126.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/5_enchantment-01c9ce.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/6_sanctuary-017788.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/7_prophecy-df252d.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/8_dreams-8cc470.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/9_assembly-95444a.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/10_little_prince-3548d9.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/11_flight-5817a8.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_abyss_icon-ff5e0c.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/13_soperformance_logo-db3db4.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/14_soshattering-19a75c.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/15_aurora-9295de.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/16_soremembrance_logo-94d475.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/17_sopassage_logo-86d35e.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_moments_icon-e47e27.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_revival_icon-22dfd0.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_the_nine_colored_deer_icon-eb711d.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_nesting_icon-4b8fb6.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_duets_icon-ed7dce.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_moomin_icon-681883.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_radiance_icon-b0fbb3.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_blue_bird_icon-19bbda.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_the_two_embers_icon-7ea618.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_migration_icon-7d15de.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_lightmending_icon-b1c49d.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_carnival_icon-a4391d.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/dear_van_gogh_icon-498e95.webp&w=128&output=webp", "https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/item-icons/season_of_pearl_icon-dc1aa9.webp&w=128&output=webp"];
         var lastSanquan = null;
         var SEASONS=[[1,"感恩季","AP02","ended",[]],[2,"追光季","AP03","ended",[]],[3,"归属季","AP04","ended",[]],[4,"音韵季","AP05","ended",[]],[5,"魔法季","AP06","ended",[]],[6,"圣岛季","AP07","ended",[]],[7,"预言季","AP08","ended",[]],[8,"梦想季","AP09","ended",[]],[9,"集结季","AP10","ended",[]],[10,"小王子季","AP11","ended",[]],[11,"风行季","AP12","ended",[]],[12,"潜海季","AP13","ended",[]],[13,"表演季","AP14","ended",[]],[14,"破晓季","AP15","ended",[]],[15,"欧若拉季","AP16","ended",[]],[16,"追忆季","AP17","ended",[]],[17,"夜行季","AP18","ended",[]],[18,"拾光季","AP19","ended",[]],[19,"归巢季","AP20","ended",[]],[20,"九色鹿季","AP21","ended",[]],[21,"筑巢季","AP22","ended",["CharSkyKid_Prop_MannequinFigurine"]],[22,"二重奏季","AP23","ended",[]],[23,"姆明季","AP24","ended",[]],[24,"彩染季","AP25","ended",[]],[25,"青鸟季","AP26","ended",[]],[26,"双星季：暮星篇","AP27","ended",[]],[27,"迁徙季","AP28","ended",[]],[28,"织光季","AP29","ended",[]],[29,"狂欢季","AP30","ended",[]],[30,"致梵高季","AP31","ended",[]],[31,"珍珠季","AP32","current",[]]];
-        /* 礼包对照表（国服图鉴219）：[名称, 价格元, 物品ID（省略
-           CharSkyKid_ 前缀，|分隔）, 图标路径后缀, 类型?]；
-           类型 unreleased=国服未发售。 */
+        /* 礼包对照表（国服已发售217）：[名称, 价格元, 物品ID（省略
+           CharSkyKid_ 前缀，|分隔）, 图标路径后缀]。 */
         var GIFT_ICON_BASE = 'https://images.weserv.nl/?url=raw.githubusercontent.com/HLY-0601/shiguang-box/main/assets/';
-        var GIFT_PACKS=[["奇幻冬日礼包",68,"Hat_FeastSnowflake","sky-icons/CharSkyKid_Hat_FeastSnowflake.png"],["暖冬盛宴礼包",98,"Horn_YetiEarMuffs|Wing_FeastFurShawl","sky-icons/CharSkyKid_Horn_YetiEarMuffs.png"],["彩蝶发夹发型礼包",30,"Hair_StyleButterflyClip","sky-icons/CharSkyKid_Hair_StyleButterflyClip.png"],["摩登大衣斗篷礼包",85,"Wing_StyleFurCoat","sky-icons/CharSkyKid_Wing_StyleFurCoat.png"],["珍珠号礼包",98,"Prop_AP32PearlBoat","sky-icons/CharSkyKid_Prop_AP32PearlBoat.png"],["小恶魔斗篷礼包",98,"Wing_MischiefBatWing","sky-icons/CharSkyKid_Wing_MischiefBatWing.png"],["皮皮猫肩饰礼包",18,"Neck_MischiefCat","sky-icons/CharSkyKid_Neck_MischiefCat.png"],["诡趣魔法帽礼包",68,"Hat_MischiefMagicHat","sky-icons/CharSkyKid_Hat_MischiefMagicHat.png"],["弦音抱月礼包",98,"Prop_MoonlightLute","sky-icons/CharSkyKid_Prop_MoonlightLute.png"],["花钿素纱礼包",18,"Mask_MoonlightVeil","sky-icons/CharSkyKid_Mask_MoonlightVeil.png"],["莲华拂影礼包",68,"Hat_MoonlightHalo","sky-icons/CharSkyKid_Hat_MoonlightHalo.png"],["星夜伞礼包",98,"Prop_AP31StarryUmbrella","sky-icons/CharSkyKid_Prop_AP31StarryUmbrella.png"],["彩虹阔腿裤礼包",68,"Body_ColorTiedJumpsuit","sky-icons/CharSkyKid_Body_ColorTiedJumpsuit.png"],["绘彩面具礼包",30,"Mask_ColorSleek","sky-icons/CharSkyKid_Mask_ColorSleek.png"],["星河烂漫礼包",68,"Body_QixiPants","packs-cn/p44dc91da.webp"],["飞鸟肩带礼包",45,"Neck_Qixi","packs-cn/pd255f640.webp"],["墨镜头饰礼包",18,"Hat_SunlightSunglasses","sky-icons/CharSkyKid_Hat_SunlightSunglasses.png"],["夏日潜水套装礼包",68,"Feet_SunlightDuckFlippers|Body_SunlightWetsuit","sky-icons/CharSkyKid_Feet_SunlightDuckFlippers.png"],["夏日派对礼包",25,"Prop_CrabFloat","sky-icons/CharSkyKid_Prop_CrabFloat.png"],["小黄鸭玩偶服礼包",68,"Hair_FriendshipDuck|Body_FriendshipDuck","packs-cn/p57b1e5bb.webp"],["小黑鸭头饰礼包",6,"Hat_FriendshipBlackDuck","packs-cn/p7bd66fa4.webp"],["星夜披风套装礼包",168,"Neck_AP31Starry|Wing_AP31Starry","sky-icons/CharSkyKid_Neck_AP31Starry.png"],["星月耳环礼包",30,"Horn_AP31StarryEarring","sky-icons/CharSkyKid_Horn_AP31StarryEarring.png"],["星流面具礼包",18,"Mask_AP31Starry","sky-icons/CharSkyKid_Mask_AP31Starry.png"],["鸦渡麦浪斗篷礼包",98,"Wing_AP31Wheat","sky-icons/CharSkyKid_Wing_AP31Wheat.png"],["潮流连帽斗篷礼包",98,"Wing_TGCBlackHoodie","sky-icons/CharSkyKid_Wing_TGCBlackHoodie.png"],["萌新玩偶礼包",30,"Prop_SkykidPlushie","sky-icons/CharSkyKid_Prop_SkykidPlushie.png"],["小狗拖鞋礼包",30,"Feet_OreoSlipper","sky-icons/CharSkyKid_Feet_OreoSlipper.png"],["粽香蒸笼礼包",45,"Prop_Steamer","packs-cn/p55998bf6.webp"],["回归童真礼包",12,"Mask_ChildrenWhiteEyelash","sky-icons/CharSkyKid_Mask_ChildrenWhiteEyelash.png"],["秘宝坠饰斗篷礼包",98,"Wing_TreasureCoin","sky-icons/CharSkyKid_Wing_TreasureCoin.png"],["探宝翎羽帽礼包",68,"Hat_TreasurePirate","sky-icons/CharSkyKid_Hat_TreasurePirate.png"],["寻宝搭档礼包",18,"Neck_CrabBandana","sky-icons/CharSkyKid_Neck_CrabBandana.png"],["《花》+《浮游世界》礼包",98,"Horn_FlowerPS|Wing_Flow","sky-icons/CharSkyKid_Horn_FlowerPS.png"],["中国绊爱礼服套装礼包",128,"Wing_RibbonBow|Body_RibbonSkirt","sky-icons/CharSkyKid_Wing_RibbonBow.png"],["海灵套装礼包",98,"Horn_NatureFins|Body_NatureFlowyDress","sky-icons/CharSkyKid_Horn_NatureFins.png"],["向日葵耳饰礼包",18,"Horn_BloomSunflowerEarring","sky-icons/CharSkyKid_Horn_BloomSunflowerEarring.png"],["向阳花伞礼包",98,"Prop_BloomSunflowerUmbrella","sky-icons/CharSkyKid_Prop_BloomSunflowerUmbrella.png"],["向日葵花瓣裙礼包",68,"Body_BloomSunflowerDress","sky-icons/CharSkyKid_Body_BloomSunflowerDress.png"],["金穗披肩斗篷礼包",98,"Wing_MageCloak","packs-cn/p2438e14e.webp"],["鎏金魔法帽礼包",30,"Hat_PixieCap","packs-cn/p04a90ae4.webp"],["宝骏丹心马尾礼包",30,"Hair_FortunePonytail","sky-icons/CharSkyKid_Hair_FortunePonytail.png"],["琅骏启岁长裙礼包",68,"Body_FortunePanelDress","sky-icons/CharSkyKid_Body_FortunePanelDress.png"],["骐骥迎福礼包",128,"Prop_FortunePony","sky-icons/CharSkyKid_Prop_FortunePony.png"],["幸运亨通眼镜礼包",12,"Horn_FortuneGlasses","sky-icons/CharSkyKid_Horn_FortuneGlasses.png"],["锦标赛滑冰套装礼包",128,"Feet_TriumphIceSkates|Body_TriumphSkateOutfit","sky-icons/CharSkyKid_Feet_TriumphIceSkates.png"],["锦标赛晶翼斗篷礼包",98,"Wing_TriumphIce","sky-icons/CharSkyKid_Wing_TriumphIce.png"],["蓝色守护帽礼包",18,"Hat_PersonalityNurseCap","sky-icons/CharSkyKid_Hat_PersonalityNurseCap.png"],["绿茸茸卷耳发饰礼包",18,"Hat_PersonalityPuppyEars","sky-icons/CharSkyKid_Hat_PersonalityPuppyEars.png"],["紫框眼镜礼包",18,"Face_PersonalityPurpleGlasses","sky-icons/CharSkyKid_Face_PersonalityPurpleGlasses.png"],["缀黄画笔发箍礼包",18,"Hat_PersonalityPaintbrush","sky-icons/CharSkyKid_Hat_PersonalityPaintbrush.png"],["云音伴游耳机礼包",68,"Horn_CloudMusicHeadphones","packs-cn/pb33618ed.webp"],["暖冬围巾斗篷礼包",98,"Wing_FeastScarf","sky-icons/CharSkyKid_Wing_FeastScarf.png"],["暖冬绒绒礼包",45,"Hat_FeastFurHat|Feet_FeastLegWarmers","packs-cn/p558bae0a.webp"],["雪人头饰礼包",12,"Hat_FeastSnowman","sky-icons/CharSkyKid_Hat_FeastSnowman.png"],["皮皮猫套装礼包",78,"Tail_MischiefCat|Hat_MischiefCatEars","sky-icons/CharSkyKid_Tail_MischiefCat.png"],["鸦羽兜帽礼包",30,"Hair_MischiefFeatherHat","sky-icons/CharSkyKid_Hair_MischiefFeatherHat.png"],["纤云弄巧礼包",98,"Wing_Moonlight","sky-icons/CharSkyKid_Wing_Moonlight.png"],["日光水母套装礼包",98,"Body_SunlightDress|Hat_SunlightJelly","sky-icons/CharSkyKid_Body_SunlightDress.png"],["记忆水晶礼包",168,"Prop_AP27Projector","sky-icons/CharSkyKid_Prop_AP27Projector.png"],["鹊桥相会礼包",98,"Hair_QixiTwoBraid|Body_QixiDress","packs-cn/p5903add1.webp"],["光之生物礼服套装礼包",68,"Feet_AnnivButterfly|Body_AnnivYellowGown","sky-icons/CharSkyKid_Feet_AnnivButterfly.png"],["冥龙套装礼包",78,"Tail_AP27KrillTail|Horn_AP27KrillHorns","sky-icons/CharSkyKid_Tail_AP27KrillTail.png"],["周年礼服斗篷礼包",98,"Wing_AnnivTuxedo","sky-icons/CharSkyKid_Wing_AnnivTuxedo.png"],["暗陨斗篷礼包",98,"Wing_AP27Darkness","sky-icons/CharSkyKid_Wing_AP27Darkness.png"],["活力海牛礼包",68,"Tail_AP27ManateeTail|Horn_AP27ManateeFins","sky-icons/CharSkyKid_Tail_AP27ManateeTail.png"],["海牛玩偶礼包",45,"Prop_AP27ManateePlush","sky-icons/CharSkyKid_Prop_AP27ManateePlush.png"],["蝴蝶与花发饰礼包",18,"Hat_AP27MemoryFlowers","sky-icons/CharSkyKid_Hat_AP27MemoryFlowers.png"],["小海牛配饰礼包",25,"Hat_AP27ManateeChibi","sky-icons/CharSkyKid_Hat_AP27ManateeChibi.png"],["小黄鸭发饰礼包",6,"Hat_FriendshipMiniDuck","packs-cn/pebd28803.webp"],["小黄鸭雨衣套装礼包",98,"Wing_FriendshipDuck|Feet_YellowWellies","packs-cn/p23480428.webp"],["缤纷飘带斗篷礼包",98,"Wing_ColorShawl","sky-icons/CharSkyKid_Wing_ColorShawl.png"],["周年影院套餐礼包",30,"Prop_AnniversaryPopcorn|Face_Anniversary3DGlasses","sky-icons/CharSkyKid_Prop_AnniversaryPopcorn.png"],["线框斗篷礼包",128,"Wing_TGCWireframeEvergreen","sky-icons/CharSkyKid_Wing_TGCWireframeEvergreen.png"],["青衫落拓礼包",30,"Hair_Design01|Wing_Design01","packs-cn/p7bacae6f.webp"],["必胜客联动分享披萨背饰礼包",45,"Prop_Pizzahut","packs-cn/pe4f2567e.webp"],["必胜客联动装扮礼包",68,"Body_Pizzahut","packs-cn/p62ea11a5.webp"],["粽子发饰礼包",18,"Horn_BoatRaceZongzi","packs-cn/p173dd44a.webp"],["潮汐套装礼包",168,"Feet_SeaFoam|Wing_SeaFoam","sky-icons/CharSkyKid_Feet_SeaFoam.png"],["玫瑰褶边斗篷礼包",98,"Wing_RosePattern","sky-icons/CharSkyKid_Wing_RosePattern.png"],["超凡风之旅人礼包",168,"Hair_Traveler_02|Wing_Traveler_02|Mask_Traveler_02","sky-icons/CharSkyKid_Hair_Traveler_02.png"],["宝藏猎人礼包",98,"Body_TreasurePants|Mask_TreasureEyePatch","sky-icons/CharSkyKid_Body_TreasurePants.png"],["心心相印发饰礼包",18,"Hat_CrystalHearts","sky-icons/CharSkyKid_Hat_CrystalHearts.png"],["渐变双马尾发型礼包",45,"Hair_MeteorPigtails","sky-icons/CharSkyKid_Hair_MeteorPigtails.png"],["献瑞折扇礼包",30,"Prop_FortuneFan","sky-icons/CharSkyKid_Prop_FortuneFan.png"],["衔福献瑞礼包",128,"Hair_FortuneSnake|Wing_FortuneSnake","sky-icons/CharSkyKid_Hair_FortuneSnake.png"],["仙境茶会门扉礼包",128,"Prop_CrabbitPortal","sky-icons/CharSkyKid_Prop_CrabbitPortal.png"],["爱丽丝围裙套装礼包",78,"Hat_BlueBow|Body_YellowPinafore","sky-icons/CharSkyKid_Hat_BlueBow.png"],["姆明妈妈手作斗篷礼包",168,"Wing_AP24Bell","sky-icons/CharSkyKid_Wing_AP24Bell.png"],["立式钢琴礼包",30,"Prop_PianoUpright","sky-icons/CharSkyKid_Prop_PianoUpright.png"],["进行曲制服礼包",68,"Body_BandUniform","sky-icons/CharSkyKid_Body_BandUniform.png"],["恶作剧飞行扫帚礼包",128,"Prop_MischiefBroom","sky-icons/CharSkyKid_Prop_MischiefBroom.png"],["恶作剧鸦羽斗篷礼包",118,"Wing_Raven","sky-icons/CharSkyKid_Wing_Raven.png"],["史力奇套装礼包",68,"Neck_AP24TriangleScarf|Body_AP24Triangle","sky-icons/CharSkyKid_Neck_AP24TriangleScarf.png"],["史力奇帽子礼包",30,"Hat_AP24TriangleHat","sky-icons/CharSkyKid_Hat_AP24TriangleHat.png"],["姆明饰品套装礼包",78,"Hat_AP24ClassicEars|Tail_AP24Classic","sky-icons/CharSkyKid_Hat_AP24ClassicEars.png"],["树精肩饰礼包",18,"Neck_AP24Arms","sky-icons/CharSkyKid_Neck_AP24Arms.png"],["优雅三件套礼包",98,"Face_Monocle|Body_CrystalSuit|Neck_KrillTie","sky-icons/CharSkyKid_Face_Monocle.png"],["月华霓裳礼包",98,"Hair_MoonlightUpdo|Body_MoonlightDress","sky-icons/CharSkyKid_Hair_MoonlightUpdo.png"],["满月耳坠礼包",18,"Horn_MoonEarring","sky-icons/CharSkyKid_Horn_MoonEarring.png"],["日光耳环礼包",18,"Horn_SunnyEarring","sky-icons/CharSkyKid_Horn_SunnyEarring.png"],["遥鲲披肩斗篷礼包",98,"Wing_LinenCover","sky-icons/CharSkyKid_Wing_LinenCover.png"],["彩虹泡泡机礼包",98,"Prop_JarBubbleMachine","sky-icons/CharSkyKid_Prop_JarBubbleMachine.png"],["飞鸟纸伞礼包",98,"Prop_QixiUmbrella","packs-cn/p4d39f07b.webp"],["挂肩外袍礼包",68,"Body_GreekRobe","sky-icons/CharSkyKid_Body_GreekRobe.png"],["锦标赛桂冠礼包",30,"Horn_Laurel","sky-icons/CharSkyKid_Horn_Laurel.png"],["向日葵连衣裙礼包",45,"Body_SunflowerSkirt","sky-icons/CharSkyKid_Body_SunflowerSkirt.png"],["周年线框斗篷礼包",128,"Wing_TGCWireframeEvergreen","sky-icons/CharSkyKid_Wing_TGCWireframeEvergreen.png"],["小狗周年头饰礼包",30,"Horn_OreoHeadband","sky-icons/CharSkyKid_Horn_OreoHeadband.png"],["海蓝波浪发型礼包",45,"Hair_NatureWater","sky-icons/CharSkyKid_Hair_NatureWater.png"],["大耳狗抱枕礼包",98,"Prop_PastryPlush","sky-icons/CharSkyKid_Prop_PastryPlush.png"],["大耳狗服饰礼包",98,"Neck_PastryBow|Wing_PastryCloud","sky-icons/CharSkyKid_Neck_PastryBow.png"],["大耳狗装扮礼包",98,"Hair_PastryShort|Horn_PastryEars","sky-icons/CharSkyKid_Hair_PastryShort.png"],["迷你大耳狗发饰礼包",45,"Horn_PastryMini","sky-icons/CharSkyKid_Horn_PastryMini.png"],["风之旅人礼包",168,"Hair_Traveler_01|Wing_Traveler_01|Mask_Traveler_01","sky-icons/CharSkyKid_Hair_Traveler_01.png"],["荷叶伞礼包",98,"Prop_LilyUmbrella","sky-icons/CharSkyKid_Prop_LilyUmbrella.png"],["浪漫流星斗篷礼包",118,"Wing_Meteor","sky-icons/CharSkyKid_Wing_Meteor.png"],["盘龙围巾斗篷礼包",98,"Wing_FortuneDragon","sky-icons/CharSkyKid_Wing_FortuneDragon.png"],["金鳞耳坠礼包",12,"Horn_DragonEarring","sky-icons/CharSkyKid_Horn_DragonEarring.png"],["龙鳞束身长袍礼包",68,"Body_FortuneDragonRobe","sky-icons/CharSkyKid_Body_FortuneDragonRobe.png"],["肯德基联动礼包",128,"Body_KFCGrandpa|Neck_KFCGrandpa|Feet_KFCGrandpa","packs-cn/p224cecb1.webp"],["异彩莲花斗篷礼包",128,"Wing_AP21Deer","sky-icons/CharSkyKid_Wing_AP21Deer.png"],["神鹿祝福头饰礼包",98,"Mask_AP21Crescent|Horn_AP21Deer","sky-icons/CharSkyKid_Mask_AP21Crescent.png"],["暖冬夹棉斗篷礼包",98,"Wing_WinterPuffer","sky-icons/CharSkyKid_Wing_WinterPuffer.png"],["雪人暖心靴礼包",45,"Feet_YetiBoots","sky-icons/CharSkyKid_Feet_YetiBoots.png"],["文雀装扮礼包",68,"Mask_SparrowCheeks|Wing_Sparrow","sky-icons/CharSkyKid_Mask_SparrowCheeks.png"],["飞蛾装扮礼包",68,"Horn_MothAntenna|Wing_Moth","sky-icons/CharSkyKid_Horn_MothAntenna.png"],["古典音乐桌椅礼包",128,"Prop_CloudMusicTable","packs-cn/p67810bff.webp"],["吸蟹伯爵斗篷礼包",98,"Wing_Crabula","sky-icons/CharSkyKid_Wing_Crabula.png"],["吸蟹伯爵面具礼包",18,"Mask_Crabula","sky-icons/CharSkyKid_Mask_Crabula.png"],["蛛丝斗篷礼包",98,"Wing_Cobweb","sky-icons/CharSkyKid_Wing_Cobweb.png"],["时尚火焰墨镜礼包",18,"Horn_FlameSunglasses","sky-icons/CharSkyKid_Horn_FlameSunglasses.png"],["时尚爱心墨镜礼包",30,"Horn_HeartSunglasses","sky-icons/CharSkyKid_Horn_HeartSunglasses.png"],["阔腿牛仔裤礼包",68,"Body_FashionJeans","sky-icons/CharSkyKid_Body_FashionJeans.png"],["灯笼礼包",98,"Prop_Lantern","sky-icons/CharSkyKid_Prop_Lantern.png"],["玉兔拖鞋礼包",45,"Feet_BunnySlippers","sky-icons/CharSkyKid_Feet_BunnySlippers.png"],["玉兔礼包",18,"Horn_Bunny_01","sky-icons/CharSkyKid_Horn_Bunny_01.png"],["夏日冲浪礼包",98,"Prop_Surfboard","sky-icons/CharSkyKid_Prop_Surfboard.png"],["夏日凉鞋礼包",68,"Feet_SunlightSandals","sky-icons/CharSkyKid_Feet_SunlightSandals.png"],["跃动跑鞋礼包",45,"Feet_AuroraSneakers","sky-icons/CharSkyKid_Feet_AuroraSneakers.png"],["凯旋手碟礼包",128,"Prop_AP07HandPan_02","sky-icons/CharSkyKid_Prop_AP07HandPan_02.png"],["凯旋提琴礼包",128,"Prop_Violin","sky-icons/CharSkyKid_Prop_Violin.png"],["雏鸟之琴礼包",30,"Prop_Harp_02","sky-icons/CharSkyKid_Prop_Harp_02.png"],["音韵吉他礼包",98,"Prop_AP04Guitar_02","sky-icons/CharSkyKid_Prop_AP04Guitar_02.png"],["夏日有友礼包",68,"Horn_SunflowerHat","packs-cn/p6c59c0cc.webp"],["暗彩装扮礼包",98,"Body_DarkRainbow","sky-icons/CharSkyKid_Body_DarkRainbow.png"],["周年庆抱枕礼包",68,"Prop_BirthdayOreo","sky-icons/CharSkyKid_Prop_BirthdayOreo.png"],["海龟斗篷礼包",98,"Wing_SeaTurtle_01","sky-icons/CharSkyKid_Wing_SeaTurtle_01.png"],["自然之声礼包",30,"Prop_MusicShell","sky-icons/CharSkyKid_Prop_MusicShell.png"],["园丁装扮礼包",68,"Body_Gardener","sky-icons/CharSkyKid_Body_Gardener.png"],["野餐礼包",128,"Prop_PicnicBlanket","sky-icons/CharSkyKid_Prop_PicnicBlanket.png"],["四叶草头饰",6,"Hat_Sprout","sky-icons/CharSkyKid_Hat_Sprout.png"],["优雅领巾礼包",30,"Neck_Bow","sky-icons/CharSkyKid_Neck_Bow.png"],["惊喜手杖礼包",98,"Prop_HeartFirework","sky-icons/CharSkyKid_Prop_HeartFirework.png"],["祥云瑞气服饰礼包",68,"Body_FortuneMuralist","sky-icons/CharSkyKid_Body_FortuneMuralist.png"],["祥云瑞气纸伞礼包",98,"Prop_FortuneUmbrella","sky-icons/CharSkyKid_Prop_FortuneUmbrella.png"],["保暖雪人斗篷礼包",98,"Wing_YetiFur","sky-icons/CharSkyKid_Wing_YetiFur.png"],["球赛礼包",98,"Prop_SkyBallGoals","sky-icons/CharSkyKid_Prop_SkyBallGoals.png"],["奉献斗篷礼包",98,"Wing_AP16OrangeLove","sky-icons/CharSkyKid_Wing_AP16OrangeLove.png"],["欧若拉之声礼包",98,"Prop_AP16Microphone","sky-icons/CharSkyKid_Prop_AP16Microphone.png"],["欧若拉之翼礼包",168,"Wing_AP16ButterflyYellow","sky-icons/CharSkyKid_Wing_AP16ButterflyYellow.png"],["致爱装扮礼包",68,"Body_AP16OrangeLove","sky-icons/CharSkyKid_Body_AP16OrangeLove.png"],["彩虹耳机礼包",68,"Horn_RainbowHeadphones_01","sky-icons/CharSkyKid_Horn_RainbowHeadphones_01.png"],["彩虹耳饰礼包",18,"Horn_RainbowEarring_01","sky-icons/CharSkyKid_Horn_RainbowEarring_01.png"],["奔离远行发型礼包",18,"Hair_AP16RunawayBob","sky-icons/CharSkyKid_Hair_AP16RunawayBob.png"],["奔离远行服饰礼包",68,"Body_AP16SlateRunaway","sky-icons/CharSkyKid_Body_AP16SlateRunaway.png"],["星月头冠礼包",30,"Horn_AP16MoonStar","sky-icons/CharSkyKid_Horn_AP16MoonStar.png"],["皮皮猫礼包",68,"Mask_MischiefCat|Wing_MischiefCat","sky-icons/CharSkyKid_Mask_MischiefCat.png"],["皮皮猫装扮礼包",128,"Mask_MischiefCat|Wing_MischiefCat","sky-icons/CharSkyKid_Mask_MischiefCat.png"],["水母肩饰",18,"Neck_Jellyfish_01","sky-icons/CharSkyKid_Neck_Jellyfish_01.png"],["篝火点心",128,"Prop_MarshmallowSet","sky-icons/CharSkyKid_Prop_MarshmallowSet.png"],["周年庆电吉他礼包",198,"Prop_AP14Guitar_02","sky-icons/CharSkyKid_Prop_AP14Guitar_02.png"],["优雅小憩茶桌礼包",128,"Prop_WisteriaTeaTable","sky-icons/CharSkyKid_Prop_WisteriaTeaTable.png"],["绊爱套装礼包",148,"Horn_KizunaAi|Wing_KizunaAi_Pink|Hair_KizunaAi_Pink","sky-icons/CharSkyKid_Horn_KizunaAi.png"],["情人小船礼包",128,"Prop_LoveBoat","sky-icons/CharSkyKid_Prop_LoveBoat.png"],["年年有鱼礼包",128,"Hair_Fish_01|Wing_Fish_01","sky-icons/CharSkyKid_Hair_Fish_01.png"],["鲤跃龙门礼包",12,"Horn_Fish_01","sky-icons/CharSkyKid_Horn_Fish_01.png"],["白雪斗篷",68,"Wing_WinterElder_01","sky-icons/CharSkyKid_Wing_WinterElder_01.png"],["雪花发卡",12,"Horn_Snowflake_01","sky-icons/CharSkyKid_Horn_Snowflake_01.png"],["雪花水晶球",68,"Prop_SnowGlobe","sky-icons/CharSkyKid_Prop_SnowGlobe.png"],["多彩绒绒帽礼包",68,"Hair_RainbowHat_01","sky-icons/CharSkyKid_Hair_RainbowHat_01.png"],["万圣节礼包",198,"Wing_Bat|Hair_AP04Pumpkin_01","packs-cn/pc4b44667.webp"],["冥龙南瓜礼包",12,"Prop_MischiefPumpkin","sky-icons/CharSkyKid_Prop_MischiefPumpkin.png"],["女巫帽礼包",68,"Hair_WitchHat_01","sky-icons/CharSkyKid_Hair_WitchHat_01.png"],["巫树犄角礼包",68,"Horn_Withered_01","sky-icons/CharSkyKid_Horn_Withered_01.png"],["疯女巫长裙礼包",68,"Feet_Witch|Body_Witch","sky-icons/CharSkyKid_Feet_Witch.png"],["蛛网斗篷礼包",98,"Wing_SpiderWeb_01","sky-icons/CharSkyKid_Wing_SpiderWeb_01.png"],["蛛网朋克礼包",30,"Hair_Spider_01","sky-icons/CharSkyKid_Hair_Spider_01.png"],["小王子小行星斗篷礼包",168,"Wing_AP11GreenCoat_01","sky-icons/CharSkyKid_Wing_AP11GreenCoat_01.png"],["夏日阳伞礼包",128,"Prop_SummerUmbrella_01","sky-icons/CharSkyKid_Prop_SummerUmbrella_01.png"],["贝壳发夹礼包",6,"Horn_Shell_01","sky-icons/CharSkyKid_Horn_Shell_01.png"],["小王子围巾礼包",98,"Wing_AP11Scarf_01","sky-icons/CharSkyKid_Wing_AP11Scarf_01.png"],["小王子狐狸礼包",68,"Prop_AP11Fox_01","sky-icons/CharSkyKid_Prop_AP11Fox_01.png"],["红蓝超值礼包",148,"Wing_SwitchRed_01|Wing_SwitchBlue_01|Prop_Ocarina_01|Hair_Elf_01","sky-icons/CharSkyKid_Wing_SwitchRed_01.png"],["清香粽叶礼包",98,"Wing_Dragonboat_01","packs-cn/p51028d1b.webp"],["花憩茶桌礼包",128,"Prop_TeaTable","sky-icons/CharSkyKid_Prop_TeaTable.png"],["温暖绒帽礼包",68,"Hair_WoolHat","sky-icons/CharSkyKid_Hair_WoolHat.png"],["情人秋千礼包",128,"Prop_Swing","sky-icons/CharSkyKid_Prop_Swing.png"],["情人跷跷板礼包",128,"Prop_Seesaw","sky-icons/CharSkyKid_Prop_Seesaw.png"],["新春福娃礼包",168,"Mask_RedFace|Wing_Fortune|Hair_DoubleBun","sky-icons/CharSkyKid_Mask_RedFace.png"],["大桔大利礼包",6,"Horn_Orange","sky-icons/CharSkyKid_Horn_Orange.png"],["暖冬瑞雪礼包",98,"Wing_Snowflake","sky-icons/CharSkyKid_Wing_Snowflake.png"],["中国绊爱大铁头礼包",98,"Prop_KizunaAiTVPillow","sky-icons/CharSkyKid_Prop_KizunaAiTVPillow.png"],["中国绊爱套装礼包",128,"Wing_RibbonBow|Body_RibbonSkirt","sky-icons/CharSkyKid_Wing_RibbonBow.png"],["圣诞鹿角",98,"Horn_Elk","sky-icons/CharSkyKid_Horn_Elk.png"],["创始人礼包",30,"Wing_ClassicOne_Orange","sky-icons/CharSkyKid_Wing_ClassicOne_TGCBlue.png"],["合伙人礼包",198,"Wing_ClassicOne_TGCBlue$","packs-cn/pfbcc1def.webp"],["《花》+《浮游世界》礼包",98,"Horn_FlowerPS|Wing_Flow","sky-icons/CharSkyKid_Horn_FlowerPS.png"],["麻雀赞赏包",68,"Mask_SparrowCheeks|Wing_Sparrow","sky-icons/CharSkyKid_Mask_SparrowCheeks.png"],["幸运节三叶草幼苗",698,"Hat_Sprout","sky-icons/CharSkyKid_Hat_Sprout.png"],["星月夜耳环",38,"Horn_AP31StarryEarring","sky-icons/CharSkyKid_Horn_AP31StarryEarring.png"],["星月夜面具",22,"Mask_AP31Starry","sky-icons/CharSkyKid_Mask_AP31Starry.png"],["时尚蝴蝶发夹",38,"Hair_StyleButterflyClip","sky-icons/CharSkyKid_Hair_StyleButterflyClip.png"],["风尚玲珑三件套",98,"Face_Monocle|Body_CrystalSuit|Neck_KrillTie","sky-icons/CharSkyKid_Face_Monocle.png"],["时尚蓬松外套",88,"Wing_StyleFurCoat","sky-icons/CharSkyKid_Wing_StyleFurCoat.png"],["向日葵发带",698,"Hat_SunflowerHeadband","sky-icons/CharSkyKid_Hat_SunflowerHeadband.png"],["向日葵领带",698,"Neck_SunflowerTie","sky-icons/CharSkyKid_Neck_SunflowerTie.png"],["大耳狗云朵秋千礼包",98,"","packs-cn/p8d541dd2.webp","unreleased"],["大耳狗背带裤礼包",68,"","packs-cn/p78d9a5ac.webp","unreleased"]];
+        var GIFT_PACKS=[["奇幻冬日礼包",68,"Hat_FeastSnowflake","sky-icons/CharSkyKid_Hat_FeastSnowflake.png"],["暖冬盛宴礼包",98,"Horn_YetiEarMuffs|Wing_FeastFurShawl","sky-icons/CharSkyKid_Horn_YetiEarMuffs.png"],["彩蝶发夹发型礼包",30,"Hair_StyleButterflyClip","sky-icons/CharSkyKid_Hair_StyleButterflyClip.png"],["摩登大衣斗篷礼包",85,"Wing_StyleFurCoat","sky-icons/CharSkyKid_Wing_StyleFurCoat.png"],["珍珠号礼包",98,"Prop_AP32PearlBoat","sky-icons/CharSkyKid_Prop_AP32PearlBoat.png"],["小恶魔斗篷礼包",98,"Wing_MischiefBatWing","sky-icons/CharSkyKid_Wing_MischiefBatWing.png"],["皮皮猫肩饰礼包",18,"Neck_MischiefCat","sky-icons/CharSkyKid_Neck_MischiefCat.png"],["诡趣魔法帽礼包",68,"Hat_MischiefMagicHat","sky-icons/CharSkyKid_Hat_MischiefMagicHat.png"],["弦音抱月礼包",98,"Prop_MoonlightLute","sky-icons/CharSkyKid_Prop_MoonlightLute.png"],["花钿素纱礼包",18,"Mask_MoonlightVeil","sky-icons/CharSkyKid_Mask_MoonlightVeil.png"],["莲华拂影礼包",68,"Hat_MoonlightHalo","sky-icons/CharSkyKid_Hat_MoonlightHalo.png"],["星夜伞礼包",98,"Prop_AP31StarryUmbrella","sky-icons/CharSkyKid_Prop_AP31StarryUmbrella.png"],["彩虹阔腿裤礼包",68,"Body_ColorTiedJumpsuit","sky-icons/CharSkyKid_Body_ColorTiedJumpsuit.png"],["绘彩面具礼包",30,"Mask_ColorSleek","sky-icons/CharSkyKid_Mask_ColorSleek.png"],["星河烂漫礼包",68,"Body_QixiPants","packs-cn/p44dc91da.webp"],["飞鸟肩带礼包",45,"Neck_Qixi","packs-cn/pd255f640.webp"],["墨镜头饰礼包",18,"Hat_SunlightSunglasses","sky-icons/CharSkyKid_Hat_SunlightSunglasses.png"],["夏日潜水套装礼包",68,"Feet_SunlightDuckFlippers|Body_SunlightWetsuit","sky-icons/CharSkyKid_Feet_SunlightDuckFlippers.png"],["夏日派对礼包",25,"Prop_CrabFloat","sky-icons/CharSkyKid_Prop_CrabFloat.png"],["小黄鸭玩偶服礼包",68,"Hair_FriendshipDuck|Body_FriendshipDuck","packs-cn/p57b1e5bb.webp"],["小黑鸭头饰礼包",6,"Hat_FriendshipBlackDuck","packs-cn/p7bd66fa4.webp"],["星夜披风套装礼包",168,"Neck_AP31Starry|Wing_AP31Starry","sky-icons/CharSkyKid_Neck_AP31Starry.png"],["星月耳环礼包",30,"Horn_AP31StarryEarring","sky-icons/CharSkyKid_Horn_AP31StarryEarring.png"],["星流面具礼包",18,"Mask_AP31Starry","sky-icons/CharSkyKid_Mask_AP31Starry.png"],["鸦渡麦浪斗篷礼包",98,"Wing_AP31Wheat","sky-icons/CharSkyKid_Wing_AP31Wheat.png"],["潮流连帽斗篷礼包",98,"Wing_TGCBlackHoodie","sky-icons/CharSkyKid_Wing_TGCBlackHoodie.png"],["萌新玩偶礼包",30,"Prop_SkykidPlushie","sky-icons/CharSkyKid_Prop_SkykidPlushie.png"],["小狗拖鞋礼包",30,"Feet_OreoSlipper","sky-icons/CharSkyKid_Feet_OreoSlipper.png"],["粽香蒸笼礼包",45,"Prop_Steamer","packs-cn/p55998bf6.webp"],["回归童真礼包",12,"Mask_ChildrenWhiteEyelash","sky-icons/CharSkyKid_Mask_ChildrenWhiteEyelash.png"],["秘宝坠饰斗篷礼包",98,"Wing_TreasureCoin","sky-icons/CharSkyKid_Wing_TreasureCoin.png"],["探宝翎羽帽礼包",68,"Hat_TreasurePirate","sky-icons/CharSkyKid_Hat_TreasurePirate.png"],["寻宝搭档礼包",18,"Neck_CrabBandana","sky-icons/CharSkyKid_Neck_CrabBandana.png"],["《花》+《浮游世界》礼包",98,"Horn_FlowerPS|Wing_Flow","sky-icons/CharSkyKid_Horn_FlowerPS.png"],["中国绊爱礼服套装礼包",128,"Wing_RibbonBow|Body_RibbonSkirt","sky-icons/CharSkyKid_Wing_RibbonBow.png"],["海灵套装礼包",98,"Horn_NatureFins|Body_NatureFlowyDress","sky-icons/CharSkyKid_Horn_NatureFins.png"],["向日葵耳饰礼包",18,"Horn_BloomSunflowerEarring","sky-icons/CharSkyKid_Horn_BloomSunflowerEarring.png"],["向阳花伞礼包",98,"Prop_BloomSunflowerUmbrella","sky-icons/CharSkyKid_Prop_BloomSunflowerUmbrella.png"],["向日葵花瓣裙礼包",68,"Body_BloomSunflowerDress","sky-icons/CharSkyKid_Body_BloomSunflowerDress.png"],["金穗披肩斗篷礼包",98,"Wing_MageCloak","packs-cn/p2438e14e.webp"],["鎏金魔法帽礼包",30,"Hat_PixieCap","packs-cn/p04a90ae4.webp"],["宝骏丹心马尾礼包",30,"Hair_FortunePonytail","sky-icons/CharSkyKid_Hair_FortunePonytail.png"],["琅骏启岁长裙礼包",68,"Body_FortunePanelDress","sky-icons/CharSkyKid_Body_FortunePanelDress.png"],["骐骥迎福礼包",128,"Prop_FortunePony","sky-icons/CharSkyKid_Prop_FortunePony.png"],["幸运亨通眼镜礼包",12,"Horn_FortuneGlasses","sky-icons/CharSkyKid_Horn_FortuneGlasses.png"],["锦标赛滑冰套装礼包",128,"Feet_TriumphIceSkates|Body_TriumphSkateOutfit","sky-icons/CharSkyKid_Feet_TriumphIceSkates.png"],["锦标赛晶翼斗篷礼包",98,"Wing_TriumphIce","sky-icons/CharSkyKid_Wing_TriumphIce.png"],["蓝色守护帽礼包",18,"Hat_PersonalityNurseCap","sky-icons/CharSkyKid_Hat_PersonalityNurseCap.png"],["绿茸茸卷耳发饰礼包",18,"Hat_PersonalityPuppyEars","sky-icons/CharSkyKid_Hat_PersonalityPuppyEars.png"],["紫框眼镜礼包",18,"Face_PersonalityPurpleGlasses","sky-icons/CharSkyKid_Face_PersonalityPurpleGlasses.png"],["缀黄画笔发箍礼包",18,"Hat_PersonalityPaintbrush","sky-icons/CharSkyKid_Hat_PersonalityPaintbrush.png"],["云音伴游耳机礼包",68,"Horn_CloudMusicHeadphones","packs-cn/pb33618ed.webp"],["暖冬围巾斗篷礼包",98,"Wing_FeastScarf","sky-icons/CharSkyKid_Wing_FeastScarf.png"],["暖冬绒绒礼包",45,"Hat_FeastFurHat|Feet_FeastLegWarmers","packs-cn/p558bae0a.webp"],["雪人头饰礼包",12,"Hat_FeastSnowman","sky-icons/CharSkyKid_Hat_FeastSnowman.png"],["皮皮猫套装礼包",78,"Tail_MischiefCat|Hat_MischiefCatEars","sky-icons/CharSkyKid_Tail_MischiefCat.png"],["鸦羽兜帽礼包",30,"Hair_MischiefFeatherHat","sky-icons/CharSkyKid_Hair_MischiefFeatherHat.png"],["纤云弄巧礼包",98,"Wing_Moonlight","sky-icons/CharSkyKid_Wing_Moonlight.png"],["日光水母套装礼包",98,"Body_SunlightDress|Hat_SunlightJelly","sky-icons/CharSkyKid_Body_SunlightDress.png"],["记忆水晶礼包",168,"Prop_AP27Projector","sky-icons/CharSkyKid_Prop_AP27Projector.png"],["鹊桥相会礼包",98,"Hair_QixiTwoBraid|Body_QixiDress","packs-cn/p5903add1.webp"],["光之生物礼服套装礼包",68,"Feet_AnnivButterfly|Body_AnnivYellowGown","sky-icons/CharSkyKid_Feet_AnnivButterfly.png"],["冥龙套装礼包",78,"Tail_AP27KrillTail|Horn_AP27KrillHorns","sky-icons/CharSkyKid_Tail_AP27KrillTail.png"],["周年礼服斗篷礼包",98,"Wing_AnnivTuxedo","sky-icons/CharSkyKid_Wing_AnnivTuxedo.png"],["暗陨斗篷礼包",98,"Wing_AP27Darkness","sky-icons/CharSkyKid_Wing_AP27Darkness.png"],["活力海牛礼包",68,"Tail_AP27ManateeTail|Horn_AP27ManateeFins","sky-icons/CharSkyKid_Tail_AP27ManateeTail.png"],["海牛玩偶礼包",45,"Prop_AP27ManateePlush","sky-icons/CharSkyKid_Prop_AP27ManateePlush.png"],["蝴蝶与花发饰礼包",18,"Hat_AP27MemoryFlowers","sky-icons/CharSkyKid_Hat_AP27MemoryFlowers.png"],["小海牛配饰礼包",25,"Hat_AP27ManateeChibi","sky-icons/CharSkyKid_Hat_AP27ManateeChibi.png"],["小黄鸭发饰礼包",6,"Hat_FriendshipMiniDuck","packs-cn/pebd28803.webp"],["小黄鸭雨衣套装礼包",98,"Wing_FriendshipDuck|Feet_YellowWellies","packs-cn/p23480428.webp"],["缤纷飘带斗篷礼包",98,"Wing_ColorShawl","sky-icons/CharSkyKid_Wing_ColorShawl.png"],["周年影院套餐礼包",30,"Prop_AnniversaryPopcorn|Face_Anniversary3DGlasses","sky-icons/CharSkyKid_Prop_AnniversaryPopcorn.png"],["线框斗篷礼包",128,"Wing_TGCWireframeEvergreen","sky-icons/CharSkyKid_Wing_TGCWireframeEvergreen.png"],["青衫落拓礼包",30,"Hair_Design01|Wing_Design01","packs-cn/p7bacae6f.webp"],["必胜客联动分享披萨背饰礼包",45,"Prop_Pizzahut","packs-cn/pe4f2567e.webp"],["必胜客联动装扮礼包",68,"Body_Pizzahut","packs-cn/p62ea11a5.webp"],["粽子发饰礼包",18,"Horn_BoatRaceZongzi","packs-cn/p173dd44a.webp"],["潮汐套装礼包",168,"Feet_SeaFoam|Wing_SeaFoam","sky-icons/CharSkyKid_Feet_SeaFoam.png"],["玫瑰褶边斗篷礼包",98,"Wing_RosePattern","sky-icons/CharSkyKid_Wing_RosePattern.png"],["超凡风之旅人礼包",168,"Hair_Traveler_02|Wing_Traveler_02|Mask_Traveler_02","sky-icons/CharSkyKid_Hair_Traveler_02.png"],["宝藏猎人礼包",98,"Body_TreasurePants|Mask_TreasureEyePatch","sky-icons/CharSkyKid_Body_TreasurePants.png"],["心心相印发饰礼包",18,"Hat_CrystalHearts","sky-icons/CharSkyKid_Hat_CrystalHearts.png"],["渐变双马尾发型礼包",45,"Hair_MeteorPigtails","sky-icons/CharSkyKid_Hair_MeteorPigtails.png"],["献瑞折扇礼包",30,"Prop_FortuneFan","sky-icons/CharSkyKid_Prop_FortuneFan.png"],["衔福献瑞礼包",128,"Hair_FortuneSnake|Wing_FortuneSnake","sky-icons/CharSkyKid_Hair_FortuneSnake.png"],["仙境茶会门扉礼包",128,"Prop_CrabbitPortal","sky-icons/CharSkyKid_Prop_CrabbitPortal.png"],["爱丽丝围裙套装礼包",78,"Hat_BlueBow|Body_YellowPinafore","sky-icons/CharSkyKid_Hat_BlueBow.png"],["姆明妈妈手作斗篷礼包",168,"Wing_AP24Bell","sky-icons/CharSkyKid_Wing_AP24Bell.png"],["立式钢琴礼包",30,"Prop_PianoUpright","sky-icons/CharSkyKid_Prop_PianoUpright.png"],["进行曲制服礼包",68,"Body_BandUniform","sky-icons/CharSkyKid_Body_BandUniform.png"],["恶作剧飞行扫帚礼包",128,"Prop_MischiefBroom","sky-icons/CharSkyKid_Prop_MischiefBroom.png"],["恶作剧鸦羽斗篷礼包",118,"Wing_Raven","sky-icons/CharSkyKid_Wing_Raven.png"],["史力奇套装礼包",68,"Neck_AP24TriangleScarf|Body_AP24Triangle","sky-icons/CharSkyKid_Neck_AP24TriangleScarf.png"],["史力奇帽子礼包",30,"Hat_AP24TriangleHat","sky-icons/CharSkyKid_Hat_AP24TriangleHat.png"],["姆明饰品套装礼包",78,"Hat_AP24ClassicEars|Tail_AP24Classic","sky-icons/CharSkyKid_Hat_AP24ClassicEars.png"],["树精肩饰礼包",18,"Neck_AP24Arms","sky-icons/CharSkyKid_Neck_AP24Arms.png"],["优雅三件套礼包",98,"Face_Monocle|Body_CrystalSuit|Neck_KrillTie","sky-icons/CharSkyKid_Face_Monocle.png"],["月华霓裳礼包",98,"Hair_MoonlightUpdo|Body_MoonlightDress","sky-icons/CharSkyKid_Hair_MoonlightUpdo.png"],["满月耳坠礼包",18,"Horn_MoonEarring","sky-icons/CharSkyKid_Horn_MoonEarring.png"],["日光耳环礼包",18,"Horn_SunnyEarring","sky-icons/CharSkyKid_Horn_SunnyEarring.png"],["遥鲲披肩斗篷礼包",98,"Wing_LinenCover","sky-icons/CharSkyKid_Wing_LinenCover.png"],["彩虹泡泡机礼包",98,"Prop_JarBubbleMachine","sky-icons/CharSkyKid_Prop_JarBubbleMachine.png"],["飞鸟纸伞礼包",98,"Prop_QixiUmbrella","packs-cn/p4d39f07b.webp"],["挂肩外袍礼包",68,"Body_GreekRobe","sky-icons/CharSkyKid_Body_GreekRobe.png"],["锦标赛桂冠礼包",30,"Horn_Laurel","sky-icons/CharSkyKid_Horn_Laurel.png"],["向日葵连衣裙礼包",45,"Body_SunflowerSkirt","sky-icons/CharSkyKid_Body_SunflowerSkirt.png"],["周年线框斗篷礼包",128,"Wing_TGCWireframeEvergreen","sky-icons/CharSkyKid_Wing_TGCWireframeEvergreen.png"],["小狗周年头饰礼包",30,"Horn_OreoHeadband","sky-icons/CharSkyKid_Horn_OreoHeadband.png"],["海蓝波浪发型礼包",45,"Hair_NatureWater","sky-icons/CharSkyKid_Hair_NatureWater.png"],["大耳狗抱枕礼包",98,"Prop_PastryPlush","sky-icons/CharSkyKid_Prop_PastryPlush.png"],["大耳狗服饰礼包",98,"Neck_PastryBow|Wing_PastryCloud","sky-icons/CharSkyKid_Neck_PastryBow.png"],["大耳狗装扮礼包",98,"Hair_PastryShort|Horn_PastryEars","sky-icons/CharSkyKid_Hair_PastryShort.png"],["迷你大耳狗发饰礼包",45,"Horn_PastryMini","sky-icons/CharSkyKid_Horn_PastryMini.png"],["风之旅人礼包",168,"Hair_Traveler_01|Wing_Traveler_01|Mask_Traveler_01","sky-icons/CharSkyKid_Hair_Traveler_01.png"],["荷叶伞礼包",98,"Prop_LilyUmbrella","sky-icons/CharSkyKid_Prop_LilyUmbrella.png"],["浪漫流星斗篷礼包",118,"Wing_Meteor","sky-icons/CharSkyKid_Wing_Meteor.png"],["盘龙围巾斗篷礼包",98,"Wing_FortuneDragon","sky-icons/CharSkyKid_Wing_FortuneDragon.png"],["金鳞耳坠礼包",12,"Horn_DragonEarring","sky-icons/CharSkyKid_Horn_DragonEarring.png"],["龙鳞束身长袍礼包",68,"Body_FortuneDragonRobe","sky-icons/CharSkyKid_Body_FortuneDragonRobe.png"],["肯德基联动礼包",128,"Body_KFCGrandpa|Neck_KFCGrandpa|Feet_KFCGrandpa","packs-cn/p224cecb1.webp"],["异彩莲花斗篷礼包",128,"Wing_AP21Deer","sky-icons/CharSkyKid_Wing_AP21Deer.png"],["神鹿祝福头饰礼包",98,"Mask_AP21Crescent|Horn_AP21Deer","sky-icons/CharSkyKid_Mask_AP21Crescent.png"],["暖冬夹棉斗篷礼包",98,"Wing_WinterPuffer","sky-icons/CharSkyKid_Wing_WinterPuffer.png"],["雪人暖心靴礼包",45,"Feet_YetiBoots","sky-icons/CharSkyKid_Feet_YetiBoots.png"],["文雀装扮礼包",68,"Mask_SparrowCheeks|Wing_Sparrow","sky-icons/CharSkyKid_Mask_SparrowCheeks.png"],["飞蛾装扮礼包",68,"Horn_MothAntenna|Wing_Moth","sky-icons/CharSkyKid_Horn_MothAntenna.png"],["古典音乐桌椅礼包",128,"Prop_CloudMusicTable","packs-cn/p67810bff.webp"],["吸蟹伯爵斗篷礼包",98,"Wing_Crabula","sky-icons/CharSkyKid_Wing_Crabula.png"],["吸蟹伯爵面具礼包",18,"Mask_Crabula","sky-icons/CharSkyKid_Mask_Crabula.png"],["蛛丝斗篷礼包",98,"Wing_Cobweb","sky-icons/CharSkyKid_Wing_Cobweb.png"],["时尚火焰墨镜礼包",18,"Horn_FlameSunglasses","sky-icons/CharSkyKid_Horn_FlameSunglasses.png"],["时尚爱心墨镜礼包",30,"Horn_HeartSunglasses","sky-icons/CharSkyKid_Horn_HeartSunglasses.png"],["阔腿牛仔裤礼包",68,"Body_FashionJeans","sky-icons/CharSkyKid_Body_FashionJeans.png"],["灯笼礼包",98,"Prop_Lantern","sky-icons/CharSkyKid_Prop_Lantern.png"],["玉兔拖鞋礼包",45,"Feet_BunnySlippers","sky-icons/CharSkyKid_Feet_BunnySlippers.png"],["玉兔礼包",18,"Horn_Bunny_01","sky-icons/CharSkyKid_Horn_Bunny_01.png"],["夏日冲浪礼包",98,"Prop_Surfboard","sky-icons/CharSkyKid_Prop_Surfboard.png"],["夏日凉鞋礼包",68,"Feet_SunlightSandals","sky-icons/CharSkyKid_Feet_SunlightSandals.png"],["跃动跑鞋礼包",45,"Feet_AuroraSneakers","sky-icons/CharSkyKid_Feet_AuroraSneakers.png"],["凯旋手碟礼包",128,"Prop_AP07HandPan_02","sky-icons/CharSkyKid_Prop_AP07HandPan_02.png"],["凯旋提琴礼包",128,"Prop_Violin","sky-icons/CharSkyKid_Prop_Violin.png"],["雏鸟之琴礼包",30,"Prop_Harp_02","sky-icons/CharSkyKid_Prop_Harp_02.png"],["音韵吉他礼包",98,"Prop_AP04Guitar_02","sky-icons/CharSkyKid_Prop_AP04Guitar_02.png"],["夏日有友礼包",68,"Horn_SunflowerHat","packs-cn/p6c59c0cc.webp"],["暗彩装扮礼包",98,"Body_DarkRainbow","sky-icons/CharSkyKid_Body_DarkRainbow.png"],["周年庆抱枕礼包",68,"Prop_BirthdayOreo","sky-icons/CharSkyKid_Prop_BirthdayOreo.png"],["海龟斗篷礼包",98,"Wing_SeaTurtle_01","sky-icons/CharSkyKid_Wing_SeaTurtle_01.png"],["自然之声礼包",30,"Prop_MusicShell","sky-icons/CharSkyKid_Prop_MusicShell.png"],["园丁装扮礼包",68,"Body_Gardener","sky-icons/CharSkyKid_Body_Gardener.png"],["野餐礼包",128,"Prop_PicnicBlanket","sky-icons/CharSkyKid_Prop_PicnicBlanket.png"],["四叶草头饰",6,"Hat_Sprout","sky-icons/CharSkyKid_Hat_Sprout.png"],["优雅领巾礼包",30,"Neck_Bow","sky-icons/CharSkyKid_Neck_Bow.png"],["惊喜手杖礼包",98,"Prop_HeartFirework","sky-icons/CharSkyKid_Prop_HeartFirework.png"],["祥云瑞气服饰礼包",68,"Body_FortuneMuralist","sky-icons/CharSkyKid_Body_FortuneMuralist.png"],["祥云瑞气纸伞礼包",98,"Prop_FortuneUmbrella","sky-icons/CharSkyKid_Prop_FortuneUmbrella.png"],["保暖雪人斗篷礼包",98,"Wing_YetiFur","sky-icons/CharSkyKid_Wing_YetiFur.png"],["球赛礼包",98,"Prop_SkyBallGoals","sky-icons/CharSkyKid_Prop_SkyBallGoals.png"],["奉献斗篷礼包",98,"Wing_AP16OrangeLove","sky-icons/CharSkyKid_Wing_AP16OrangeLove.png"],["欧若拉之声礼包",98,"Prop_AP16Microphone","sky-icons/CharSkyKid_Prop_AP16Microphone.png"],["欧若拉之翼礼包",168,"Wing_AP16ButterflyYellow","sky-icons/CharSkyKid_Wing_AP16ButterflyYellow.png"],["致爱装扮礼包",68,"Body_AP16OrangeLove","sky-icons/CharSkyKid_Body_AP16OrangeLove.png"],["彩虹耳机礼包",68,"Horn_RainbowHeadphones_01","sky-icons/CharSkyKid_Horn_RainbowHeadphones_01.png"],["彩虹耳饰礼包",18,"Horn_RainbowEarring_01","sky-icons/CharSkyKid_Horn_RainbowEarring_01.png"],["奔离远行发型礼包",18,"Hair_AP16RunawayBob","sky-icons/CharSkyKid_Hair_AP16RunawayBob.png"],["奔离远行服饰礼包",68,"Body_AP16SlateRunaway","sky-icons/CharSkyKid_Body_AP16SlateRunaway.png"],["星月头冠礼包",30,"Horn_AP16MoonStar","sky-icons/CharSkyKid_Horn_AP16MoonStar.png"],["皮皮猫礼包",68,"Mask_MischiefCat|Wing_MischiefCat","sky-icons/CharSkyKid_Mask_MischiefCat.png"],["皮皮猫装扮礼包",128,"Mask_MischiefCat|Wing_MischiefCat","sky-icons/CharSkyKid_Mask_MischiefCat.png"],["水母肩饰",18,"Neck_Jellyfish_01","sky-icons/CharSkyKid_Neck_Jellyfish_01.png"],["篝火点心",128,"Prop_MarshmallowSet","sky-icons/CharSkyKid_Prop_MarshmallowSet.png"],["周年庆电吉他礼包",198,"Prop_AP14Guitar_02","sky-icons/CharSkyKid_Prop_AP14Guitar_02.png"],["优雅小憩茶桌礼包",128,"Prop_WisteriaTeaTable","sky-icons/CharSkyKid_Prop_WisteriaTeaTable.png"],["绊爱套装礼包",148,"Horn_KizunaAi|Wing_KizunaAi_Pink|Hair_KizunaAi_Pink","sky-icons/CharSkyKid_Horn_KizunaAi.png"],["情人小船礼包",128,"Prop_LoveBoat","sky-icons/CharSkyKid_Prop_LoveBoat.png"],["年年有鱼礼包",128,"Hair_Fish_01|Wing_Fish_01","sky-icons/CharSkyKid_Hair_Fish_01.png"],["鲤跃龙门礼包",12,"Horn_Fish_01","sky-icons/CharSkyKid_Horn_Fish_01.png"],["白雪斗篷",68,"Wing_WinterElder_01","sky-icons/CharSkyKid_Wing_WinterElder_01.png"],["雪花发卡",12,"Horn_Snowflake_01","sky-icons/CharSkyKid_Horn_Snowflake_01.png"],["雪花水晶球",68,"Prop_SnowGlobe","sky-icons/CharSkyKid_Prop_SnowGlobe.png"],["多彩绒绒帽礼包",68,"Hair_RainbowHat_01","sky-icons/CharSkyKid_Hair_RainbowHat_01.png"],["万圣节礼包",198,"Wing_Bat|Hair_AP04Pumpkin_01","packs-cn/pc4b44667.webp"],["冥龙南瓜礼包",12,"Prop_MischiefPumpkin","sky-icons/CharSkyKid_Prop_MischiefPumpkin.png"],["女巫帽礼包",68,"Hair_WitchHat_01","sky-icons/CharSkyKid_Hair_WitchHat_01.png"],["巫树犄角礼包",68,"Horn_Withered_01","sky-icons/CharSkyKid_Horn_Withered_01.png"],["疯女巫长裙礼包",68,"Feet_Witch|Body_Witch","sky-icons/CharSkyKid_Feet_Witch.png"],["蛛网斗篷礼包",98,"Wing_SpiderWeb_01","sky-icons/CharSkyKid_Wing_SpiderWeb_01.png"],["蛛网朋克礼包",30,"Hair_Spider_01","sky-icons/CharSkyKid_Hair_Spider_01.png"],["小王子小行星斗篷礼包",168,"Wing_AP11GreenCoat_01","sky-icons/CharSkyKid_Wing_AP11GreenCoat_01.png"],["夏日阳伞礼包",128,"Prop_SummerUmbrella_01","sky-icons/CharSkyKid_Prop_SummerUmbrella_01.png"],["贝壳发夹礼包",6,"Horn_Shell_01","sky-icons/CharSkyKid_Horn_Shell_01.png"],["小王子围巾礼包",98,"Wing_AP11Scarf_01","sky-icons/CharSkyKid_Wing_AP11Scarf_01.png"],["小王子狐狸礼包",68,"Prop_AP11Fox_01","sky-icons/CharSkyKid_Prop_AP11Fox_01.png"],["红蓝超值礼包",148,"Wing_SwitchRed_01|Wing_SwitchBlue_01|Prop_Ocarina_01|Hair_Elf_01","sky-icons/CharSkyKid_Wing_SwitchRed_01.png"],["清香粽叶礼包",98,"Wing_Dragonboat_01","packs-cn/p51028d1b.webp"],["花憩茶桌礼包",128,"Prop_TeaTable","sky-icons/CharSkyKid_Prop_TeaTable.png"],["温暖绒帽礼包",68,"Hair_WoolHat","sky-icons/CharSkyKid_Hair_WoolHat.png"],["情人秋千礼包",128,"Prop_Swing","sky-icons/CharSkyKid_Prop_Swing.png"],["情人跷跷板礼包",128,"Prop_Seesaw","sky-icons/CharSkyKid_Prop_Seesaw.png"],["新春福娃礼包",168,"Mask_RedFace|Wing_Fortune|Hair_DoubleBun","sky-icons/CharSkyKid_Mask_RedFace.png"],["大桔大利礼包",6,"Horn_Orange","sky-icons/CharSkyKid_Horn_Orange.png"],["暖冬瑞雪礼包",98,"Wing_Snowflake","sky-icons/CharSkyKid_Wing_Snowflake.png"],["中国绊爱大铁头礼包",98,"Prop_KizunaAiTVPillow","sky-icons/CharSkyKid_Prop_KizunaAiTVPillow.png"],["中国绊爱套装礼包",128,"Wing_RibbonBow|Body_RibbonSkirt","sky-icons/CharSkyKid_Wing_RibbonBow.png"],["圣诞鹿角",98,"Horn_Elk","sky-icons/CharSkyKid_Horn_Elk.png"],["创始人礼包",30,"Wing_ClassicOne_Orange","sky-icons/CharSkyKid_Wing_ClassicOne_TGCBlue.png"],["合伙人礼包",198,"Wing_ClassicOne_TGCBlue$","packs-cn/pfbcc1def.webp"],["《花》+《浮游世界》礼包",98,"Horn_FlowerPS|Wing_Flow","sky-icons/CharSkyKid_Horn_FlowerPS.png"],["麻雀赞赏包",68,"Mask_SparrowCheeks|Wing_Sparrow","sky-icons/CharSkyKid_Mask_SparrowCheeks.png"],["幸运节三叶草幼苗",698,"Hat_Sprout","sky-icons/CharSkyKid_Hat_Sprout.png"],["星月夜耳环",38,"Horn_AP31StarryEarring","sky-icons/CharSkyKid_Horn_AP31StarryEarring.png"],["星月夜面具",22,"Mask_AP31Starry","sky-icons/CharSkyKid_Mask_AP31Starry.png"],["时尚蝴蝶发夹",38,"Hair_StyleButterflyClip","sky-icons/CharSkyKid_Hair_StyleButterflyClip.png"],["风尚玲珑三件套",98,"Face_Monocle|Body_CrystalSuit|Neck_KrillTie","sky-icons/CharSkyKid_Face_Monocle.png"],["时尚蓬松外套",88,"Wing_StyleFurCoat","sky-icons/CharSkyKid_Wing_StyleFurCoat.png"],["向日葵发带",698,"Hat_SunflowerHeadband","sky-icons/CharSkyKid_Hat_SunflowerHeadband.png"],["向日葵领带",698,"Neck_SunflowerTie","sky-icons/CharSkyKid_Neck_SunflowerTie.png"]];
 
         /* outfit 结构：[{tag, data:[{sub_tag, ids:[...]}]}]，个别部位
            直接是 {tag, ids:[...]}，data 也可能是字符串化的 JSON。
@@ -1489,21 +1527,15 @@
           var ownedSet = {};
           Object.keys(iapSet).forEach(function (id) { ownedSet[id] = true; });
           Object.keys(outfitSet).forEach(function (id) { ownedSet[id] = true; });
-          var ownedGifts = [], missingGifts = [], unreleasedGifts = [];
+          var ownedGifts = [], missingGifts = [];
           var giftsList = GIFT_PACKS.map(function (p) {
-            var kind = p[4] || '';
-            var state;
-            if (kind === 'unreleased') state = 'unreleased';
-            else {
-              var got = p[2].split('|').some(function (id) {
-                return !!ownedSet['CharSkyKid_' + id];
-              });
-              state = got ? 'owned' : 'missing';
-            }
+            var got = p[2].split('|').some(function (id) {
+              return !!ownedSet['CharSkyKid_' + id];
+            });
+            var state = got ? 'owned' : 'missing';
             if (state === 'owned') ownedGifts.push(p[0]);
-            else if (state === 'missing') missingGifts.push(p[0]);
-            else unreleasedGifts.push(p[0]);
-            return { name: p[0], price: p[1], kind: kind, state: state,
+            else missingGifts.push(p[0]);
+            return { name: p[0], price: p[1], state: state,
                      got: state === 'owned',
                      icon: GIFT_ICON_BASE + p[3] + '&w=128&output=webp' };
           });
@@ -1514,7 +1546,7 @@
             seasonsList: seasonsList,
             currentSeason: currentSeason, endedTotal: endedTotal,
             ownedGifts: ownedGifts, missingGifts: missingGifts,
-            unreleasedGifts: unreleasedGifts, giftsList: giftsList,
+            giftsList: giftsList,
             giftTotal: GIFT_PACKS.length,
             iapItemCount: (d.iap || []).length,
             candles: d.candles, heart: d.heart,
@@ -1612,8 +1644,7 @@
             ['全季毕业', seasonFull ? '✓ 达成' : '✗ 未达成', seasonFull ? 'yes' : 'no',
              seasonFull ? '已结束 ' + a.endedTotal + ' 季全毕业' : '还差 ' + a.missingSeasons.length + ' 季'],
             ['全礼包', giftFull ? '✓ 达成' : '✗ 未达成', giftFull ? 'yes' : 'no',
-             giftFull ? '已发售 ' + (a.giftTotal - a.unreleasedGifts.length) + ' 个全有（' +
-                        a.unreleasedGifts.length + ' 个未发售）'
+             giftFull ? '已发售 ' + a.giftTotal + ' 个全有'
                       : '还差 ' + a.missingGifts.length + ' 个'],
             ['全图毕业', '无法判断', 'unknown', '藏宝阁数据里没有这一项']
           ];
@@ -1669,26 +1700,19 @@
           var giftGrid = $('sqGiftGrid');
           giftGrid.innerHTML = '';
           a.giftsList.forEach(function (g) {
-            var stateText = g.state === 'owned' ? '已有'
-              : g.state === 'missing' ? '缺少' : '未发售';
+            var stateText = g.state === 'owned' ? '已有' : '缺少';
             var displayName = g.name;
             var cell = iconCell(displayName, g.icon, g.state,
                                 stateText + (g.price ? ' · ' + g.price + '元' : ''), '');
-            /* 礼包格只显示小图标+名称，状态靠亮/灰区分，未发售单独标字 */
-            if (g.state !== 'unreleased') {
-              var stEl = cell.querySelector('.ig-state');
-              if (stEl) stEl.remove();
-            } else {
-              var stEl2 = cell.querySelector('.ig-state');
-              if (stEl2) { stEl2.textContent = '未发售'; stEl2.className = 'ig-state unk'; }
-            }
+            /* 礼包格只显示小图标+名称，状态靠亮/灰区分 */
+            var stEl = cell.querySelector('.ig-state');
+            if (stEl) stEl.remove();
             cell.dataset.state = g.state;
             giftGrid.appendChild(cell);
           });
           var filterLabels = { all: '全部 ' + a.giftTotal,
                                owned: '已有 ' + a.ownedGifts.length,
-                               missing: '缺少 ' + a.missingGifts.length,
-                               unreleased: '未发售 ' + a.unreleasedGifts.length };
+                               missing: '缺少 ' + a.missingGifts.length };
           Array.prototype.forEach.call(
             document.querySelectorAll('[data-gift-filter]'), function (btn) {
               btn.textContent = filterLabels[btn.dataset.giftFilter];
@@ -1696,8 +1720,8 @@
           giftFilter = 'all';
           applyGiftFilter();
           $('sqNote').textContent =
-            '口径说明：季节按毕业礼判断，进行中的季节不算缺；礼包按国服图鉴 ' + a.giftTotal +
-            ' 个统计（含联动礼包），用礼包物品与衣柜数据一起判定。其中大耳狗云朵秋千、背带裤国服未发售，标「未发售」不算缺少。' +
+            '口径说明：季节按毕业礼判断，进行中的季节不算缺；礼包只统计已在国服发售的 ' + a.giftTotal +
+            ' 个（含联动礼包），用礼包物品与衣柜数据一起判定。' +
             '全图（常驻地图）毕业在藏宝阁公开数据里没有字段，无法判断。' +
             '图标为游戏内同一套图标，图源 HLY-0601/shiguang-box（MIT），美术权利归 thatgamecompany。目录更新于 2026-12-30。';
           $('sqStatus').textContent = '';
@@ -1715,9 +1739,7 @@
           lines.push('季节：已毕业 ' + a.ownedSeasons.length + '/' + a.endedTotal + ' 季' +
             (a.missingSeasons.length ? '，缺 ' + a.missingSeasons.join('、') : '，全季毕业 ✓'));
           lines.push('礼包：已有 ' + a.ownedGifts.length + '/' + a.giftTotal + ' 个' +
-            (a.missingGifts.length ? '，缺 ' + a.missingGifts.length + ' 个' : '，已发售全礼包 ✓') +
-            (a.unreleasedGifts.length ? '，未发售 ' + a.unreleasedGifts.length + ' 个（' +
-              a.unreleasedGifts.join('、') + '）' : ''));
+            (a.missingGifts.length ? '，缺 ' + a.missingGifts.length + ' 个' : '，已发售全礼包 ✓'));
           var assetParts = [];
           if (a.candles !== null) assetParts.push('蜡烛 ' + a.candles);
           if (a.heart !== null) assetParts.push('爱心 ' + a.heart);
@@ -1831,11 +1853,10 @@
           /* 礼包小图标：8 列密排，名称小字两行 */
           blocks.push({ t: 'icons', cols: 8, nameLines: 2, items: a.giftsList.map(function (g) {
             return { name: g.name,
-                     icon: g.icon, state: g.state,
-                     label: g.state === 'unreleased' ? '未发售' : null };
+                     icon: g.icon, state: g.state, label: null };
           })});
-          blocks.push({ t: 'note', text: '口径：季节按毕业礼判断，进行中的季节不算缺；礼包按国服图鉴 ' +
-            a.giftTotal + ' 个统计（含联动礼包），用礼包物品与衣柜数据一起判定；大耳狗云朵秋千、背带裤国服未发售，不算缺少。' +
+          blocks.push({ t: 'note', text: '口径：季节按毕业礼判断，进行中的季节不算缺；礼包只统计已在国服发售的 ' +
+            a.giftTotal + ' 个（含联动礼包），用礼包物品与衣柜数据一起判定。' +
             '全图毕业在藏宝阁公开数据里无字段，无法判断。图标为游戏内同一套图标，图源 HLY-0601/shiguang-box（MIT），美术权利归 thatgamecompany。数据为藏宝阁公开商品数据，目录更新于 2026-12-30。' });
 
           /* 预加载全部图标（页面网格里多半已缓存），失败的用占位框 */
@@ -1894,14 +1915,43 @@
           canvas.width = W; canvas.height = height;
           var ctx = canvas.getContext('2d');
 
-          /* 深色 Linear 背景 + 顶部微辉光 */
+          /* 夜空背景：深蓝黑渐变 + 星点 + 小月亮 + 底部云层 */
           var bg = ctx.createLinearGradient(0, 0, 0, height);
-          bg.addColorStop(0, '#050505'); bg.addColorStop(0.35, '#000000');
-          bg.addColorStop(0.75, '#000000'); bg.addColorStop(1, '#000000');
+          bg.addColorStop(0, '#050810'); bg.addColorStop(0.4, '#0b1026');
+          bg.addColorStop(0.8, '#0a0f24'); bg.addColorStop(1, '#070b1a');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, height);
-          var glow = ctx.createRadialGradient(W / 2, -140, 0, W / 2, -140, 620);
-          glow.addColorStop(0, 'rgba(124,92,255,.14)'); glow.addColorStop(1, 'rgba(124,92,255,0)');
-          ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 520);
+          var glow = ctx.createRadialGradient(W / 2, -140, 0, W / 2, -140, 640);
+          glow.addColorStop(0, 'rgba(124,92,255,.18)'); glow.addColorStop(1, 'rgba(124,92,255,0)');
+          ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 540);
+          var warm = ctx.createRadialGradient(W - 90, 40, 0, W - 90, 40, 300);
+          warm.addColorStop(0, 'rgba(245,198,107,.12)'); warm.addColorStop(1, 'rgba(245,198,107,0)');
+          ctx.fillStyle = warm; ctx.fillRect(0, 0, W, 380);
+          /* 星点：固定种子伪随机，稀疏分布全图 */
+          var seed = 20261230;
+          function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+          for (var si = 0; si < Math.floor(height / 9); si++) {
+            var sx = rnd() * W, sy = rnd() * height, sr = rnd() < 0.18 ? 2.1 : 1.2;
+            ctx.fillStyle = rnd() < 0.22 ? 'rgba(255,227,174,.75)' : 'rgba(255,255,255,' + (0.25 + rnd() * 0.55).toFixed(2) + ')';
+            ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+          }
+          /* 小月亮（右上角细弯月） */
+          ctx.save();
+          ctx.shadowColor = 'rgba(245,198,107,.55)'; ctx.shadowBlur = 26;
+          ctx.fillStyle = 'rgba(255,240,205,.95)';
+          ctx.beginPath(); ctx.arc(W - PAD - 132, PAD + 4, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#070b1a';
+          ctx.beginPath(); ctx.arc(W - PAD - 141, PAD - 3, 14, 0, Math.PI * 2); ctx.fill();
+          /* 底部云层雾气 */
+          [[W * 0.16, height + 40, 430, 'rgba(150,168,224,.20)'],
+           [W * 0.52, height + 70, 470, 'rgba(124,92,255,.14)'],
+           [W * 0.88, height + 36, 420, 'rgba(170,188,238,.17)']].forEach(function (c) {
+            var cg = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], c[2]);
+            cg.addColorStop(0, c[3]); cg.addColorStop(1, 'rgba(11,16,38,0)');
+            ctx.fillStyle = cg;
+            ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.42); ctx.translate(-c[0], -c[1]);
+            ctx.fillRect(c[0] - c[2], c[1] - c[2], c[2] * 2, c[2] * 2); ctx.restore();
+          });
           function roundRect(x, y, w, h, r) {
             ctx.beginPath();
             ctx.moveTo(x + r, y);
@@ -1913,8 +1963,8 @@
           }
           function panel(x, y, w, h) {
             roundRect(x, y, w, h, 18);
-            ctx.fillStyle = '#101010'; ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.fillStyle = 'rgba(17,23,48,.82)'; ctx.fill();
+            ctx.strokeStyle = 'rgba(178,193,255,.16)'; ctx.lineWidth = 1.5; ctx.stroke();
           }
           function drawIconItem(it, x, y0, m, nameLines) {
             var boxX = x + (m.cellW - m.box) / 2;
@@ -1922,22 +1972,18 @@
             var owned = it.state === 'owned' || it.state === 'current-owned';
             roundRect(boxX, y0, m.box, m.box, 14);
             if (owned) {
-              ctx.fillStyle = '#161616'; ctx.fill();
-              ctx.strokeStyle = 'rgba(255,255,255,.18)';
+              ctx.fillStyle = 'rgba(24,32,62,.92)'; ctx.fill();
+              ctx.strokeStyle = 'rgba(245,198,107,.28)';
             } else if (it.state === 'current') {
               ctx.fillStyle = 'rgba(124,92,255,.14)'; ctx.fill();
               ctx.strokeStyle = 'rgba(167,139,250,.6)';
-            } else if (it.state === 'unreleased') {
-              ctx.fillStyle = 'rgba(242,201,76,.05)'; ctx.fill();
-              ctx.strokeStyle = 'rgba(242,201,76,.42)';
-              ctx.setLineDash([7, 6]);
             } else if (it.state === 'unknown') {
               ctx.fillStyle = 'rgba(255,255,255,.02)'; ctx.fill();
               ctx.strokeStyle = 'rgba(255,255,255,.18)';
               ctx.setLineDash([7, 6]);
             } else {
-              ctx.fillStyle = '#0a0a0a'; ctx.fill();
-              ctx.strokeStyle = 'rgba(255,255,255,.08)';
+              ctx.fillStyle = 'rgba(9,13,30,.8)'; ctx.fill();
+              ctx.strokeStyle = 'rgba(160,175,230,.1)';
             }
             ctx.lineWidth = 1.5; ctx.stroke();
             ctx.setLineDash([]);
@@ -1952,9 +1998,6 @@
               if (it.state === 'missing') {
                 try { ctx.filter = 'grayscale(1)'; } catch (e) {}
                 ctx.globalAlpha = 0.28;
-              } else if (it.state === 'unreleased') {
-                try { ctx.filter = 'grayscale(0.7)'; } catch (e) {}
-                ctx.globalAlpha = 0.5;
               } else if (it.state === 'current') {
                 try { ctx.filter = 'grayscale(0.55)'; } catch (e) {}
                 ctx.globalAlpha = 0.65;
@@ -1965,15 +2008,15 @@
               ctx.globalAlpha = 1;
             } else {
               ctx.textAlign = 'center';
-              ctx.fillStyle = '#62666d';
+              ctx.fillStyle = '#6b7594';
               ctx.font = '44px ' + SERIF;
-              ctx.fillText(it.state === 'unknown' || it.state === 'unreleased' ? '?' : '◇', cx, y0 + m.box / 2 + 16);
+              ctx.fillText(it.state === 'unknown' ? '?' : '◇', cx, y0 + m.box / 2 + 16);
               ctx.textAlign = 'left';
             }
             ctx.textAlign = 'center';
-            ctx.fillStyle = owned ? '#e5e5e5'
-              : (it.state === 'unknown' || it.state === 'unreleased') ? '#8a8f98'
-              : it.state === 'current' ? '#d0d6e0' : '#62666d';
+            ctx.fillStyle = owned ? '#e8ebf7'
+              : it.state === 'unknown' ? '#8a8f98'
+              : it.state === 'current' ? '#d0d6e0' : '#6b7594';
             var blockNameFont = m.nameFont + 'px ' + SANS;
             ctx.font = blockNameFont;
             var lines = wrapLimit(it.name, blockNameFont, m.cellW - 8, nameLines);
@@ -1982,10 +2025,9 @@
             });
             if (it.label) {
               var labelY = y0 + m.box + 12 + nameLines * m.nameLineH + 24;
-              ctx.fillStyle = owned ? '#4cb782'
-                : it.state === 'missing' ? '#737373'
-                : it.state === 'unreleased' ? '#f2c94c'
-                : it.state === 'unknown' ? '#a3a3a3' : '#a78bfa';
+              ctx.fillStyle = owned ? '#f5c66b'
+                : it.state === 'missing' ? '#7e88a8'
+                : it.state === 'unknown' ? '#aab3cc' : '#a78bfa';
               var labelFont = 19;
               ctx.font = labelFont + 'px ' + SANS;
               while (labelFont > 14 && ctx.measureText(it.label).width > m.cellW - 6) {
@@ -2000,11 +2042,11 @@
           var y = PAD;
           ctx.textBaseline = 'alphabetic';
           /* 品牌行：紫点 + 名称，右侧国服徽章 */
-          ctx.fillStyle = '#7c5cff';
+          ctx.fillStyle = '#f5c66b';
           ctx.beginPath(); ctx.arc(PAD + 7, y + 2, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(124,92,255,.16)';
+          ctx.fillStyle = 'rgba(245,198,107,.18)';
           ctx.beginPath(); ctx.arc(PAD + 7, y + 2, 13, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e5e5e5';
+          ctx.fillStyle = '#e8ebf7';
           ctx.font = '500 23px ' + SANS;
           ctx.fillText('查身高', PAD + 32, y + 10);
           ctx.font = '500 20px ' + SANS;
@@ -2012,17 +2054,18 @@
           roundRect(W - PAD - tagW, y - 16, tagW, 38, 19);
           ctx.fillStyle = 'rgba(255,255,255,.02)'; ctx.fill();
           ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.fillStyle = '#a3a3a3'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#aab3cc'; ctx.textAlign = 'center';
           ctx.fillText('国服', W - PAD - tagW / 2, y + 9);
           ctx.textAlign = 'left';
           ctx.fillStyle = '#ffffff';
           ctx.font = '500 48px ' + SERIF;
-          ctx.fillText('光遇三全检测', PAD, y + 92);
+          ctx.save(); ctx.shadowColor = 'rgba(150,140,255,.5)'; ctx.shadowBlur = 30;
+          ctx.fillText('光遇三全检测', PAD, y + 92); ctx.restore();
           var now = new Date();
           var dateText = now.getFullYear() + '-' +
             String(now.getMonth() + 1).padStart(2, '0') + '-' +
             String(now.getDate()).padStart(2, '0');
-          ctx.fillStyle = '#a3a3a3';
+          ctx.fillStyle = '#aab3cc';
           ctx.font = '22px ' + SANS;
           ctx.fillText('身高 · 季节 · 礼包 · ' + dateText +
             (a.id ? ' · 商品 ' + a.id.slice(0, 8) + '…' : ''), PAD + 2, y + 132);
@@ -2041,9 +2084,9 @@
                   ctx.lineTo(x, y + 104); ctx.stroke();
                 }
                 ctx.textAlign = 'center';
-                ctx.fillStyle = '#737373'; ctx.font = '500 21px ' + SANS;
+                ctx.fillStyle = '#7e88a8'; ctx.font = '500 21px ' + SANS;
                 ctx.fillText(row[0], x + cw / 2, y + 44);
-                ctx.fillStyle = row[2] === null ? '#a3a3a3' : row[2] ? '#4cb782' : '#e5e5e5';
+                ctx.fillStyle = row[2] === null ? '#aab3cc' : row[2] ? '#f5c66b' : '#e8ebf7';
                 ctx.font = '600 30px ' + SERIF;
                 ctx.fillText(row[1], x + cw / 2, y + 90);
                 ctx.textAlign = 'left';
@@ -2060,18 +2103,18 @@
                 roundRect(W - PAD - cw2, y - 29, cw2, 40, 20);
                 ctx.fillStyle = 'rgba(255,255,255,.02)'; ctx.fill();
                 ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1.5; ctx.stroke();
-                ctx.fillStyle = '#a3a3a3'; ctx.textAlign = 'center';
+                ctx.fillStyle = '#aab3cc'; ctx.textAlign = 'center';
                 ctx.fillText(b.count, W - PAD - cw2 / 2, y - 1);
                 ctx.textAlign = 'left';
               }
               y += 40;
             } else if (b.t === 'bar') {
               roundRect(PAD, y - 22, INNER, 7, 3.5);
-              ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill();
+              ctx.fillStyle = 'rgba(160,175,230,.16)'; ctx.fill();
               var bw = Math.max(0, Math.min(1, b.ratio)) * INNER;
               if (bw > 7) {
                 var grad = ctx.createLinearGradient(PAD, 0, PAD + bw, 0);
-                grad.addColorStop(0, '#7c5cff'); grad.addColorStop(1, '#a78bfa');
+                grad.addColorStop(0, '#7c5cff'); grad.addColorStop(1, '#f5c66b');
                 roundRect(PAD, y - 22, bw, 7, 3.5);
                 ctx.fillStyle = grad; ctx.fill();
               }
@@ -2087,9 +2130,9 @@
                   ctx.lineTo(PAD + gw * i, y + 86); ctx.stroke();
                 }
                 ctx.textAlign = 'center';
-                ctx.fillStyle = '#737373'; ctx.font = '500 21px ' + SANS;
+                ctx.fillStyle = '#7e88a8'; ctx.font = '500 21px ' + SANS;
                 ctx.fillText(cell[0], cx, y + 42);
-                ctx.fillStyle = i === 0 && b.t === 'grid4' ? '#a78bfa' : '#ffffff';
+                ctx.fillStyle = i === 0 && b.t === 'grid4' ? '#ffe3ae' : '#ffffff';
                 ctx.font = (i === 0 && b.t === 'grid4' ? '500 38px ' : '500 34px ') + SERIF;
                 ctx.fillText(cell[1], cx, y + 86);
                 ctx.textAlign = 'left';
@@ -2106,7 +2149,7 @@
               y += 30;
               ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1.5;
               ctx.beginPath(); ctx.moveTo(PAD, y - 14); ctx.lineTo(PAD + INNER, y - 14); ctx.stroke();
-              ctx.fillStyle = '#737373';
+              ctx.fillStyle = '#7e88a8';
               ctx.font = NOTE_FONT;
               b.lines.forEach(function (line) {
                 y += 34;
@@ -2116,7 +2159,7 @@
           });
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#737373';
+          ctx.fillStyle = '#7e88a8';
           ctx.font = '20px ' + SANS;
           ctx.fillText('非官方小工具 · 数值仅供参考', W / 2, height - PAD + 6);
           ctx.textAlign = 'left';
