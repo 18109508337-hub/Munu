@@ -133,10 +133,10 @@
 
       /* ---------- 大标题 ---------- */
       header{margin:0 0 20px; position:relative}
-      h1{font-size:38px; font-weight:800; line-height:1.22; letter-spacing:.02em; margin:0 0 12px}
+      h1{font-size:38px; font-weight:800; line-height:1.22; letter-spacing:.02em; margin:0}
       h1 .peach{color:var(--peach)}
-      .sub{color:var(--muted); font-size:13.5px; margin:0; line-height:1.7; max-width:34em}
-      .sub b{color:var(--peach); font-weight:700; white-space:nowrap}
+      .entry-note{text-align:center; color:var(--muted); font-size:12.5px; letter-spacing:.08em; margin:0 0 14px; line-height:1.6}
+      .entry-note span{color:var(--peach); margin:0 2px}
 
       /* ---------- 中央角色展示区 ---------- */
       .stage{
@@ -659,7 +659,6 @@
 
       <header>
         <h1>查身高，<br /><span class="peach">三全检测。</span></h1>
-        <p class="sub">上传外观二维码截图，或粘贴藏宝阁链接。藏宝阁链接可一次测<b>身高 + 三全</b>，还能看常驻、复刻、筑巢季家具等缺少物品，保存长图。</p>
       </header>
 
       <div class="stage">
@@ -675,6 +674,8 @@
           <div class="stat"><span class="ic" aria-hidden="true">✦</span><div class="k">缺少分类</div><div class="v">6<small> 类</small></div></div>
         </div>
       </section>
+
+      <p class="entry-note">二维码查身高 <span aria-hidden="true">·</span> 藏宝阁测三全</p>
 
       <nav class="entries" aria-label="功能入口">
         <button class="entry" type="button" data-goto="qr"><span class="disc" aria-hidden="true">▦</span>扫码身高</button>
