@@ -667,6 +667,7 @@ body.drag #dropping{display:grid}
       <div class="field"><label>模板</label><div class="tpl-row" id="posterTpl">
         <button data-v="night" class="on">夜幕</button><button data-v="paper">留白</button><button data-v="cinnabar">朱砂</button>
         <button data-v="pine">松绿</button><button data-v="wordmark">字标</button></div></div>
+      <div class="field"><label>行业海报快捷方案</label><select class="input" id="posterIndustry"><option value="">选择行业，一键填入示例文案</option><option value="industrial">工业制造 / 产品发布</option><option value="education">教育培训 / 校园文化</option><option value="retail">商业门店 / 开业促销</option><option value="culture">企业文化 / 品牌理念</option><option value="property">地产空间 / 品质生活</option></select><p class="hint">仅替换标题与副标题，可继续编辑文字、模板和导出尺寸。</p></div>
       <div class="field"><label>主标题（可换行）</label><textarea class="input" id="posterTitle" rows="2">山外有山</textarea></div>
       <div class="field"><label>副标题</label><input class="input" id="posterSub" value="千幕 · 文字海报"></div>
       <div class="field"><label>底部小字</label><input class="input" id="posterFoot" value="QIANMU"></div>
@@ -1646,6 +1647,14 @@ bindExport($("#gradDownload"),async(downloadBlob,toast)=>{
 });
 
 /* ================= 文字海报 ================= */
+const POSTER_INDUSTRY={
+ industrial:["精工制造\\n品质之选","工业设备 · 新品发布","ENGINEERING EXCELLENCE"],
+ education:["同心同行\\n共育未来","家校携手 · 成长共赢","EDUCATION & GROWTH"],
+ retail:["盛大开业\\n好礼相迎","品牌门店 · 开业活动","GRAND OPENING"],
+ culture:["凝心聚力\\n共创未来","企业文化 · 使命与愿景","OUR CULTURE"],
+ property:["理想空间\\n品质生活","空间美学 · 焕新启幕","BETTER LIVING"]
+};
+$("#posterIndustry").addEventListener("change",e=>{const v=POSTER_INDUSTRY[e.target.value];if(!v)return;$("#posterTitle").value=v[0].replace(/\\n/g,"\\n");$("#posterSub").value=v[1];$("#posterFoot").value=v[2];drawPoster();});
 const POSTER_TPL={
  night:{fg:"#f5f3ec",sub:"rgba(245,243,236,.72)"},
  paper:{fg:"#22201a",sub:"rgba(34,32,26,.62)"},
