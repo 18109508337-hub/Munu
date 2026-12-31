@@ -746,7 +746,7 @@ body.drag #dropping{display:grid}
         <p class="hint">还有杂边就加大；主体变瘦、发丝变淡就减小。</p></div>
       <div class="field"><label>边缘羽化 <span id="cutFeatherVal">0.5</span> px</label>
         <input type="range" id="cutFeather" min="0" max="3" step="0.5" value="0.5"></div>
-      <div class="field"><label>背景</label>
+      <div class="qm-box"><h4>局部材质去污（实验性）</h4><p class="hint">在右侧画布点选同一材质平面的边界，至少三点；仅对选区做轻度去斑，不会重建严重遮挡的细节。</p><div class="actions"><button class="btn" id="qmSelect" disabled>多边形材质去污</button><button class="btn" id="qmApply" disabled>完成选区并修复</button><button class="btn" id="qmUndo" disabled>撤销修复</button></div><div class="field"><label>修复强度</label><input id="qmPower" type="range" min="10" max="80" value="40"></div><p class="status-line" id="qmStatus">上传产品图后可用</p></div><div class="qm-box"><h4>产品方向补光</h4><p class="hint">二维渐变补光，不模拟真实三维反射。</p><select class="input" id="qmLightDir"><option value="left">左侧</option><option value="right">右侧</option><option value="top">顶部</option><option value="bottom">底部</option></select><div class="field"><label>补光强度</label><input id="qmLight" type="range" min="0" max="65" value="0"></div></div><div class="field"><label>背景</label>
         <div class="seg" id="cutBgMode"><button data-v="transparent" class="on">透明</button><button data-v="white">白底</button><button data-v="black">黑底</button><button data-v="red">红底</button><button data-v="blue">蓝底</button><button data-v="custom">自选</button></div>
         <p class="hint">换黑底最容易看出白边残留；也可以放大检查边缘。</p></div>
       <div class="field"><label>预览放大（查边缘）</label>
@@ -802,6 +802,7 @@ body.drag #dropping{display:grid}
         <canvas id="prodAfter" class="after"></canvas>
         <span class="tag l">原图</span><span class="tag r">精修后</span>
       </div>
+      <div id="qmSelectStage" class="hidden"><h4>局部选区画布</h4><canvas id="qmSelectCanvas" style="width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:crosshair;touch-action:manipulation"></canvas></div>
       <div class="field hidden" id="prodCmpField" style="margin-top:8px"><label>拖动对比</label>
         <input type="range" id="prodCmp" min="0" max="100" value="50"></div>
     </div>
