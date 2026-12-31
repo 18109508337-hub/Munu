@@ -738,11 +738,11 @@ body.drag #dropping{display:grid}
       <p class="status-line" id="cutStatus"></p>
       <div class="field" style="margin-top:16px"><label>快速抠图容差 <span id="cutTolVal">36</span></label>
         <input type="range" id="cutTol" min="8" max="90" value="36"></div>
-      <div class="field"><label>边缘净化 <span id="cutCleanVal">60</span></label>
-        <input type="range" id="cutClean" min="0" max="100" value="60">
+      <div class="field"><label>边缘净化 <span id="cutCleanVal">45</span></label>
+        <input type="range" id="cutClean" min="0" max="100" value="45">
         <p class="hint">越大边缘越干净；发丝被吃掉就调小。</p></div>
-      <div class="field"><label>边缘收缩 <span id="cutShrinkVal">1</span> px</label>
-        <input type="range" id="cutShrink" min="-2" max="3" step="1" value="1">
+      <div class="field"><label>边缘收缩 <span id="cutShrinkVal">0</span> px</label>
+        <input type="range" id="cutShrink" min="-2" max="3" step="1" value="0">
         <p class="hint">还有杂边就加大；主体变瘦、发丝变淡就减小。</p></div>
       <div class="field"><label>边缘羽化 <span id="cutFeatherVal">0.5</span> px</label>
         <input type="range" id="cutFeather" min="0" max="3" step="0.5" value="0.5"></div>
@@ -788,7 +788,7 @@ body.drag #dropping{display:grid}
         <div class="field"><label>背景色 1</label><input type="color" id="prodBg1" value="#ffffff" style="width:100%"></div>
         <div class="field"><label>背景色 2（渐变）</label><input type="color" id="prodBg2" value="#dfe9ee" style="width:100%"></div>
       </div>
-      <p class="hint" style="color:var(--dim);font-size:12.5px">换背景会先抠出主体并自动净化边缘：纯色背景直接生效，复杂背景点下面用 AI 抠图。</p>
+      <p class="hint" style="color:var(--dim);font-size:12.5px">一键精修自动 AI 抠图换纯白底并增强主体；换背景也走 AI 抠图，白色主体不会被吃掉。</p>
       <div class="actions"><button class="btn" id="prodAiCut" disabled>AI 抠图换背景</button></div>
       <div class="progress hidden" id="prodProgWrap"><i id="prodProg"></i></div>
       <p class="status-line" id="prodStatus"></p>
@@ -1899,6 +1899,44 @@ function adjustCanvas(canvas,opt){
   }
   ctx.putImageData(im,0,0);
 }
+/* 产品强精修：去灰（色阶拉伸）+提亮+对比通透（S曲线）+鲜艳度+清晰度，保真不偏色 */
+function unsharpCanvas(canvas,radius,amount){
+  const blur=blurredCopy(canvas,radius),W=canvas.width,H=canvas.height;
+  const ctx=canvas.getContext("2d"),im=ctx.getImageData(0,0,W,H),d=im.data;
+  const bd=blur.getContext("2d").getImageData(0,0,W,H).data;
+  for(let i=0;i<d.length;i+=4)for(let ch=0;ch<3;ch++)
+    d[i+ch]=d[i+ch]+(d[i+ch]-bd[i+ch])*amount;
+  ctx.putImageData(im,0,0);
+}
+function enhanceProductCanvas(canvas){
+  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+  const im=ctx.getImageData(0,0,W,H),d=im.data;
+  const hist=new Uint32Array(256);let n=0;
+  for(let i=0;i<d.length;i+=16){hist[Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])]++;n++;}
+  let acc=0,lo=0,hi=255;
+  for(let v=0;v<256;v++){acc+=hist[v];if(acc>=n*0.004){lo=v;break;}}
+  acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>=n*0.004){hi=v;break;}}
+  lo=Math.min(lo,42);hi=Math.max(hi,218);
+  const span=Math.max(60,hi-lo);
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i],g=d[i+1],b=d[i+2];
+    /* 色阶拉伸去灰（70%强度，避免过曝） */
+    r=r*0.3+Math.max(0,Math.min(255,(r-lo)*255/span))*0.7;
+    g=g*0.3+Math.max(0,Math.min(255,(g-lo)*255/span))*0.7;
+    b=b*0.3+Math.max(0,Math.min(255,(b-lo)*255/span))*0.7;
+    /* 提亮 + S曲线对比 */
+    const curve=v=>{let t=Math.pow(Math.max(0,Math.min(255,v))/255,0.9);const sm=t*t*(3-2*t);return 255*(t*0.62+sm*0.38);};
+    r=curve(r);g=curve(g);b=curve(b);
+    /* 鲜艳度：只补低饱和区域，不偏色 */
+    const gray=0.299*r+0.587*g+0.114*b;
+    const sat=Math.max(Math.abs(r-gray),Math.abs(g-gray),Math.abs(b-gray))/255;
+    const vf=1+0.32*(1-sat);
+    d[i]=gray+(r-gray)*vf;d[i+1]=gray+(g-gray)*vf;d[i+2]=gray+(b-gray)*vf;
+  }
+  ctx.putImageData(im,0,0);
+  unsharpCanvas(canvas,Math.max(4,Math.round(Math.min(W,H)/90)),0.5); /* 清晰度/金属质感 */
+  sharpenCanvas(canvas,0.5);
+}
 function posterizeCanvas(canvas,levels){
   const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
   const im=ctx.getImageData(0,0,W,H),d=im.data,step=255/(levels-1);
@@ -2012,7 +2050,7 @@ function morphAlpha(alpha,W,H,s){
 /* Alpha 色阶净化：压掉低 alpha 杂边晕影，夯实主体内部，中间调平滑保留发丝半透明 */
 function levelsAlpha(alpha,clean){
   const c=clamp01(clean);
-  const lo=0.02+0.15*Math.pow(c,1.25),hi=1-0.34*c;
+  const lo=0.01+0.08*Math.pow(c,1.25),hi=1-0.16*c;
   const out=new Float32Array(alpha.length),span=Math.max(0.05,hi-lo);
   for(let i=0;i<alpha.length;i++){
     let t=(alpha[i]-lo)/span;t=t<0?0:t>1?1:t;
@@ -2065,22 +2103,22 @@ function estimateBg(data,alpha,W,H,R){
 /* 去色溢：边缘像素按 C = a*F + (1-a)*B 反解前景色 F，去掉白边/背景色污染 */
 function decontaminate(data,alpha,bg,W,H,clean,near){
   const n=W*H,out=new Uint8ClampedArray(n*4);
-  const strength=0.45+0.55*clamp01(clean);
+  const strength=0.3+0.45*clamp01(clean);
   if(!near)near=boxBlurF(alpha,W,H,2); /* 判断是否贴近边缘 */
   for(let i=0;i<n;i++){
     const a=alpha[i],j=i*4;
     let r=data[j],g=data[j+1],b=data[j+2];
-    if(a>0.02&&near[i]<0.995){
+    if(a>0.03&&a<0.97&&near[i]<0.99){
       const aEff=Math.min(a,0.92)*(1-0.22*clamp01(clean));
       const inv=1/aEff;
       let fr=(r-(1-aEff)*bg[i*3])*inv;
       let fg=(g-(1-aEff)*bg[i*3+1])*inv;
       let fb=(b-(1-aEff)*bg[i*3+2])*inv;
-      const cap=110;
+      const cap=55;
       fr=r+Math.max(-cap,Math.min(cap,fr-r));
       fg=g+Math.max(-cap,Math.min(cap,fg-g));
       fb=b+Math.max(-cap,Math.min(cap,fb-b));
-      const wgt=strength*(a>=0.995?0.45:1);
+      const wgt=strength;
       r+=(fr-r)*wgt;g+=(fg-g)*wgt;b+=(fb-b)*wgt;
     }
     out[j]=r;out[j+1]=g;out[j+2]=b;out[j+3]=Math.round(a*255);
@@ -2100,6 +2138,11 @@ function buildRefineBase(src,mask){
   for(let i=0;i<n;i++)maskA[i]=md[i*4+3]/255;
   const r=Math.max(3,Math.min(8,Math.round(Math.min(W,H)/160)));
   const guided=guidedAlpha(guide,maskA,W,H,r,0.0009);
+  /* 保真：模型高置信区域不许细化管线吃掉（白色机身/浅色主体与背景同亮度时引导滤波会误伤） */
+  for(let i=0;i<n;i++){
+    if(maskA[i]>0.95&&guided[i]<maskA[i])guided[i]=maskA[i];
+    else if(maskA[i]<0.05&&guided[i]>maskA[i])guided[i]=maskA[i];
+  }
   const bgR=Math.max(10,Math.min(32,Math.round(Math.min(W,H)/32)));
   const bg=estimateBg(srcData,guided,W,H,bgR);
   const near=boxBlurF(guided,W,H,2);
@@ -2127,7 +2170,7 @@ function composeFg(fg,bgFill){
   if(bgFill){if(typeof bgFill==="function")bgFill(ctx,W,H);else{ctx.fillStyle=bgFill;ctx.fillRect(0,0,W,H);}}
   ctx.drawImage(fg,0,0);return out;
 }
-const REFINE_DEFAULT={clean:0.6,shrink:1,feather:0.5};
+const REFINE_DEFAULT={clean:0.45,shrink:0,feather:0.4};
 /* ---- RMBG-1.4 浏览器端模型（onnxruntime-web，按需加载） ---- */
 let rmbgSessionPromise=null;
 function loadScriptOnce(src){
@@ -2295,7 +2338,13 @@ function renderCutNow(){
 function doCutFast(){
   if(!cutSrc)return;
   cutMask=edgeMaskCanvas(cutSrc,+$("#cutTol").value);cutLastMode="fast";
+  /* 快速法只适合纯色背景：主体占比异常时提醒改用 AI，避免白色主体被当背景吃掉 */
+  const d=cutMask.getContext("2d").getImageData(0,0,cutMask.width,cutMask.height).data;
+  let fg=0,n=0;for(let i=3;i<d.length;i+=16){if(d[i]>128)fg++;n++;}
+  const ratio=fg/n;
   renderCut();
+  if(ratio<0.18||ratio>0.92)
+    $("#cutStatus").innerHTML="<b>快速抠图结果可能不准</b>（背景不纯时白色主体容易被吃掉），建议改用 <b>AI 抠图</b>。";
 }
 $("#cutActions").addEventListener("click",()=>{if(!cutItem)toast("请先上传图片，再抠图")});
 $("#cutFast").addEventListener("click",doCutFast);
@@ -2326,8 +2375,12 @@ bindExport($("#cutDownload"),async(downloadBlob,toast)=>{
 });
 
 /* ================= 商品精修 ================= */
-let prodItem=null,prodSrc=null,prodMask=null,prodEdgeMask=null,prodBase=null,prodBaseFor=null;
-const prodBgMode=seg("prodBgMode",()=>renderProd());
+let prodItem=null,prodSrc=null,prodMask=null,prodBase=null,prodBaseFor=null,prodEnhanced=false,prodCutPromise=null;
+const prodBgMode=seg("prodBgMode",v=>{
+  renderProd();
+  /* 换背景一律走 AI 抠图：旧的边缘连通快速法在复杂背景会把白色主体整片吃掉 */
+  if(v!=="orig"&&prodSrc&&!prodMask)runProdAiCut();
+});
 bindCompare("prodCmp","prodAfter");
 const PROD_SLIDERS=[["prodExp","prodExpVal"],["prodCon","prodConVal"],["prodSat","prodSatVal"],["prodWarm","prodWarmVal"],["prodSharp","prodSharpVal"]];
 const debouncedProd=debounce(()=>renderProd(),140);
@@ -2338,7 +2391,7 @@ PROD_SLIDERS.forEach(pair=>{
 ["prodBg1","prodBg2"].forEach(id=>document.getElementById(id).addEventListener("input",debouncedProd));
 bindImage($("#prodInput"),async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
-  if(prodItem)URL.revokeObjectURL(prodItem.url);prodItem=await loadFile(f);prodSrc=imgToCanvas(prodItem.img,2000);prodMask=null;prodEdgeMask=null;prodBase=null;prodBaseFor=null;
+  if(prodItem)URL.revokeObjectURL(prodItem.url);prodItem=await loadFile(f);prodSrc=imgToCanvas(prodItem.img,2000);prodMask=null;prodBase=null;prodBaseFor=null;prodEnhanced=false;setProdSliders([0,0,0,0,0]);prodBgMode.set("orig");
   const before=$("#prodBefore");before.width=prodSrc.width;before.height=prodSrc.height;
   before.getContext("2d").drawImage(prodSrc,0,0);
   $("#prodCompare").classList.remove("hidden");$("#prodCmpField").classList.remove("hidden");
@@ -2351,33 +2404,27 @@ function setProdSliders(vals){
     const el=document.getElementById(pair[0]);el.value=vals[i];
     document.getElementById(pair[1]).textContent=vals[i];});
 }
-$("#prodAuto").addEventListener("click",()=>{
+$("#prodAuto").addEventListener("click",async()=>{
   if(!prodSrc)return;
-  const small=imgToCanvas(prodItem.img,160),ctx=small.getContext("2d");
-  const d=ctx.getImageData(0,0,small.width,small.height).data;
-  let lum=0,sat=0,n=0;
-  for(let i=0;i<d.length;i+=16){
-    const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
-    lum+=0.299*r+0.587*g+0.114*b;sat+=mx?((mx-mn)/mx)*100:0;n++;
-  }
-  lum/=n;sat/=n;
-  const exp=Math.max(-8,Math.min(28,Math.round((132-lum)/2.4)));
-  const con=lum>200?8:16;
-  const satV=Math.max(6,Math.min(34,Math.round(38-sat)));
-  setProdSliders([exp,con,satV,4,38]);
-  renderProd();toast("已一键精修，可再拖滑杆微调");
+  /* 一键精修 = AI 抠图换纯白底 + 主体强增强（去灰/提亮/对比/清晰度） */
+  prodEnhanced=true;
+  setProdSliders([4,8,10,2,30]);
+  $("#prodBg1").value="#ffffff";
+  if(prodBgMode.get()==="orig")prodBgMode.set("solid"); else renderProd();
+  if(!prodMask)await runProdAiCut();
+  renderProd();toast("已一键精修：纯白底 + 去灰提亮，可再拖滑杆微调");
 });
 function renderProd(){
   if(!prodSrc)return;
   const work=cloneCanvas(prodSrc);
+  if(prodEnhanced)enhanceProductCanvas(work);
   adjustCanvas(work,{exp:+$("#prodExp").value,con:+$("#prodCon").value,
     sat:+$("#prodSat").value,warm:+$("#prodWarm").value});
   sharpenCanvas(work,+$("#prodSharp").value/100*0.7);
   let out=work;
   const mode=prodBgMode.get();
-  if(mode!=="orig"){
-    if(!prodMask&&!prodEdgeMask)prodEdgeMask=edgeMaskCanvas(prodSrc,36);
-    const mask=prodMask||prodEdgeMask;
+  if(mode!=="orig"&&prodMask){
+    const mask=prodMask;
     if(prodBaseFor!==mask){prodBase=buildRefineBase(prodSrc,mask);prodBaseFor=mask;}
     let fill=null;
     if(mode==="solid")fill=$("#prodBg1").value;
@@ -2392,8 +2439,10 @@ function renderProd(){
   prodRender.out=out;
 }
 const prodRender={out:null};
-$("#prodAiCut").addEventListener("click",async()=>{
-  if(!prodItem)return;
+function runProdAiCut(){
+  if(!prodItem)return Promise.resolve();
+  if(prodCutPromise)return prodCutPromise;
+  prodCutPromise=(async()=>{
   const btn=$("#prodAiCut");btn.disabled=true;$("#prodInput").busy=true;
   $("#prodProgWrap").classList.remove("hidden");
   try{
@@ -2403,12 +2452,15 @@ $("#prodAiCut").addEventListener("click",async()=>{
     renderProd();
     $("#prodStatus").innerHTML="<b>AI 抠图完成</b>，已换上所选背景。";
   }catch(err){
-    $("#prodStatus").innerHTML="AI 模型没能启动（"+esc(err.message||"网络问题")+"），点按钮可重试；纯色背景换底不受影响。";
+    $("#prodStatus").innerHTML="AI 模型没能启动（"+esc(err.message||"网络问题")+"），检查网络后重试。";
   }finally{
     btn.disabled=false;
     $("#prodInput").busy=false;setTimeout(()=>$("#prodProgWrap").classList.add("hidden"),600);
   }
-});
+  })().finally(()=>{prodCutPromise=null;});
+  return prodCutPromise;
+}
+$("#prodAiCut").addEventListener("click",runProdAiCut);
 bindExport($("#prodDownload"),async(downloadBlob,toast)=>{
   renderProd();if(!prodRender.out)return;
   downloadBlob(await canvasBlob(prodRender.out,"image/png"),baseName(prodItem.file.name)+"-精修.png");
