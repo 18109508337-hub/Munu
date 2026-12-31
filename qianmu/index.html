@@ -2398,6 +2398,7 @@ bindImage($("#prodInput"),async e=>{
   $("#prodCompare").classList.remove("hidden");$("#prodCmpField").classList.remove("hidden");
   $("#prodMeta").textContent=prodSrc.width+" × "+prodSrc.height;
   $("#prodAuto").disabled=false;$("#prodAiCut").disabled=false;$("#prodDownload").disabled=false;
+  $("#qmSelect").disabled=false;$("#qmApply").disabled=true;$("#qmUndo").disabled=true;qmBackup=null;qmPoints=[];qmSelecting=false;$("#qmSelectStage").classList.add("hidden");
   renderProd();
 });
 function setProdSliders(vals){
@@ -2422,6 +2423,7 @@ function renderProd(){
   adjustCanvas(work,{exp:+$("#prodExp").value,con:+$("#prodCon").value,
     sat:+$("#prodSat").value,warm:+$("#prodWarm").value});
   sharpenCanvas(work,+$("#prodSharp").value/100*0.7);
+  const light=+$("#qmLight").value/100;if(light){const c=work.getContext("2d"),w=work.width,h=work.height,im=c.getImageData(0,0,w,h),d=im.data,dir=$("#qmLightDir").value;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(!d[i+3])continue;const t=dir==="left"?1-x/w:dir==="right"?x/w:dir==="top"?1-y/h:y/h,a=light*Math.pow(t,1.7)*.52;for(let k=0;k<3;k++)d[i+k]+=(255-d[i+k])*a;}c.putImageData(im,0,0);}
   let out=work;
   const mode=prodBgMode.get();
   if(mode!=="orig"&&prodMask){
@@ -2467,6 +2469,20 @@ bindExport($("#prodDownload"),async(downloadBlob,toast)=>{
   downloadBlob(await canvasBlob(prodRender.out,"image/png"),baseName(prodItem.file.name)+"-精修.png");
   toast("已下载精修图");
 });
+
+/* ===== V2.2: selected-surface spot smoothing and directional fill ===== */
+let qmPoints=[],qmBackup=null,qmSelecting=false;
+const qmCanvas=$("#qmSelectCanvas");
+function qmPaint(){if(!prodSrc)return;qmCanvas.width=prodSrc.width;qmCanvas.height=prodSrc.height;const c=qmCanvas.getContext("2d");c.drawImage(prodSrc,0,0);if(qmPoints.length){c.beginPath();qmPoints.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle="#25f5c3";c.lineWidth=Math.max(2,prodSrc.width/400);c.stroke();}}
+$("#qmLight").addEventListener("input",debouncedProd);$("#qmLightDir").addEventListener("change",debouncedProd);
+$("#qmSelect").onclick=()=>{if(!prodSrc)return;qmSelecting=true;qmPoints=[];$("#qmApply").disabled=true;$("#qmSelectStage").classList.remove("hidden");qmPaint();$("#qmStatus").textContent="点击至少三个选区顶点";};
+qmCanvas.addEventListener("click",e=>{if(!qmSelecting)return;const r=qmCanvas.getBoundingClientRect();qmPoints.push([(e.clientX-r.left)/r.width*prodSrc.width,(e.clientY-r.top)/r.height*prodSrc.height]);$("#qmApply").disabled=qmPoints.length<3;qmPaint();});
+function qmInside(x,y,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+$("#qmApply").onclick=()=>{if(!prodSrc||qmPoints.length<3)return;qmBackup=cloneCanvas(prodSrc);const w=prodSrc.width,h=prodSrc.height,c=prodSrc.getContext("2d"),im=c.getImageData(0,0,w,h),d=im.data,src=new Uint8ClampedArray(d),strength=+$("#qmPower").value/100;let n=0;
+const x0=Math.max(2,Math.floor(Math.min(...qmPoints.map(p=>p[0])))),x1=Math.min(w-3,Math.ceil(Math.max(...qmPoints.map(p=>p[0])))),y0=Math.max(2,Math.floor(Math.min(...qmPoints.map(p=>p[1])))),y1=Math.min(h-3,Math.ceil(Math.max(...qmPoints.map(p=>p[1]))));
+for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!qmInside(x+.5,y+.5,qmPoints))continue;const i=(y*w+x)*4,lum=(src[i]+src[i+1]+src[i+2])/3;let edge=false;const samples=[[],[],[]];for(let dy=-2;dy<=2;dy+=2)for(let dx=-2;dx<=2;dx+=2){const k=((y+dy)*w+x+dx)*4,l=(src[k]+src[k+1]+src[k+2])/3;if(Math.abs(l-lum)>68)edge=true;for(let z=0;z<3;z++)samples[z].push(src[k+z]);}if(edge)continue;for(let z=0;z<3;z++){samples[z].sort((a,b)=>a-b);const med=samples[z][4];if(Math.abs(med-src[i+z])<50)d[i+z]=src[i+z]*(1-strength)+med*strength;}n++;}
+c.putImageData(im,0,0);prodMask=null;prodBase=null;prodBaseFor=null;prodBgMode.set("orig");qmSelecting=false;qmPoints=[];$("#qmApply").disabled=true;$("#qmUndo").disabled=false;$("#qmSelectStage").classList.add("hidden");renderProd();$("#qmStatus").textContent="已处理 "+n+" 像素，请检查文字和边缘";};
+$("#qmUndo").onclick=()=>{if(!qmBackup)return;prodSrc=cloneCanvas(qmBackup);qmBackup=null;$("#qmUndo").disabled=true;renderProd();$("#qmStatus").textContent="已撤销";};
 
 /* ================= 高清放大 ================= */
 let upItem=null,upOut=null;
