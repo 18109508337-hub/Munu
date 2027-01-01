@@ -1,0 +1,19 @@
+{
+  "name": "qianmu-studio",
+  "private": true,
+  "version": "3.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@react-three/fiber": "^9.8.2",
+    "chrome-devtools-mcp": "^1.17.0",
+    "esbuild": "^0.25.12",
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0"
+  }
+}
