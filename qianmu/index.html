@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="千幕设计工作站：智能抠图、商品精修、高清放大、图片改字、压缩、拼图、取色、海报与二维码等 16 个设计工具，图片在本机处理。">
+<meta name="description" content="千幕设计工作站：智能抠图、商品精修、高清放大、图片改字、压缩、拼图、取色、海报与二维码等 20 个设计工具，图片在本机处理。">
 <meta property="og:title" content="千幕设计工作站">
-<meta property="og:description" content="智能抠图、商品精修、高清放大、图片改字等 16 个设计工具，图片在本机处理。">
+<meta property="og:description" content="智能抠图、商品精修、高清放大、图片改字等 20 个设计工具，图片在本机处理。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <title>千幕设计工作站</title>
@@ -960,6 +960,313 @@ body.drag #dropping{display:grid}
     </div>
   </div>
 </section>
+<style>
+/* 广告行业工具 */
+.ad-note{font-size:12.5px;color:var(--dim);line-height:1.6}
+.ad-svgbox{background:repeating-conic-gradient(#1d2126 0 25%,#14171b 0 50%) 0 0/24px 24px;border-radius:var(--r-m);padding:12px;overflow:auto;max-height:65vh}
+.ad-svgbox svg{max-width:100%;height:auto;display:block;margin:auto;background:#fff}
+.ad-layer-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.ad-layer-row .meta{font-size:12px;color:var(--dim)}
+.ad-persp{position:relative;line-height:0;border-radius:var(--r-m);overflow:hidden;touch-action:none;user-select:none}
+.ad-persp img{width:100%;display:block}
+.ad-persp svg{position:absolute;inset:0;width:100%;height:100%}
+.ad-pt{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:grid;place-items:center;cursor:grab;border:2px solid #0d1014;touch-action:none;z-index:2}
+.ad-total{font-size:20px;font-weight:700;color:var(--acc)}
+.ad-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ad-table td,.ad-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.ad-table td:last-child,.ad-table th:last-child{text-align:right}
+</style>
+
+<!-- 转矢量 -->
+<section class="tool-view" data-tool="vector">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>转矢量</h2><p>图片描摹成 SVG，Logo、线稿、字牌适合雕刻与放大</p></div></div>
+  <div class="work">
+    <div class="panel"><h4>描摹设置</h4>
+      <div class="field"><label>模式</label><div class="seg" id="vecMode">
+        <button data-v="bw" class="on">黑白描摹</button><button data-v="color">彩色分层</button></div></div>
+      <div class="field" id="vecThField"><label>阈值 <span id="vecThVal">128</span></label>
+        <input type="range" id="vecTh" min="20" max="235" value="128">
+        <p class="hint">越大保留的深色越多；浅色线稿调大，深底白字请开反转。</p></div>
+      <div class="field hidden" id="vecColField"><label>颜色层数 <span id="vecColVal">6</span></label>
+        <input type="range" id="vecCol" min="2" max="12" value="6"></div>
+      <div class="field"><label>平滑 <span id="vecSmVal">1</span></label>
+        <input type="range" id="vecSm" min="0" max="4" step="1" value="1"></div>
+      <div class="field"><label>简化程度 <span id="vecSimVal">1.5</span></label>
+        <input type="range" id="vecSim" min="0" max="6" step="0.5" value="1.5">
+        <p class="hint">越大节点越少、文件越小，细节也越少。</p></div>
+      <div class="field"><label>去小杂点（像素） <span id="vecMinVal">24</span></label>
+        <input type="range" id="vecMin" min="0" max="400" step="4" value="24"></div>
+      <label class="switchline"><input type="checkbox" id="vecInvert"> 反转（深底浅字）</label>
+      <label class="switchline"><input type="checkbox" id="vecBg" checked> 保留白色背景</label>
+      <div class="actions"><button class="btn btn-acc" id="vecSvg" disabled>下载 SVG</button>
+      <button class="btn" id="vecPng" disabled>下载 PNG</button></div>
+      <p class="ad-note" id="vecMeta"></p>
+    </div>
+    <div class="stage"><h4>矢量预览 <span id="vecStageMeta"></span></h4>
+      <div class="drop" data-drop="vecInput"><b>拖拽图片到这里，或点击选择</b><span>Logo、线稿、黑白字牌效果最好</span></div>
+      <input type="file" id="vecInput" accept="image/*" hidden>
+      <div class="ad-svgbox hidden" id="vecBox" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 图文分层 -->
+<section class="tool-view" data-tool="layers">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>图文分层</h2><p>识别图片文字成可编辑文字层，背景单独保留，改字导出</p></div></div>
+  <div class="work">
+    <div class="panel"><h4>文字层</h4>
+      <div class="actions" style="margin-top:0"><button class="btn btn-acc" id="layOcr" disabled>识别文字</button>
+      <button class="btn" id="layAdd">＋ 添加文字层</button></div>
+      <p class="ad-note" id="layStatus">上传图片后点「识别文字」。首次识别需联网下载中文识别模型，图片不上传。</p>
+      <div id="layList" style="margin-top:12px"></div>
+      <div class="actions"><button class="btn btn-acc" id="layDownload" disabled>导出合成图 PNG</button></div>
+    </div>
+    <div class="stage"><h4>合成预览 <span id="layMeta"></span></h4>
+      <div class="drop" data-drop="layInput"><b>拖拽图片到这里，或点击选择</b><span>海报、招牌、宣传单上的文字都能分层</span></div>
+      <input type="file" id="layInput" accept="image/*" hidden>
+      <div class="canvas-box hidden" id="layBox" style="margin-top:16px"><canvas id="layCanvas"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 透视校正 -->
+<section class="tool-view" data-tool="perspective">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>拍照拉正 · 转平面图</h2><p>拖动四角对准招牌/海报边缘，把斜拍照片校正成平面图</p></div></div>
+  <div class="work">
+    <div class="panel"><h4>校正设置</h4>
+      <p class="ad-note">把 1~4 号圆点拖到招牌或海报的四个角（左上、右上、右下、左下），右侧自动生成拉正后的平面图，可再去转矢量或改字。</p>
+      <div class="field"><label>输出宽度</label>
+        <select class="input" id="perW"><option value="0">自动（按边长）</option><option value="1080">1080 px</option><option value="1600" selected>1600 px</option><option value="2400">2400 px</option></select></div>
+      <div class="actions"><button class="btn" id="perReset" disabled>重置四角</button>
+      <button class="btn btn-acc" id="perDownload" disabled>下载平面图 PNG</button></div>
+      <p class="ad-note" id="perMeta"></p>
+    </div>
+    <div class="stage"><h4>四角定位</h4>
+      <div class="drop" data-drop="perInput"><b>拖拽照片到这里，或点击选择</b><span>斜拍的招牌、门头、海报、文件</span></div>
+      <input type="file" id="perInput" accept="image/*" hidden>
+      <div class="ad-persp hidden" id="perStage" style="margin-top:16px">
+        <img id="perImg" alt="待校正照片">
+        <svg id="perSvg" preserveAspectRatio="none"><polygon id="perPoly" fill="rgba(193,247,90,.15)" stroke="#c1f75a" stroke-width="2"/></svg>
+      </div>
+      <h4 style="margin-top:20px">拉正结果</h4>
+      <div class="canvas-box hidden" id="perBox"><canvas id="perCanvas"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 快速询价 -->
+<section class="tool-view" data-tool="quote">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>快速询价 · 报价单</h2><p>填尺寸材质数量，本地算价生成报价单图片发客户</p></div></div>
+  <div class="work">
+    <div class="panel"><h4>询价信息</h4>
+      <div class="row2">
+        <div class="field"><label>我的店名</label><input class="input" id="qShop" value="千幕广告"></div>
+        <div class="field"><label>客户</label><input class="input" id="qClient" placeholder="客户名称"></div>
+      </div>
+      <div class="field"><label>项目名称</label><input class="input" id="qItem" value="门头招牌"></div>
+      <div class="field"><label>材质</label><select class="input" id="qMat">
+        <option value="喷绘布|45">喷绘布（45 元/㎡）</option>
+        <option value="写真背胶|65">写真背胶（65 元/㎡）</option>
+        <option value="KT板|85">KT板（85 元/㎡）</option>
+        <option value="亚克力字|380" selected>亚克力字（380 元/㎡）</option>
+        <option value="不锈钢字|650">不锈钢字（650 元/㎡）</option>
+        <option value="发光字|880">发光字（880 元/㎡）</option>
+        <option value="铝塑板底板|260">铝塑板底板（260 元/㎡）</option>
+        <option value="自定义|0">自定义单价</option>
+      </select></div>
+      <div class="row2">
+        <div class="field"><label>宽（cm）</label><input class="input" id="qW" type="number" min="1" value="300"></div>
+        <div class="field"><label>高（cm）</label><input class="input" id="qH" type="number" min="1" value="80"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>数量</label><input class="input" id="qQty" type="number" min="1" value="1"></div>
+        <div class="field"><label>单价（元/㎡）</label><input class="input" id="qPrice" type="number" min="0" value="380"></div>
+      </div>
+      <div class="field"><label>附加费用</label>
+        <label class="switchline"><input type="checkbox" id="qInstall" checked> 安装费 <input class="input" id="qInstallFee" type="number" value="300" style="width:110px"> 元</label>
+        <label class="switchline"><input type="checkbox" id="qDesign"> 设计费 <input class="input" id="qDesignFee" type="number" value="200" style="width:110px"> 元</label>
+        <label class="switchline"><input type="checkbox" id="qShip"> 运费 <input class="input" id="qShipFee" type="number" value="80" style="width:110px"> 元</label>
+      </div>
+      <div class="row2">
+        <div class="field"><label>优惠（元）</label><input class="input" id="qOff" type="number" min="0" value="0"></div>
+        <div class="field"><label>有效期（天）</label><input class="input" id="qDays" type="number" min="1" value="7"></div>
+      </div>
+      <div class="field"><label>备注</label><input class="input" id="qNote" placeholder="如：含一年质保，工期 5 天"></div>
+      <div class="actions"><button class="btn btn-acc" id="qDownload">导出报价单图片</button>
+      <button class="btn" id="qCopy">复制报价文字</button></div>
+    </div>
+    <div class="stage"><h4>报价预览 <span class="ad-total" id="qTotal"></span></h4>
+      <div id="qPreview"></div>
+      <div class="canvas-box" style="margin-top:16px"><canvas id="qCanvas" width="1080" height="1350"></canvas></div>
+    </div>
+  </div>
+</section>
+<style>
+.ai-guide{border:1px solid var(--line);border-radius:var(--r-m);padding:16px;margin-bottom:16px;line-height:1.7;font-size:13.5px}
+.ai-guide h4{margin:0 0 8px} .ai-guide ol{margin:8px 0;padding-left:20px} .ai-guide a{color:var(--acc)}
+.ai-result{min-height:220px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-m);padding:12px;text-align:center}
+.ai-result img{max-width:100%;max-height:65vh;border-radius:8px;display:block}
+.ai-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:aispin .8s linear infinite;margin:0 auto 10px}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.ai-presets{display:flex;flex-wrap:wrap;gap:8px} .ai-presets button{min-height:40px}
+</style>
+
+<!-- AI 设置 -->
+<section class="tool-view" data-tool="aisetup">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>AI 设置</h2><p>填写自己的 Key，开启 AI 快设计、拍照出设计、精修重绘</p></div></div>
+  <div class="work">
+    <div class="panel"><h4>平台与 Key</h4>
+      <div class="field"><label>使用平台</label><div class="seg" id="aiProvider">
+        <button data-v="ark" class="on">火山方舟</button><button data-v="bailian">阿里百炼</button></div></div>
+      <div class="field"><label>火山方舟 API Key</label>
+        <input class="input" id="aiArkKey" type="password" autocomplete="off" placeholder="粘贴方舟 API Key">
+        <p class="hint">Seedream 模型，约 0.13 元/张起。获取：<a href="https://ark.volcengine.com/region:cn-beijing/apikey" target="_blank" rel="noopener" style="color:var(--acc)">方舟 API Key 页面</a></p></div>
+      <div class="field"><label>阿里百炼 API Key</label>
+        <input class="input" id="aiBailianKey" type="password" autocomplete="off" placeholder="粘贴百炼 API Key（sk- 开头）">
+        <p class="hint">万相 2.7 模型，约 0.20 元/张。获取：<a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener" style="color:var(--acc)">百炼控制台</a></p></div>
+      <div class="actions"><button class="btn btn-acc" id="aiSave">保存设置</button>
+      <button class="btn" id="aiClear">清除 Key</button></div>
+      <p class="ad-note" id="aiSetupStatus"></p>
+    </div>
+    <div class="stage"><h4>开通指引</h4><div class="ai-guide hidden" data-ai-guide>
+      <h4>先填自己的 Key 才能用</h4>
+      <p>AI 工具用你自己的平台账户计费（约 1 毛多一张），Key 只存在你这台设备的浏览器里，不上传千幕。</p>
+      <ol>
+        <li>打开 <a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟控制台</a>，注册并实名认证</li>
+        <li>开通 Doubao-Seedream 图片生成模型，支付宝/微信充值几十元</li>
+        <li>在 <a href="https://ark.volcengine.com/region:cn-beijing/apikey" target="_blank" rel="noopener">API Key 页面</a> 创建 Key 并复制</li>
+        <li>回到千幕「AI 设置」粘贴保存，就能生成了</li>
+      </ol>
+      <p>也可以用阿里百炼（<a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">bailian.console.aliyun.com</a>）的 Key，在 AI 设置里切换平台。</p>
+      <div class="actions"><button class="btn btn-acc" data-open="aisetup">去 AI 设置填 Key</button></div>
+    </div>
+      <p class="ad-note">Key 只保存在这台设备的浏览器（localStorage），生成请求从你的浏览器直达平台，千幕看不到你的 Key，也不收任何费用。换设备需要重新填写。不要把 Key 发给别人。</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI 快设计 -->
+<section class="tool-view" data-tool="aiposter">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>AI 快设计</h2><p>一句话生成门头、海报、文化墙设计图</p></div></div>
+  <div class="ai-guide hidden" data-ai-guide>
+      <h4>先填自己的 Key 才能用</h4>
+      <p>AI 工具用你自己的平台账户计费（约 1 毛多一张），Key 只存在你这台设备的浏览器里，不上传千幕。</p>
+      <ol>
+        <li>打开 <a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟控制台</a>，注册并实名认证</li>
+        <li>开通 Doubao-Seedream 图片生成模型，支付宝/微信充值几十元</li>
+        <li>在 <a href="https://ark.volcengine.com/region:cn-beijing/apikey" target="_blank" rel="noopener">API Key 页面</a> 创建 Key 并复制</li>
+        <li>回到千幕「AI 设置」粘贴保存，就能生成了</li>
+      </ol>
+      <p>也可以用阿里百炼（<a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">bailian.console.aliyun.com</a>）的 Key，在 AI 设置里切换平台。</p>
+      <div class="actions"><button class="btn btn-acc" data-open="aisetup">去 AI 设置填 Key</button></div>
+    </div>
+  <div class="work">
+    <div class="panel"><h4>设计需求</h4>
+      <div class="field"><label>风格预设</label><div class="ai-presets" id="apPresets">
+        <button class="btn" data-preset="storefront">门头招牌</button>
+        <button class="btn" data-preset="poster">宣传海报</button>
+        <button class="btn" data-preset="wall">文化墙</button>
+        <button class="btn" data-preset="menu">菜单价目表</button>
+      </div></div>
+      <div class="field"><label>描述你的设计</label>
+        <textarea class="input" id="apPrompt" rows="5" placeholder="如：奶茶店门头招牌，店名「茶语时光」，清新绿色，带奶茶杯图案，现代简约"></textarea>
+        <p class="hint">写清店名/标题文字、行业、颜色和风格，文字越具体出图越准。</p></div>
+      <div class="field"><label>尺寸</label><select class="input" id="apSize">
+        <option value="2560x1440">横版 16:9（门头/横幅）</option>
+        <option value="2048x2048">方图 1:1</option>
+        <option value="1440x2560">竖版 9:16（海报/展架）</option>
+        <option value="3200x1200">长图（门头招牌）</option>
+      </select></div>
+      <div class="actions"><button class="btn btn-acc" id="apGo">生成设计图</button></div>
+    </div>
+    <div class="stage"><h4>生成结果</h4>
+      <div class="ai-result" id="apResult"><p class="hint">生成结果会显示在这里，一般需要 10–60 秒。</p></div>
+      <div class="actions hidden" id="apActs">
+        <button class="btn btn-acc" id="apDownload">下载图片</button>
+        <button class="btn" id="apAgain">再生成一张</button>
+      </div>
+      <p class="ad-note" id="apStatus"></p>
+    </div>
+  </div>
+</section>
+
+<!-- AI 拍照出设计 -->
+<section class="tool-view" data-tool="aiphoto">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>AI 拍照出设计</h2><p>上传现场照片，AI 按描述生成设计效果图</p></div></div>
+  <div class="ai-guide hidden" data-ai-guide>
+      <h4>先填自己的 Key 才能用</h4>
+      <p>AI 工具用你自己的平台账户计费（约 1 毛多一张），Key 只存在你这台设备的浏览器里，不上传千幕。</p>
+      <ol>
+        <li>打开 <a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟控制台</a>，注册并实名认证</li>
+        <li>开通 Doubao-Seedream 图片生成模型，支付宝/微信充值几十元</li>
+        <li>在 <a href="https://ark.volcengine.com/region:cn-beijing/apikey" target="_blank" rel="noopener">API Key 页面</a> 创建 Key 并复制</li>
+        <li>回到千幕「AI 设置」粘贴保存，就能生成了</li>
+      </ol>
+      <p>也可以用阿里百炼（<a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">bailian.console.aliyun.com</a>）的 Key，在 AI 设置里切换平台。</p>
+      <div class="actions"><button class="btn btn-acc" data-open="aisetup">去 AI 设置填 Key</button></div>
+    </div>
+  <div class="work">
+    <div class="panel"><h4>照片与需求</h4>
+      <div class="drop" data-drop="aphInput"><b>拖拽照片到这里，或点击选择</b><span>门头现场、墙面、店面都可以</span></div>
+      <input type="file" id="aphInput" accept="image/*" hidden>
+      <div class="field" style="margin-top:16px"><label>想改成什么样</label>
+        <textarea class="input" id="aphPrompt" rows="4" placeholder="如：把门头换成深灰色铝塑板底板，白色发光字「老街面馆」，加上暖色灯光，夜晚效果"></textarea></div>
+      <div class="actions"><button class="btn btn-acc" id="aphGo" disabled>生成效果图</button></div>
+    </div>
+    <div class="stage"><h4>生成结果</h4>
+      <div class="ai-result" id="aphResult"><p class="hint">生成结果会显示在这里，一般需要 10–60 秒。</p></div>
+      <div class="actions hidden" id="aphActs">
+        <button class="btn btn-acc" id="aphDownload">下载图片</button>
+        <button class="btn" id="aphAgain">再生成一张</button>
+      </div>
+      <p class="ad-note" id="aphStatus"></p>
+    </div>
+  </div>
+</section>
+
+<!-- AI 精修重绘 -->
+<section class="tool-view" data-tool="airetouch">
+  <button class="back-btn" data-back>← 返回</button>
+  <div class="tool-head"><span class="tool-ico" data-ico></span><div><h2>AI 精修重绘</h2><p>大模型重绘商品图：纯白底、去灰通透、质感拉满</p></div></div>
+  <div class="ai-guide hidden" data-ai-guide>
+      <h4>先填自己的 Key 才能用</h4>
+      <p>AI 工具用你自己的平台账户计费（约 1 毛多一张），Key 只存在你这台设备的浏览器里，不上传千幕。</p>
+      <ol>
+        <li>打开 <a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟控制台</a>，注册并实名认证</li>
+        <li>开通 Doubao-Seedream 图片生成模型，支付宝/微信充值几十元</li>
+        <li>在 <a href="https://ark.volcengine.com/region:cn-beijing/apikey" target="_blank" rel="noopener">API Key 页面</a> 创建 Key 并复制</li>
+        <li>回到千幕「AI 设置」粘贴保存，就能生成了</li>
+      </ol>
+      <p>也可以用阿里百炼（<a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">bailian.console.aliyun.com</a>）的 Key，在 AI 设置里切换平台。</p>
+      <div class="actions"><button class="btn btn-acc" data-open="aisetup">去 AI 设置填 Key</button></div>
+    </div>
+  <div class="work">
+    <div class="panel"><h4>商品图</h4>
+      <div class="drop" data-drop="arInput"><b>拖拽商品图到这里，或点击选择</b><span>实拍图即可，背景杂乱也没关系</span></div>
+      <input type="file" id="arInput" accept="image/*" hidden>
+      <div class="field" style="margin-top:16px"><label>精修要求（可改）</label>
+        <textarea class="input" id="arPrompt" rows="4">专业产品精修：保持产品本身形状、颜色和文字不变，换成纯白背景，去除台面杂物和污渍，主体去灰、通透、有质感，边缘干净，柔和落地阴影，电商主图效果</textarea></div>
+      <div class="actions"><button class="btn btn-acc" id="arGo" disabled>AI 精修重绘</button></div>
+      <p class="hint">重绘会重新生成画面，产品细节可能有细微变化，重要文字请核对后再用。</p>
+    </div>
+    <div class="stage"><h4>精修结果</h4>
+      <div class="ai-result" id="arResult"><p class="hint">生成结果会显示在这里，一般需要 10–60 秒。</p></div>
+      <div class="actions hidden" id="arActs">
+        <button class="btn btn-acc" id="arDownload">下载图片</button>
+        <button class="btn" id="arAgain">再生成一张</button>
+      </div>
+      <p class="ad-note" id="arStatus"></p>
+    </div>
+  </div>
+</section>
+
 
 </div>
 
@@ -1038,6 +1345,10 @@ const ICONS={
  brush:'<path d="M14 5c2 0 5 3 5 5 0 4-6 4-8 6l-2 5-5-2 5-2c2-2 1-8 5-12z"/><path d="M9 15c-2 1-3 3-3 6"/>',
  calli:'<path d="M5 20c6-1 12-7 13-15l1-2-2 1C9 5 4 12 3 19z"/><path d="M5 20c-1 1-2 1-2 1s0-1 1-2"/>',
  similar:'<rect x="3" y="5" width="13" height="13" rx="2"/><path d="M8 5V3h13v13h-2"/><circle cx="8" cy="10" r="1.6"/><path d="m3 16 4-4 3 3 2-2 4 4"/>',
+ vector:'<path d="M4 20 20 4M4 20v-6M4 20h6M20 4v6M20 4h-6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+ perspective:'<path d="M3 7 17 3l4 14-14 4z"/><path d="M7 21v-8h10"/>',
+ quote:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
  product:'<path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>'
 };
 function iconSvg(name,color){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[name]||ICONS.ai)+"</svg>";}
@@ -1057,7 +1368,15 @@ const TOOLS=[
  {id:"gradient",name:"渐变色生成器",cat:"color",desc:"调出好看的渐变，复制 CSS 或导出成图",icon:"gradient"},
  {id:"poster",name:"文字海报 · 字标",cat:"create",desc:"五套模板改字出图，高清导出",icon:"poster"},
  {id:"qrcode",name:"二维码生成",cat:"util",desc:"链接文字生成二维码，自定义颜色高清导出",icon:"qrcode"},
- {id:"prompt",name:"AI 提示词拼装",cat:"create",desc:"选风格词拼中英文提示词，粘到任意绘图 AI",icon:"prompt"}
+ {id:"prompt",name:"AI 提示词拼装",cat:"create",desc:"选风格词拼中英文提示词，粘到任意绘图 AI",icon:"prompt"},
+ {id:"vector",name:"转矢量",cat:"ad",desc:"图片描摹成 SVG，Logo 线稿适合雕刻放大",icon:"vector"},
+ {id:"layers",name:"图文分层",cat:"ad",desc:"识别文字成可编辑层，背景保留改字导出",icon:"layers"},
+ {id:"perspective",name:"拍照拉正 · 转平面图",cat:"ad",desc:"四角校正斜拍招牌海报，生成平面图",icon:"perspective"},
+ {id:"quote",name:"快速询价 · 报价单",cat:"ad",desc:"尺寸材质算价，生成报价单图片发客户",icon:"quote"},
+ {id:"aiposter",name:"AI 快设计",cat:"ai",desc:"一句话生成门头、海报、文化墙设计图",icon:"ai"},
+ {id:"aiphoto",name:"AI 拍照出设计",cat:"ai",desc:"拍现场照片，AI 按描述生成设计效果",icon:"similar"},
+ {id:"airetouch",name:"AI 精修重绘",cat:"ai",desc:"大模型重绘商品图，纯白底去灰通透",icon:"product"},
+ {id:"aisetup",name:"AI 设置",cat:"ai",desc:"填写自己的方舟/百炼 Key，开启 AI 工具",icon:"quote"}
 ];
 const artKeys=['cutout','product','upscale','textedit','compress','resize','palette','poster'];
 const names={resize:'修改尺寸',palette:'图片取色',poster:'文字海报',upscale:'高清放大',gradient:'渐变生成',qrcode:'二维码',prompt:'提示词拼装'};
@@ -1110,8 +1429,8 @@ $('#galleryTabs').onclick=e=>{if(e.target.matches('button')){galleryCat=e.target
 $('#shuffle').onclick=()=>{turn++;drawGallery()};
 let lastWidth=innerWidth;
 window.addEventListener('resize',debounce(()=>{if(innerWidth!==lastWidth){lastWidth=innerWidth;drawGallery()}},170));
-const filters={'全部':'','图片处理':'img','色彩':'color','创作':'create','效率':'util'};
-function matchTool(t,q){return (t.name+t.desc+label(t.id)+t.id+({resize:'格式转换像素印刷a3a4b5',cutout:'去底透明背景',compress:'缩小体积',qrcode:'wifi',textedit:'修改文字去字'}[t.id]||'')).toLowerCase().includes(q.trim().toLowerCase())}
+const filters={'全部':'','AI大模型':'ai','图片处理':'img','广告行业':'ad','色彩':'color','创作':'create','效率':'util'};
+function matchTool(t,q){return (t.name+t.desc+label(t.id)+t.id+({resize:'格式转换像素印刷a3a4b5',cutout:'去底透明背景',compress:'缩小体积',qrcode:'wifi',textedit:'修改文字去字',vector:'svg矢量描摹雕刻logo',layers:'ocr识别分层改字',perspective:'透视校正平面招牌门头',quote:'报价询价算价'}[t.id]||'')).toLowerCase().includes(q.trim().toLowerCase())}
 function favoriteBtn(id){
  const has=favorites.includes(id),action=has?'取消收藏':'收藏工具';
  return '<button class="star '+(has?'marked':'')+'" aria-label="'+action+'" aria-pressed="'+has+'" title="'+action+'" data-star="'+id+'">'+ui('heart')+'</button>';
@@ -3078,6 +3397,501 @@ function restoreControls(){
  const quality=()=>{$('#rsQ').closest('.field').classList.toggle('hidden',rsFmt.get()==='image/png')};
  $('#rsFmt').addEventListener('click',quality);quality();
 }
+/* ================= 广告行业工具 ================= */
+function adCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function adFit(img,max){const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+ return{w:Math.max(1,Math.round(img.naturalWidth*s)),h:Math.max(1,Math.round(img.naturalHeight*s))}}
+
+/* ---- 转矢量：marching squares 描摹 ---- */
+let vecImg=null,vecSvgText='',vecName='vector';
+const vecMode=seg('vecMode',v=>{$('#vecThField').classList.toggle('hidden',v!=='bw');
+ $('#vecColField').classList.toggle('hidden',v!=='color');vecTrace()});
+[['vecTh','vecThVal'],['vecCol','vecColVal'],['vecSm','vecSmVal'],['vecSim','vecSimVal'],['vecMin','vecMinVal']]
+ .forEach(([a,b])=>$('#'+a).addEventListener('input',e=>{$('#'+b).textContent=e.target.value;vecTrace()}));
+['vecInvert','vecBg'].forEach(id=>$('#'+id).addEventListener('change',()=>vecTrace()));
+bindImage($('#vecInput'),async e=>{const it=await loadFile(e.target.files[0]);
+ vecImg=it.img;vecName=baseName(it.file.name);vecTrace()});
+function vecSimplify(pts,tol){
+ if(pts.length<4||tol<=0)return pts;
+ // 闭合路径先在最远点切开，避免简化把整圈压没
+ if(pts[0][0]===pts[pts.length-1][0]&&pts[0][1]===pts[pts.length-1][1]){
+  let far=0,fd=-1;pts.forEach((q,i)=>{const d=(q[0]-pts[0][0])**2+(q[1]-pts[0][1])**2;
+   if(d>fd){fd=d;far=i}});
+  if(far>1&&far<pts.length-2){
+   const a=vecSimplify(pts.slice(0,far+1),tol),b=vecSimplify(pts.slice(far),tol);
+   return a.concat(b.slice(1))}}
+ const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;
+ const stack=[[0,pts.length-1]];
+ while(stack.length){const[a,b]=stack.pop();let dmax=0,idx=-1;
+  const[x1,y1]=pts[a],[x2,y2]=pts[b],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
+  for(let i=a+1;i<b;i++){const d=Math.abs((pts[i][0]-x1)*dy-(pts[i][1]-y1)*dx)/len;
+   if(d>dmax){dmax=d;idx=i}}
+  if(dmax>tol&&idx>0){keep[idx]=1;stack.push([a,idx],[idx,b])}}
+ return pts.filter((_,i)=>keep[i])}
+function vecContours(mask,w,h,minArea){
+ // marching squares 线段
+ const segs=[];
+ const P=(x,y)=>[x,y];
+ for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+  const a=mask[y*w+x],b=mask[y*w+x+1],c=mask[(y+1)*w+x+1],d=mask[(y+1)*w+x];
+  const idx=(a?8:0)|(b?4:0)|(c?2:0)|(d?1:0);
+  if(idx===0||idx===15)continue;
+  const T=P(x+.5,y),R=P(x+1,y+.5),B=P(x+.5,y+1),L=P(x,y+.5);
+  const table={1:[[L,B]],2:[[B,R]],3:[[L,R]],4:[[T,R]],5:[[T,L],[B,R]],6:[[T,B]],7:[[T,L]],
+   8:[[T,L]],9:[[T,B]],10:[[T,R],[L,B]],11:[[T,R]],12:[[L,R]],13:[[B,R]],14:[[L,B]]};
+  (table[idx]||[]).forEach(s=>segs.push(s));
+ }
+ // 串联线段成闭合路径
+ const key=p=>p[0]+','+p[1];
+ const map=new Map();
+ segs.forEach((s,i)=>{s.forEach(p=>{const k=key(p);if(!map.has(k))map.set(k,[]);map.get(k).push(i)})});
+ const used=new Uint8Array(segs.length),paths=[];
+ for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;
+  let path=[segs[i][0],segs[i][1]];
+  for(let guard=0;guard<segs.length+2;guard++){
+   const end=path[path.length-1],cands=map.get(key(end))||[];
+   let nxt=-1;for(const j of cands)if(!used[j]){nxt=j;break}
+   if(nxt<0)break;used[nxt]=1;const s=segs[nxt];
+   path.push(key(s[0])===key(end)?s[1]:s[0]);
+   if(key(path[path.length-1])===key(path[0]))break;
+  }
+  // 面积过滤
+  let area=0;for(let j=0;j<path.length-1;j++)area+=path[j][0]*path[j+1][1]-path[j+1][0]*path[j][1];
+  if(Math.abs(area/2)>=minArea&&path.length>3)paths.push(path);
+ }
+ return paths}
+function vecPathD(paths,tol){
+ return paths.map(p=>{const s=vecSimplify(p,tol);
+  return 'M'+s.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'}).join('')}
+const vecTrace=debounce(()=>{
+ if(!vecImg)return;
+ const{w,h}=adFit(vecImg,900),c=adCanvas(w,h),ctx=c.getContext('2d',{willReadFrequently:true});
+ const sm=+$('#vecSm').value;
+ ctx.filter=sm?`blur(${sm}px)`:'none';ctx.drawImage(vecImg,0,0,w,h);ctx.filter='none';
+ const data=ctx.getImageData(0,0,w,h).data,tol=+$('#vecSim').value,minA=+$('#vecMin').value;
+ let layers=[],nodes=0;
+ if(vecMode.get()==='bw'){
+  const th=+$('#vecTh').value,inv=$('#vecInvert').checked,mask=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++){const g=.299*data[i*4]+.587*data[i*4+1]+.114*data[i*4+2];
+   const a=data[i*4+3]/255;mask[i]=((g<th)!==inv&&a>.1)?1:0}
+  const paths=vecContours(mask,w,h,minA);nodes=paths.reduce((n,p)=>n+p.length,0);
+  layers=[{d:vecPathD(paths,tol),fill:'#111111'}];
+ }else{
+  const K=+$('#vecCol').value;
+  // 直方图量化取主色
+  const hist=new Map();
+  for(let i=0;i<w*h;i+=2){if(data[i*4+3]<128)continue;
+   const k=((data[i*4]>>4)<<8)|((data[i*4+1]>>4)<<4)|(data[i*4+2]>>4);
+   const e=hist.get(k)||{n:0,r:0,g:0,b:0};e.n++;e.r+=data[i*4];e.g+=data[i*4+1];e.b+=data[i*4+2];hist.set(k,e)}
+  const centers=[...hist.values()].sort((a,b)=>b.n-a.n).slice(0,K)
+   .map(e=>[e.r/e.n,e.g/e.n,e.b/e.n]);
+  const masks=centers.map(()=>new Uint8Array(w*h));
+  for(let i=0;i<w*h;i++){if(data[i*4+3]<128)continue;let best=0,bd=1e12;
+   centers.forEach((cc,j)=>{const d=(data[i*4]-cc[0])**2+(data[i*4+1]-cc[1])**2+(data[i*4+2]-cc[2])**2;
+    if(d<bd){bd=d;best=j}});masks[best][i]=1}
+  // 大面积层先画（背景在下）
+  const order=centers.map((cc,j)=>({cc,j,n:masks[j].reduce((a,b)=>a+b,0)})).sort((a,b)=>b.n-a.n);
+  layers=order.map(({cc,j})=>{const paths=vecContours(masks[j],w,h,minA);
+   nodes+=paths.reduce((n,p)=>n+p.length,0);
+   return{d:vecPathD(paths,tol),
+    fill:'#'+cc.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}})
+   .filter(l=>l.d);
+ }
+ const bg=$('#vecBg').checked?`<rect width="${w}" height="${h}" fill="#ffffff"/>`:'';
+ vecSvgText=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${bg}`+
+  layers.map(l=>`<path d="${l.d}" fill="${l.fill}" fill-rule="evenodd"/>`).join('')+'</svg>';
+ $('#vecBox').innerHTML=vecSvgText;$('#vecBox').classList.remove('hidden');
+ $('#vecSvg').disabled=$('#vecPng').disabled=false;
+ const kb=(new Blob([vecSvgText]).size/1024).toFixed(1);
+ $('#vecMeta').textContent=`SVG ${kb} KB · ${layers.length} 层`;
+ $('#vecStageMeta').textContent=`${w}×${h}`;
+},180);
+$('#vecSvg').onclick=()=>{if(vecSvgText)saveExport(new Blob([vecSvgText],{type:'image/svg+xml'}),vecName+'-千幕矢量.svg')};
+$('#vecPng').onclick=async()=>{if(!vecSvgText)return;
+ const img=new Image(),url=URL.createObjectURL(new Blob([vecSvgText],{type:'image/svg+xml'}));
+ await new Promise(r=>{img.onload=r;img.src=url});
+ const c=adCanvas(img.naturalWidth*2,img.naturalHeight*2);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ saveExport(await canvasBlob(c,'image/png'),vecName+'-千幕矢量.png')};
+
+/* ---- 图文分层：OCR 文字层 + 背景层 ---- */
+let layImg=null,layName='layers',layItems=[],layBg=null;
+bindImage($('#layInput'),async e=>{const it=await loadFile(e.target.files[0]);
+ layImg=it.img;layName=baseName(it.file.name);layItems=[];layBg=null;
+ $('#layOcr').disabled=$('#layDownload').disabled=false;
+ $('#layStatus').textContent='已载入图片，点「识别文字」生成文字层，或手动添加。';
+ layRender()});
+function layMakeBg(){
+ const w=layImg.naturalWidth,h=layImg.naturalHeight;
+ layBg=adCanvas(w,h);const ctx=layBg.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(layImg,0,0);
+ // 文字区域用周边采样色填充（背景层去字）
+ layItems.forEach(t=>{const x=Math.max(0,t.x-4),y=Math.max(0,t.y-4),
+  bw=Math.min(w-x,t.w+8),bh=Math.min(h-y,t.h+8);
+  // 采样框外一圈平均色
+  let r=0,g=0,b=0,n=0;const ring=6;
+  const sx=Math.max(0,x-ring),sy=Math.max(0,y-ring),
+   sw=Math.min(w-sx,bw+ring*2),sh=Math.min(h-sy,bh+ring*2);
+  const d=ctx.getImageData(sx,sy,sw,sh).data;
+  for(let j=0;j<sh;j++)for(let i=0;i<sw;i++){
+   if(i>=ring&&i<ring+bw&&j>=ring&&j<ring+bh)continue;
+   const o=(j*sw+i)*4;r+=d[o];g+=d[o+1];b+=d[o+2];n++}
+  ctx.fillStyle=n?`rgb(${r/n|0},${g/n|0},${b/n|0})`:'#fff';
+  ctx.fillRect(x,y,bw,bh)});
+}
+function layRender(){
+ if(!layImg)return;
+ if(!layBg)layMakeBg();
+ const c=$('#layCanvas');c.width=layImg.naturalWidth;c.height=layImg.naturalHeight;
+ const ctx=c.getContext('2d');ctx.drawImage(layBg,0,0);
+ layItems.forEach(t=>{ctx.fillStyle=t.color;ctx.textBaseline='top';
+  ctx.font=`700 ${t.size}px "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif`;
+  ctx.fillText(t.text,t.x,t.y)});
+ $('#layBox').classList.remove('hidden');
+ $('#layMeta').textContent=`${c.width}×${c.height} · ${layItems.length} 个文字层`;
+ $('#layList').innerHTML=layItems.map((t,i)=>
+  `<div class="ad-layer-row"><input class="input" data-lay="${i}" value="${esc(t.text)}" aria-label="文字层 ${i+1}">
+   <span><input type="color" data-layc="${i}" value="${t.color}" aria-label="文字颜色">
+   <button class="icon-btn" data-layd="${i}" title="删除文字层" aria-label="删除文字层">✕</button></span></div>`).join('')
+  ||'<p class="ad-note">还没有文字层。</p>';
+ $$('#layList [data-lay]').forEach(el=>el.oninput=()=>{layItems[+el.dataset.lay].text=el.value;layRenderSoft()});
+ $$('#layList [data-layc]').forEach(el=>el.oninput=()=>{layItems[+el.dataset.layc].color=el.value;layRenderSoft()});
+ $$('#layList [data-layd]').forEach(el=>el.onclick=()=>{layItems.splice(+el.dataset.layd,1);layBg=null;layRender()});
+}
+function layRenderSoft(){ // 只重绘画布不重建列表（保输入焦点）
+ const c=$('#layCanvas'),ctx=c.getContext('2d');ctx.drawImage(layBg,0,0);
+ layItems.forEach(t=>{ctx.fillStyle=t.color;ctx.textBaseline='top';
+  ctx.font=`700 ${t.size}px "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif`;
+  ctx.fillText(t.text,t.x,t.y)})}
+$('#layAdd').onclick=()=>{if(!layImg)return toast('先上传图片');
+ layItems.push({text:'新文字',x:layImg.naturalWidth*.1,y:layImg.naturalHeight*.1,
+  w:200,h:60,size:Math.max(24,layImg.naturalWidth*.05),color:'#111111'});
+ layRender()};
+$('#layDownload').onclick=async()=>{if(!layImg)return;
+ saveExport(await canvasBlob($('#layCanvas'),'image/png'),layName+'-千幕分层.png')};
+function layLoadOcr(){return new Promise((res,rej)=>{
+ if(window.Tesseract)return res();
+ const s=document.createElement('script');
+ s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+ s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
+$('#layOcr').onclick=async()=>{
+ if(!layImg)return;const btn=$('#layOcr');btn.disabled=true;
+ $('#layStatus').textContent='正在加载识别模型…（首次较慢，图片不上传）';
+ try{
+  await layLoadOcr();
+  const{w,h}=adFit(layImg,1600),c=adCanvas(w,h);
+  c.getContext('2d').drawImage(layImg,0,0,w,h);
+  const sx=layImg.naturalWidth/w,sy=layImg.naturalHeight/h;
+  const logger=m=>{if(m.status==='recognizing text')
+    $('#layStatus').textContent='识别中 '+Math.round(m.progress*100)+'%'};
+  const{data}=await Tesseract.recognize(c,'chi_sim+eng',{logger});
+  let lines=(data.lines||[]).filter(l=>l.text.trim()&&l.confidence>35);
+  // 反色再识别一遍，补白字深底标题
+  try{const ic=adCanvas(w,h),ictx=ic.getContext('2d');
+   ictx.filter='invert(1)';ictx.drawImage(c,0,0);ictx.filter='none';
+   const{data:d2}=await Tesseract.recognize(ic,'chi_sim+eng',{logger});
+   (d2.lines||[]).filter(l=>l.text.trim()&&l.confidence>35).forEach(l=>{
+    const dup=lines.some(o=>Math.abs(o.bbox.x0-l.bbox.x0)<24&&Math.abs(o.bbox.y0-l.bbox.y0)<24);
+    if(!dup)lines.push(l)});
+   lines.sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0);
+  }catch(_){}
+  layItems=lines.map(l=>{const b=l.bbox;
+   return{text:l.text.replace(/\s+/g,' ').trim(),x:b.x0*sx,y:b.y0*sy,
+    w:(b.x1-b.x0)*sx,h:(b.y1-b.y0)*sy,
+    size:Math.max(12,(b.y1-b.y0)*sy*.92),color:'#111111'}});
+  layBg=null;layRender();
+  $('#layStatus').textContent=layItems.length
+   ?`识别到 ${layItems.length} 行文字，已生成文字层，可在左侧改字。`
+   :'没识别到文字，可手动添加文字层。';
+ }catch(err){console.error(err);
+  $('#layStatus').textContent='识别模型加载失败（需联网），可手动添加文字层改字。'}
+ btn.disabled=false};
+
+/* ---- 透视校正 ---- */
+let perImgEl=null,perName='perspective',perPts=[[.08,.08],[.92,.08],[.92,.92],[.08,.92]];
+bindImage($('#perInput'),async e=>{const it=await loadFile(e.target.files[0]);
+ perImgEl=it.img;perName=baseName(it.file.name);
+ $('#perImg').src=it.url;$('#perStage').classList.remove('hidden');
+ $('#perReset').disabled=$('#perDownload').disabled=false;
+ perPts=[[.08,.08],[.92,.08],[.92,.92],[.08,.92]];perDraw()});
+$('#perReset').onclick=()=>{perPts=[[.08,.08],[.92,.08],[.92,.92],[.08,.92]];perDraw()};
+function perDraw(){
+ const stage=$('#perStage');if(!perImgEl)return;
+ stage.querySelectorAll('.ad-pt').forEach(e=>e.remove());
+ const svg=$('#perSvg');svg.setAttribute('viewBox','0 0 100 100');
+ $('#perPoly').setAttribute('points',perPts.map(p=>p[0]*100+','+p[1]*100).join(' '));
+ perPts.forEach((p,i)=>{const d=document.createElement('div');d.className='ad-pt';
+  d.textContent=i+1;d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';
+  d.setAttribute('role','slider');d.setAttribute('aria-label','角点 '+(i+1));
+  d.onpointerdown=ev=>{ev.preventDefault();d.setPointerCapture(ev.pointerId);
+   const move=e2=>{const r=stage.getBoundingClientRect();
+    perPts[i]=[Math.min(1,Math.max(0,(e2.clientX-r.left)/r.width)),
+               Math.min(1,Math.max(0,(e2.clientY-r.top)/r.height))];perDraw()};
+   const up=()=>{d.removeEventListener('pointermove',move);d.removeEventListener('pointerup',up);perWarp()};
+   d.addEventListener('pointermove',move);d.addEventListener('pointerup',up)};
+  stage.appendChild(d)});
+ perWarp();
+}
+function perHomography(src,dst){ // 解 8x8
+ const A=[],b=[];
+ for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];
+  A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+  A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let piv=i;
+  for(let r=i;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[piv][i]))piv=r;
+  [A[i],A[piv]]=[A[piv],A[i]];[b[i],b[piv]]=[b[piv],b[i]];
+  const d=A[i][i]||1e-12;
+  for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/d;
+   for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ return b.map((v,i)=>v/(A[i][i]||1e-12))}
+const perWarp=debounce(()=>{
+ if(!perImgEl)return;
+ const W=perImgEl.naturalWidth,H=perImgEl.naturalHeight;
+ const src=perPts.map(p=>[p[0]*W,p[1]*H]);
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ let ow=Math.round(Math.max(dist(src[0],src[1]),dist(src[3],src[2]))),
+     oh=Math.round(Math.max(dist(src[0],src[3]),dist(src[1],src[2])));
+ const target=+$('#perW').value;
+ if(target){oh=Math.round(oh*target/ow);ow=target}
+ ow=Math.min(3000,Math.max(50,ow));oh=Math.min(3000,Math.max(50,oh));
+ const sc=adCanvas(W,H),sctx=sc.getContext('2d',{willReadFrequently:true});
+ sctx.drawImage(perImgEl,0,0);
+ const sd=sctx.getImageData(0,0,W,H).data;
+ const Hm=perHomography([[0,0],[ow,0],[ow,oh],[0,oh]],src);
+ const out=adCanvas(ow,oh),octx=out.getContext('2d');
+ const od=octx.createImageData(ow,oh),o=od.data;
+ for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){
+  const den=Hm[6]*x+Hm[7]*y+1;
+  const sx=(Hm[0]*x+Hm[1]*y+Hm[2])/den,sy=(Hm[3]*x+Hm[4]*y+Hm[5])/den;
+  const oi=(y*ow+x)*4;
+  if(sx<0||sy<0||sx>=W-1||sy>=H-1){o[oi+3]=0;continue}
+  const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0;
+  for(let ch=0;ch<4;ch++){
+   const p00=sd[(y0*W+x0)*4+ch],p10=sd[(y0*W+x0+1)*4+ch],
+         p01=sd[((y0+1)*W+x0)*4+ch],p11=sd[((y0+1)*W+x0+1)*4+ch];
+   o[oi+ch]=p00*(1-fx)*(1-fy)+p10*fx*(1-fy)+p01*(1-fx)*fy+p11*fx*fy}
+ }
+ octx.putImageData(od,0,0);
+ const c=$('#perCanvas');c.width=ow;c.height=oh;
+ c.getContext('2d').drawImage(out,0,0);
+ $('#perBox').classList.remove('hidden');
+ $('#perMeta').textContent=`平面图 ${ow}×${oh} px`;
+},120);
+$('#perW').addEventListener('change',perWarp);
+$('#perDownload').onclick=async()=>{if(!perImgEl)return;
+ saveExport(await canvasBlob($('#perCanvas'),'image/png'),perName+'-千幕平面图.png')};
+
+/* ---- 快速询价 ---- */
+function qCalc(){
+ const[mat]= $('#qMat').value.split('|');
+ const w=+$('#qW').value||0,h=+$('#qH').value||0,qty=Math.max(1,+$('#qQty').value||1);
+ const price=+$('#qPrice').value||0,area=w*h/10000;
+ const rows=[{name:$('#qItem').value||'项目',spec:`${mat} ${w}×${h}cm`,
+   qty,unit:'㎡',amount:area*price*qty,detail:`${area.toFixed(2)}㎡ × ¥${price} × ${qty}`}];
+ if($('#qInstall').checked)rows.push({name:'安装费',spec:'现场安装',qty:1,unit:'项',amount:+$('#qInstallFee').value||0,detail:''});
+ if($('#qDesign').checked)rows.push({name:'设计费',spec:'方案设计',qty:1,unit:'项',amount:+$('#qDesignFee').value||0,detail:''});
+ if($('#qShip').checked)rows.push({name:'运费',spec:'配送',qty:1,unit:'项',amount:+$('#qShipFee').value||0,detail:''});
+ const sub=rows.reduce((s,r)=>s+r.amount,0),off=+$('#qOff').value||0;
+ return{rows,sub,off,total:Math.max(0,sub-off),area}}
+const qMoney=n=>'¥'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function qRender(){
+ const{rows,sub,off,total}=qCalc();
+ $('#qTotal').textContent=qMoney(total);
+ $('#qPreview').innerHTML='<table class="ad-table"><tr><th>项目</th><th>规格</th><th>金额</th></tr>'+
+  rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.spec)}${r.detail?' · '+esc(r.detail):''}</td><td>${qMoney(r.amount)}</td></tr>`).join('')+
+  (off?`<tr><td>优惠</td><td></td><td>-${qMoney(off)}</td></tr>`:'')+
+  `<tr><td><b>合计</b></td><td></td><td><b>${qMoney(total)}</b></td></tr></table>`;
+ // 报价单图
+ const c=$('#qCanvas'),ctx=c.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle='#111111';ctx.textBaseline='top';
+ const F=s=>`700 ${s}px "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif`;
+ const N=s=>`${s}px "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif`;
+ ctx.font=F(52);ctx.fillText($('#qShop').value||'报价单',72,64);
+ ctx.font=N(30);ctx.fillStyle='#555';
+ const today=new Date(),dateStr=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+ ctx.fillText('报价单 · '+dateStr,72,140);
+ if($('#qClient').value)ctx.fillText('客户：'+$('#qClient').value,72,192);
+ ctx.strokeStyle='#111';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(72,258);ctx.lineTo(1008,258);ctx.stroke();
+ let y=292;ctx.font=F(30);ctx.fillStyle='#111';
+ ctx.fillText('项目',72,y);ctx.fillText('金额',880,y);y+=58;
+ rows.forEach(r=>{ctx.font=F(34);ctx.fillStyle='#111';ctx.fillText(r.name,72,y);
+  ctx.textAlign='right';ctx.fillText(qMoney(r.amount),1008,y);ctx.textAlign='left';y+=48;
+  ctx.font=N(27);ctx.fillStyle='#666';
+  ctx.fillText(r.spec+(r.detail?' · '+r.detail:''),72,y);y+=62});
+ if(off){ctx.font=N(32);ctx.fillStyle='#111';ctx.fillText('优惠',72,y);
+  ctx.textAlign='right';ctx.fillText('-'+qMoney(off),1008,y);ctx.textAlign='left';y+=58}
+ ctx.strokeStyle='#ddd';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(72,y+6);ctx.lineTo(1008,y+6);ctx.stroke();y+=36;
+ ctx.font=F(44);ctx.fillStyle='#111';ctx.fillText('合计',72,y);
+ ctx.textAlign='right';ctx.fillText(qMoney(total),1008,y);ctx.textAlign='left';y+=92;
+ ctx.font=N(28);ctx.fillStyle='#666';
+ ctx.fillText(`报价有效期 ${$('#qDays').value||7} 天`,72,y);y+=46;
+ if($('#qNote').value){ctx.fillText('备注：'+$('#qNote').value,72,y);y+=46}
+ ctx.fillText('本报价由千幕快速询价生成',72,1260);
+}
+$('#qMat').addEventListener('change',e=>{const p=e.target.value.split('|')[1];
+ if(+p>0)$('#qPrice').value=p;qRender()});
+['qShop','qClient','qItem','qW','qH','qQty','qPrice','qInstall','qInstallFee','qDesign',
+ 'qDesignFee','qShip','qShipFee','qOff','qDays','qNote']
+ .forEach(id=>$('#'+id).addEventListener('input',qRender));
+$('#qDownload').onclick=async()=>saveExport(await canvasBlob($('#qCanvas'),'image/png'),
+ '报价单-'+safeFilePart($('#qItem').value||'项目')+'.png');
+$('#qCopy').onclick=()=>{const{rows,off,total}=qCalc();
+ copyText([($('#qShop').value||'')+' 报价单',
+  ...rows.map(r=>`${r.name}（${r.spec}${r.detail?'，'+r.detail:''}）：${qMoney(r.amount)}`),
+  ...(off?['优惠：-'+qMoney(off)]:[]),'合计：'+qMoney(total),
+  `有效期 ${$('#qDays').value||7} 天`].join('\n'),'报价文字已复制')};
+qRender();
+
+/* ================= AI 大模型（自带 Key） ================= */
+const AI_PROVIDERS={
+ ark:{name:'火山方舟',model:'doubao-seedream-5-5-261028',url:'https://ark.cn-beijing.volces.com/api/v3/images/generations'},
+ bailian:{name:'阿里百炼',model:'wan2.7-image',url:'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation'}
+};
+function aiConfig(){const c=getPref('ai',{});return{provider:c.provider||'ark',arkKey:c.arkKey||'',bailianKey:c.bailianKey||''};}
+function aiKey(cfg){return cfg.provider==='ark'?cfg.arkKey:cfg.bailianKey;}
+function aiBuildRequest(cfg,{prompt,image,size}){
+ const p=AI_PROVIDERS[cfg.provider];
+ const headers={'Content-Type':'application/json','Authorization':'Bearer '+aiKey(cfg)};
+ let body;
+ if(cfg.provider==='ark'){
+  body={model:p.model,prompt,size:size||'2048x2048',response_format:'url',watermark:false};
+  if(image)body.image=image;
+ }else{
+  const content=[];if(image)content.push({image});content.push({text:prompt});
+  body={model:p.model,input:{messages:[{role:'user',content}]},
+   parameters:{size:(size||'2048x2048').replace('x','*'),n:1,watermark:false}};
+ }
+ return{url:p.url,method:'POST',headers,body};
+}
+function aiParseResponse(cfg,data){
+ if(cfg.provider==='ark')return data?.data?.[0]?.url||'';
+ const content=data?.output?.choices?.[0]?.message?.content||[];
+ for(const c of content)if(c.image)return c.image;
+ return data?.output?.results?.[0]?.url||'';
+}
+function aiErrorText(cfg,status,data){
+ const msg=data?.error?.message||data?.message||data?.code||'';
+ if(status===401||status===403)return 'Key 无效或没开通这个模型：请到'+AI_PROVIDERS[cfg.provider].name+'控制台确认 Key 正确、已开通图片生成模型。'+(msg?'（'+msg+'）':'');
+ if(status===402||/balance|quota|insufficient|欠费|余额/i.test(msg))return '账户余额不足或额度用完，请到平台充值后再试。';
+ if(status===429)return '请求太频繁或额度受限，等一分钟再试。';
+ if(/sensitive|moderation|审核|违规|content/i.test(msg))return '内容被平台审核拦截，换个描述或换张图再试（一般不扣费）。';
+ return '生成失败（'+status+'）'+(msg?'：'+msg:'')+'。稍后再试，或检查 Key 与模型开通状态。';
+}
+async function aiGenerate({prompt,image,size}){
+ const cfg=aiConfig();
+ if(!aiKey(cfg))throw new Error('还没填 Key，先到「AI 设置」填写。');
+ const req=aiBuildRequest(cfg,{prompt,image,size});
+ let resp;
+ try{resp=await fetch(req.url,{method:req.method,headers:req.headers,body:JSON.stringify(req.body)});}
+ catch(e){throw new Error('连不上'+AI_PROVIDERS[cfg.provider].name+'，检查网络后重试。');}
+ let data=null;try{data=await resp.json();}catch(e){}
+ if(!resp.ok)throw new Error(aiErrorText(cfg,resp.status,data));
+ const url=aiParseResponse(cfg,data);
+ if(!url)throw new Error('平台没返回图片，换个描述再试。');
+ return url;
+}
+window.__qmAI={buildRequest:aiBuildRequest,parseResponse:aiParseResponse,errorText:aiErrorText,config:aiConfig,providers:AI_PROVIDERS};
+function aiRefreshGuides(){
+ const has=!!aiKey(aiConfig());
+ $$('[data-ai-guide]').forEach(g=>g.classList.toggle('hidden',has));
+}
+function aiFileToDataUrl(file){return new Promise((res,rej)=>{
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const max=2048,sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  res(c.toDataURL('image/jpeg',0.92));};
+ img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('图片读不出来，换一张试试'));};
+ img.src=url;});}
+function aiRunner(prefix,goBtn,getArgs,filename){
+ let lastUrl='',busy=false,timer=null;
+ const run=async()=>{
+  if(busy)return;
+  let args;try{args=await getArgs();}catch(e){toast(e.message);return;}
+  if(!args)return;
+  busy=true;goBtn.disabled=true;
+  const box=$('#'+prefix+'Result'),acts=$('#'+prefix+'Acts'),status=$('#'+prefix+'Status');
+  const t0=Date.now();
+  box.innerHTML='<div><div class="ai-spin"></div><p class="hint" id="'+prefix+'Wait">AI 正在生成…</p></div>';
+  acts.classList.add('hidden');status.textContent='';
+  timer=setInterval(()=>{const w=$('#'+prefix+'Wait');if(w)w.textContent='AI 正在生成…已等待 '+Math.round((Date.now()-t0)/1000)+' 秒';},1000);
+  try{
+   lastUrl=await aiGenerate(args);
+   box.innerHTML='<img alt="AI 生成结果" src="'+esc(lastUrl)+'">';
+   acts.classList.remove('hidden');
+   status.textContent='生成完成，用时 '+Math.round((Date.now()-t0)/1000)+' 秒。图片链接有效期有限，请及时下载。';
+  }catch(e){
+   box.innerHTML='<p class="hint">'+esc(e.message)+'</p>';
+   if(/还没填 Key/.test(e.message))aiRefreshGuides();
+  }finally{busy=false;goBtn.disabled=false;clearInterval(timer);}
+ };
+ goBtn.onclick=run;
+ $('#'+prefix+'Again').onclick=run;
+ $('#'+prefix+'Download').onclick=async()=>{
+  if(!lastUrl)return;
+  try{const r=await fetch(lastUrl);if(!r.ok)throw 0;downloadBlob(await r.blob(),filename);}
+  catch(e){window.open(lastUrl,'_blank');toast('已打开原图，长按或右键保存');}
+ };
+ return run;
+}
+/* AI 设置页 */
+(function(){
+ const cfg=aiConfig();
+ const prov=seg('aiProvider');
+ prov.set(cfg.provider);
+ $('#aiArkKey').value=cfg.arkKey;$('#aiBailianKey').value=cfg.bailianKey;
+ const status=()=>{const c=aiConfig();
+  $('#aiSetupStatus').textContent=aiKey(c)?('已保存，当前使用'+AI_PROVIDERS[c.provider].name+'，AI 工具可以生成了。'):'还没保存 Key，AI 工具暂时不能生成。';};
+ status();
+ $('#aiSave').onclick=()=>{
+  savePref('ai',{provider:prov.get(),arkKey:$('#aiArkKey').value.trim(),bailianKey:$('#aiBailianKey').value.trim()});
+  aiRefreshGuides();status();toast('AI 设置已保存');};
+ $('#aiClear').onclick=()=>{savePref('ai',{provider:prov.get(),arkKey:'',bailianKey:''});
+  $('#aiArkKey').value='';$('#aiBailianKey').value='';aiRefreshGuides();status();toast('Key 已清除');};
+})();
+/* AI 快设计 */
+(function(){
+ const presets={
+  storefront:{size:'3200x1200',text:'门头招牌设计，正面平视图，店名大字清晰醒目，现代简约，配色高级，真实招牌效果图'},
+  poster:{size:'1440x2560',text:'宣传海报设计，标题大字醒目，版式精致，配色鲜明，适合打印张贴'},
+  wall:{size:'2560x1440',text:'企业文化墙设计，正面平视图，标题与板块排版整齐，现代办公风格，真实效果图'},
+  menu:{size:'1440x2560',text:'菜单价目表设计，菜品名称和价格排版整齐清晰，风格精致，适合打印'}
+ };
+ let preset='';
+ $('#apPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  preset=presets[b.dataset.preset].text;$('#apSize').value=presets[b.dataset.preset].size;
+  $$('#apPresets button').forEach(x=>x.classList.toggle('btn-acc',x===b));});
+ aiRunner('ap',$('#apGo'),()=>{
+  const desc=$('#apPrompt').value.trim();
+  if(!desc){toast('先描述一下你想要的设计');return null;}
+  return{prompt:(preset?preset+'。':'')+desc,size:$('#apSize').value};
+ },'千幕AI设计.png');
+})();
+/* AI 拍照出设计 / 精修重绘（上传图） */
+function aiUploadTool(prefix,inputId,promptId,goId,filename,needPrompt){
+ let dataUrl='';
+ const input=$('#'+inputId),go=$('#'+goId);
+ input.addEventListener('change',async()=>{
+  const f=input.files[0];if(!f)return;
+  try{dataUrl=await aiFileToDataUrl(f);
+   $('#'+prefix+'Result').innerHTML='<img alt="已上传图片" src="'+dataUrl+'">';
+   go.disabled=false;toast('图片已载入');
+  }catch(e){toast(e.message);}
+ });
+ aiRunner(prefix,go,()=>{
+  if(!dataUrl){toast('先上传图片');return null;}
+  const prompt=$('#'+promptId).value.trim();
+  if(needPrompt&&!prompt){toast('先描述想改成什么样');return null;}
+  return{prompt,image:dataUrl,size:'2048x2048'};
+ },filename);
+}
+aiUploadTool('aph','aphInput','aphPrompt','aphGo','千幕AI效果图.png',true);
+aiUploadTool('ar','arInput','arPrompt','arGo','千幕AI精修.png',false);
+aiRefreshGuides();
+
 restoreControls();
 const route=()=>navigate(location.hash.slice(1)||'home',false);
 window.addEventListener('hashchange',route);route();
