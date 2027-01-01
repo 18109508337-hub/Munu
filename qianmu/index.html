@@ -204,9 +204,11 @@ footer nav button:hover{color:var(--text)}
 #prGroups .chipset{padding-left:12px;border-left:1px solid var(--line)}
 
 .compare-wrap{overflow:auto;border-radius:var(--r-m);-webkit-overflow-scrolling:touch}
-.compare{position:relative;touch-action:pan-y;cursor:ew-resize;border-radius:var(--r-m);overflow:hidden;line-height:0;background:repeating-conic-gradient(#1d2126 0 25%,#14171b 0 50%) 0 0/24px 24px}
-.compare canvas{width:100%;height:auto;display:block}
-.compare .after{position:absolute;inset:0}
+.compare{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ew-resize;border-radius:var(--r-m);overflow:hidden;line-height:0;background:repeating-conic-gradient(#1d2126 0 25%,#14171b 0 50%) 0 0/24px 24px}
+.compare canvas{width:100%;height:auto;display:block;pointer-events:none}
+.compare .after{position:absolute;inset:0;width:100%;height:100%}
+.compare .cmp-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc);z-index:3;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.compare .cmp-handle{position:absolute;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--acc);color:#0d1014;z-index:3;pointer-events:none;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .compare .tag{position:absolute;top:12px;font-size:12px;line-height:1;padding:6px 8px;border-radius:var(--r-xs);background:rgba(10,12,15,.72);color:var(--text);pointer-events:none;z-index:2}
 .compare .tag.l{left:12px}.compare .tag.r{right:12px}
 .progress{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin:12px 0 0}
@@ -1585,18 +1587,41 @@ function imgToCanvas(img,maxDim){
 function cloneCanvas(src){const c=mkCanvas(src.width,src.height);c.getContext("2d").drawImage(src,0,0);return c;}
 function bindCompare(rangeId,afterId){
   const r=document.getElementById(rangeId),a=document.getElementById(afterId);
-  const apply=()=>{a.style.clipPath="inset(0 0 0 "+r.value+"%)";};
-  r.addEventListener("input",apply);apply();
-  const box=a.parentElement;let dragging=false;
-  const setFromEvent=e=>{
+  if(!r||!a)return;
+  const box=a.parentElement;
+  /* 分割线+把手：没有它时前后图相近就看不出在对比，像没反应 */
+  const line=document.createElement("div");line.className="cmp-line";
+  const handle=document.createElement("div");handle.className="cmp-handle";handle.textContent="‹ ›";
+  box.appendChild(line);box.appendChild(handle);
+  const apply=()=>{
+    const v=Math.max(0,Math.min(100,+r.value||0));
+    const clip="inset(0 0 0 "+v+"%)";
+    a.style.clipPath=clip;a.style.webkitClipPath=clip;
+    line.style.left=v+"%";handle.style.left=v+"%";
+  };
+  r.addEventListener("input",apply);
+  r.addEventListener("change",apply);
+  apply();
+  let dragging=false;
+  const setFromClientX=clientX=>{
     const rect=box.getBoundingClientRect();
     if(!rect.width)return;
-    r.value=Math.max(0,Math.min(100,Math.round((e.clientX-rect.left)/rect.width*100)));
+    r.value=Math.max(0,Math.min(100,Math.round((clientX-rect.left)/rect.width*100)));
     apply();
   };
-  box.addEventListener("pointerdown",e=>{dragging=true;setFromEvent(e);});
-  box.addEventListener("pointermove",e=>{if(dragging)setFromEvent(e);});
-  ["pointerup","pointercancel","pointerleave"].forEach(ev=>box.addEventListener(ev,()=>dragging=false));
+  const start=(clientX,e)=>{dragging=true;if(e&&e.cancelable)e.preventDefault();setFromClientX(clientX);};
+  const move=(clientX,e)=>{if(!dragging)return;if(e&&e.cancelable)e.preventDefault();setFromClientX(clientX);};
+  const end=()=>{dragging=false;};
+  box.addEventListener("pointerdown",e=>{
+    try{box.setPointerCapture(e.pointerId);}catch(err){}
+    start(e.clientX,e);
+  });
+  box.addEventListener("pointermove",e=>move(e.clientX,e));
+  ["pointerup","pointercancel"].forEach(ev=>box.addEventListener(ev,end));
+  /* iOS Safari 兜底：touch 事件（passive:false 才能 preventDefault 阻止滚动抢拖拽） */
+  box.addEventListener("touchstart",e=>{if(e.touches[0])start(e.touches[0].clientX,e);},{passive:false});
+  box.addEventListener("touchmove",e=>{if(e.touches[0])move(e.touches[0].clientX,e);},{passive:false});
+  ["touchend","touchcancel"].forEach(ev=>box.addEventListener(ev,end));
 }
 function sharpenCanvas(canvas,amount){
   if(amount<=0)return;
